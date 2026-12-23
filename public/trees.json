@@ -1,0 +1,4673 @@
+{
+  "enable_nature": true,
+  "count": 214,
+  "shrub_count": 112,
+  "trees": [
+    {
+      "id": 1,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_1",
+      "position": [
+        0.0,
+        4.92,
+        -79.0
+      ],
+      "height": 9.755,
+      "crown_radius": 1.953,
+      "scale": 1.0162,
+      "rotation_y_rad": 4.826
+    },
+    {
+      "id": 2,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_1",
+      "position": [
+        3.2216,
+        4.88,
+        -86.9738
+      ],
+      "height": 10.11,
+      "crown_radius": 1.921,
+      "scale": 0.9361,
+      "rotation_y_rad": 6.1263
+    },
+    {
+      "id": 3,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_1",
+      "position": [
+        0.5999,
+        4.88,
+        -70.4209
+      ],
+      "height": 7.798,
+      "crown_radius": 1.659,
+      "scale": 0.9748,
+      "rotation_y_rad": 1.7299
+    },
+    {
+      "id": 4,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_1",
+      "position": [
+        -5.7872,
+        4.5,
+        -86.4073
+      ],
+      "height": 10.43,
+      "crown_radius": 1.982,
+      "scale": 0.9657,
+      "rotation_y_rad": 4.8334
+    },
+    {
+      "id": 5,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_1",
+      "position": [
+        7.9717,
+        4.5,
+        -83.9812
+      ],
+      "height": 7.169,
+      "crown_radius": 1.525,
+      "scale": 0.8962,
+      "rotation_y_rad": 4.9923
+    },
+    {
+      "id": 6,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_1",
+      "position": [
+        -3.9726,
+        4.5,
+        -70.4807
+      ],
+      "height": 9.573,
+      "crown_radius": 1.917,
+      "scale": 0.9972,
+      "rotation_y_rad": 5.303
+    },
+    {
+      "id": 7,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_2",
+      "position": [
+        68.416,
+        4.92,
+        -39.5
+      ],
+      "height": 10.739,
+      "crown_radius": 2.04,
+      "scale": 0.9943,
+      "rotation_y_rad": 1.2044
+    },
+    {
+      "id": 8,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_2",
+      "position": [
+        76.9323,
+        4.88,
+        -40.6969
+      ],
+      "height": 8.427,
+      "crown_radius": 1.793,
+      "scale": 1.0534,
+      "rotation_y_rad": 0.9928
+    },
+    {
+      "id": 9,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_2",
+      "position": [
+        61.2863,
+        4.88,
+        -34.6909
+      ],
+      "height": 10.159,
+      "crown_radius": 2.034,
+      "scale": 1.0583,
+      "rotation_y_rad": 4.617
+    },
+    {
+      "id": 10,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_2",
+      "position": [
+        71.9373,
+        4.5,
+        -48.2155
+      ],
+      "height": 7.35,
+      "crown_radius": 1.564,
+      "scale": 0.9187,
+      "rotation_y_rad": 3.9442
+    },
+    {
+      "id": 11,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_2",
+      "position": [
+        76.7157,
+        4.5,
+        -35.087
+      ],
+      "height": 8.48,
+      "crown_radius": 1.698,
+      "scale": 0.8833,
+      "rotation_y_rad": 3.548
+    },
+    {
+      "id": 12,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_2",
+      "position": [
+        59.0518,
+        4.5,
+        -38.6807
+      ],
+      "height": 9.941,
+      "crown_radius": 1.889,
+      "scale": 0.9205,
+      "rotation_y_rad": 1.5759
+    },
+    {
+      "id": 13,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_3",
+      "position": [
+        68.416,
+        4.92,
+        39.5
+      ],
+      "height": 8.097,
+      "crown_radius": 1.723,
+      "scale": 1.0121,
+      "rotation_y_rad": 1.4983
+    },
+    {
+      "id": 14,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_3",
+      "position": [
+        73.7107,
+        4.88,
+        46.2769
+      ],
+      "height": 9.95,
+      "crown_radius": 1.992,
+      "scale": 1.0364,
+      "rotation_y_rad": 0.9472
+    },
+    {
+      "id": 15,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_3",
+      "position": [
+        60.6864,
+        4.88,
+        35.73
+      ],
+      "height": 11.055,
+      "crown_radius": 2.1,
+      "scale": 1.0236,
+      "rotation_y_rad": 3.6185
+    },
+    {
+      "id": 16,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_3",
+      "position": [
+        77.7245,
+        4.5,
+        38.1918
+      ],
+      "height": 9.174,
+      "crown_radius": 1.837,
+      "scale": 0.9556,
+      "rotation_y_rad": 5.6143
+    },
+    {
+      "id": 17,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_3",
+      "position": [
+        68.7441,
+        4.5,
+        48.8943
+      ],
+      "height": 11.083,
+      "crown_radius": 2.106,
+      "scale": 1.0262,
+      "rotation_y_rad": 2.3703
+    },
+    {
+      "id": 18,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_3",
+      "position": [
+        63.0244,
+        4.5,
+        31.8
+      ],
+      "height": 6.627,
+      "crown_radius": 1.41,
+      "scale": 0.8284,
+      "rotation_y_rad": 3.6254
+    },
+    {
+      "id": 19,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_4",
+      "position": [
+        0.0,
+        4.92,
+        79.0
+      ],
+      "height": 10.875,
+      "crown_radius": 2.177,
+      "scale": 1.1328,
+      "rotation_y_rad": 3.1539
+    },
+    {
+      "id": 20,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_4",
+      "position": [
+        -3.2216,
+        4.88,
+        86.9738
+      ],
+      "height": 10.639,
+      "crown_radius": 2.021,
+      "scale": 0.9851,
+      "rotation_y_rad": 1.184
+    },
+    {
+      "id": 21,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_4",
+      "position": [
+        -0.5999,
+        4.88,
+        70.4209
+      ],
+      "height": 7.427,
+      "crown_radius": 1.58,
+      "scale": 0.9283,
+      "rotation_y_rad": 1.1908
+    },
+    {
+      "id": 22,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_4",
+      "position": [
+        5.7872,
+        4.5,
+        86.4073
+      ],
+      "height": 10.302,
+      "crown_radius": 1.957,
+      "scale": 0.9539,
+      "rotation_y_rad": 0.5141
+    },
+    {
+      "id": 23,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_4",
+      "position": [
+        -7.9717,
+        4.5,
+        83.9812
+      ],
+      "height": 7.943,
+      "crown_radius": 1.69,
+      "scale": 0.9929,
+      "rotation_y_rad": 2.4638
+    },
+    {
+      "id": 24,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_4",
+      "position": [
+        3.9726,
+        4.5,
+        70.4807
+      ],
+      "height": 9.916,
+      "crown_radius": 1.985,
+      "scale": 1.0329,
+      "rotation_y_rad": 5.7244
+    },
+    {
+      "id": 25,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_5",
+      "position": [
+        -68.416,
+        4.92,
+        39.5
+      ],
+      "height": 10.583,
+      "crown_radius": 2.011,
+      "scale": 0.9799,
+      "rotation_y_rad": 4.4655
+    },
+    {
+      "id": 26,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_5",
+      "position": [
+        -76.9323,
+        4.88,
+        40.6969
+      ],
+      "height": 8.511,
+      "crown_radius": 1.811,
+      "scale": 1.0639,
+      "rotation_y_rad": 3.1162
+    },
+    {
+      "id": 27,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_5",
+      "position": [
+        -61.2863,
+        4.88,
+        34.6909
+      ],
+      "height": 9.555,
+      "crown_radius": 1.913,
+      "scale": 0.9953,
+      "rotation_y_rad": 6.1596
+    },
+    {
+      "id": 28,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_5",
+      "position": [
+        -71.9373,
+        4.5,
+        48.2155
+      ],
+      "height": 8.008,
+      "crown_radius": 1.704,
+      "scale": 1.001,
+      "rotation_y_rad": 0.6841
+    },
+    {
+      "id": 29,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_5",
+      "position": [
+        -76.7157,
+        4.5,
+        35.087
+      ],
+      "height": 8.301,
+      "crown_radius": 1.662,
+      "scale": 0.8646,
+      "rotation_y_rad": 2.4178
+    },
+    {
+      "id": 30,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_5",
+      "position": [
+        -59.0518,
+        4.5,
+        38.6807
+      ],
+      "height": 10.784,
+      "crown_radius": 2.049,
+      "scale": 0.9986,
+      "rotation_y_rad": 0.2472
+    },
+    {
+      "id": 31,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_6",
+      "position": [
+        -68.416,
+        4.92,
+        -39.5
+      ],
+      "height": 9.019,
+      "crown_radius": 1.919,
+      "scale": 1.1274,
+      "rotation_y_rad": 2.2482
+    },
+    {
+      "id": 32,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_6",
+      "position": [
+        -73.7107,
+        4.88,
+        -46.2769
+      ],
+      "height": 8.929,
+      "crown_radius": 1.788,
+      "scale": 0.9301,
+      "rotation_y_rad": 5.44
+    },
+    {
+      "id": 33,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_6",
+      "position": [
+        -60.6864,
+        4.88,
+        -35.73
+      ],
+      "height": 9.497,
+      "crown_radius": 1.804,
+      "scale": 0.8793,
+      "rotation_y_rad": 4.5654
+    },
+    {
+      "id": 34,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "courtyard_6",
+      "position": [
+        -77.7245,
+        4.5,
+        -38.1918
+      ],
+      "height": 9.232,
+      "crown_radius": 1.848,
+      "scale": 0.9617,
+      "rotation_y_rad": 3.6322
+    },
+    {
+      "id": 35,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "courtyard_6",
+      "position": [
+        -68.7441,
+        4.5,
+        -48.8943
+      ],
+      "height": 9.548,
+      "crown_radius": 1.814,
+      "scale": 0.8841,
+      "rotation_y_rad": 5.992
+    },
+    {
+      "id": 36,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "courtyard_6",
+      "position": [
+        -63.0244,
+        4.5,
+        -31.8
+      ],
+      "height": 7.406,
+      "crown_radius": 1.576,
+      "scale": 0.9257,
+      "rotation_y_rad": 4.1895
+    },
+    {
+      "id": 37,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        1.1725,
+        0.0,
+        -120.1943
+      ],
+      "height": 6.431,
+      "crown_radius": 1.368,
+      "scale": 0.8039,
+      "rotation_y_rad": 1.5883
+    },
+    {
+      "id": 38,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        6.4126,
+        0.0,
+        -120.0288
+      ],
+      "height": 8.048,
+      "crown_radius": 1.611,
+      "scale": 0.8383,
+      "rotation_y_rad": 1.3876
+    },
+    {
+      "id": 39,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        12.0956,
+        0.0,
+        -119.5899
+      ],
+      "height": 1.067,
+      "crown_radius": 0.61,
+      "scale": 0.7622,
+      "rotation_y_rad": 2.6575
+    },
+    {
+      "id": 40,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        17.6203,
+        0.0,
+        -118.9015
+      ],
+      "height": 9.942,
+      "crown_radius": 1.889,
+      "scale": 0.9206,
+      "rotation_y_rad": 1.3153
+    },
+    {
+      "id": 41,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        23.2622,
+        0.0,
+        -117.9276
+      ],
+      "height": 5.23,
+      "crown_radius": 1.758,
+      "scale": 0.9017,
+      "rotation_y_rad": 2.3848
+    },
+    {
+      "id": 42,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        64.247,
+        0.0,
+        -101.5892
+      ],
+      "height": 10.877,
+      "crown_radius": 2.178,
+      "scale": 1.133,
+      "rotation_y_rad": 6.2051
+    },
+    {
+      "id": 43,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        68.6116,
+        0.0,
+        -98.6939
+      ],
+      "height": 1.054,
+      "crown_radius": 0.602,
+      "scale": 0.7529,
+      "rotation_y_rad": 4.1
+    },
+    {
+      "id": 44,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        73.2166,
+        0.0,
+        -95.3277
+      ],
+      "height": 8.098,
+      "crown_radius": 1.723,
+      "scale": 1.0123,
+      "rotation_y_rad": 2.367
+    },
+    {
+      "id": 45,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        77.3342,
+        0.0,
+        -92.0188
+      ],
+      "height": 12.072,
+      "crown_radius": 2.294,
+      "scale": 1.1177,
+      "rotation_y_rad": 4.5769
+    },
+    {
+      "id": 46,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        81.5516,
+        0.0,
+        -88.3027
+      ],
+      "height": 6.157,
+      "crown_radius": 2.07,
+      "scale": 1.0616,
+      "rotation_y_rad": 3.4737
+    },
+    {
+      "id": 47,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        85.4473,
+        0.0,
+        -84.5388
+      ],
+      "height": 1.053,
+      "crown_radius": 0.601,
+      "scale": 0.7518,
+      "rotation_y_rad": 1.0337
+    },
+    {
+      "id": 48,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        89.1445,
+        0.0,
+        -80.6306
+      ],
+      "height": 8.39,
+      "crown_radius": 1.68,
+      "scale": 0.8739,
+      "rotation_y_rad": 1.0683
+    },
+    {
+      "id": 49,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        92.9368,
+        0.0,
+        -76.2286
+      ],
+      "height": 9.067,
+      "crown_radius": 1.929,
+      "scale": 1.1333,
+      "rotation_y_rad": 1.3144
+    },
+    {
+      "id": 50,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        96.4277,
+        0.0,
+        -71.7617
+      ],
+      "height": 8.992,
+      "crown_radius": 1.8,
+      "scale": 0.9367,
+      "rotation_y_rad": 3.5497
+    },
+    {
+      "id": 51,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        99.447,
+        0.0,
+        -67.5154
+      ],
+      "height": 1.169,
+      "crown_radius": 0.668,
+      "scale": 0.8353,
+      "rotation_y_rad": 4.8243
+    },
+    {
+      "id": 52,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        102.4664,
+        0.0,
+        -62.8386
+      ],
+      "height": 8.854,
+      "crown_radius": 1.682,
+      "scale": 0.8199,
+      "rotation_y_rad": 3.1306
+    },
+    {
+      "id": 53,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        105.1033,
+        0.0,
+        -58.321
+      ],
+      "height": 6.438,
+      "crown_radius": 2.165,
+      "scale": 1.11,
+      "rotation_y_rad": 1.6153
+    },
+    {
+      "id": 54,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        107.6565,
+        0.0,
+        -53.4613
+      ],
+      "height": 10.132,
+      "crown_radius": 2.029,
+      "scale": 1.0554,
+      "rotation_y_rad": 2.324
+    },
+    {
+      "id": 55,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        109.9289,
+        0.0,
+        -48.6176
+      ],
+      "height": 1.179,
+      "crown_radius": 0.674,
+      "scale": 0.8422,
+      "rotation_y_rad": 4.752
+    },
+    {
+      "id": 56,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        111.9383,
+        0.0,
+        -43.7933
+      ],
+      "height": 9.111,
+      "crown_radius": 1.939,
+      "scale": 1.1389,
+      "rotation_y_rad": 5.5152
+    },
+    {
+      "id": 57,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        113.8268,
+        0.0,
+        -38.62
+      ],
+      "height": 9.027,
+      "crown_radius": 1.715,
+      "scale": 0.8358,
+      "rotation_y_rad": 0.7396
+    },
+    {
+      "id": 58,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        115.426,
+        0.0,
+        -33.5393
+      ],
+      "height": 6.312,
+      "crown_radius": 2.122,
+      "scale": 1.0884,
+      "rotation_y_rad": 0.5579
+    },
+    {
+      "id": 59,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        117.3109,
+        0.0,
+        -26.1951
+      ],
+      "height": 1.149,
+      "crown_radius": 0.657,
+      "scale": 0.8206,
+      "rotation_y_rad": 6.2401
+    },
+    {
+      "id": 60,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        118.101,
+        0.0,
+        -22.3651
+      ],
+      "height": 9.881,
+      "crown_radius": 1.978,
+      "scale": 1.0293,
+      "rotation_y_rad": 3.6035
+    },
+    {
+      "id": 61,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        119.0148,
+        0.0,
+        -16.8382
+      ],
+      "height": 7.313,
+      "crown_radius": 1.556,
+      "scale": 0.9141,
+      "rotation_y_rad": 3.2359
+    },
+    {
+      "id": 62,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        119.6827,
+        0.0,
+        -11.1391
+      ],
+      "height": 7.497,
+      "crown_radius": 1.501,
+      "scale": 0.7809,
+      "rotation_y_rad": 5.1495
+    },
+    {
+      "id": 63,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        120.0857,
+        0.0,
+        -5.2399
+      ],
+      "height": 1.151,
+      "crown_radius": 0.658,
+      "scale": 0.8219,
+      "rotation_y_rad": 5.7712
+    },
+    {
+      "id": 64,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        114.0562,
+        0.0,
+        37.9371
+      ],
+      "height": 8.641,
+      "crown_radius": 1.642,
+      "scale": 0.8001,
+      "rotation_y_rad": 0.6798
+    },
+    {
+      "id": 65,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        112.1282,
+        0.0,
+        43.3047
+      ],
+      "height": 5.054,
+      "crown_radius": 1.699,
+      "scale": 0.8714,
+      "rotation_y_rad": 2.7691
+    },
+    {
+      "id": 66,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        109.8724,
+        0.0,
+        48.7453
+      ],
+      "height": 8.443,
+      "crown_radius": 1.69,
+      "scale": 0.8794,
+      "rotation_y_rad": 4.35
+    },
+    {
+      "id": 67,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        107.4967,
+        0.0,
+        53.7819
+      ],
+      "height": 1.152,
+      "crown_radius": 0.658,
+      "scale": 0.8229,
+      "rotation_y_rad": 3.1916
+    },
+    {
+      "id": 68,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        105.0065,
+        0.0,
+        58.495
+      ],
+      "height": 7.316,
+      "crown_radius": 1.557,
+      "scale": 0.9145,
+      "rotation_y_rad": 0.9981
+    },
+    {
+      "id": 69,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        102.1276,
+        0.0,
+        63.3876
+      ],
+      "height": 8.849,
+      "crown_radius": 1.681,
+      "scale": 0.8194,
+      "rotation_y_rad": 1.4419
+    },
+    {
+      "id": 70,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        99.2651,
+        0.0,
+        67.7826
+      ],
+      "height": 6.177,
+      "crown_radius": 2.077,
+      "scale": 1.0649,
+      "rotation_y_rad": 3.7809
+    },
+    {
+      "id": 71,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        94.7898,
+        0.0,
+        73.9117
+      ],
+      "height": 1.154,
+      "crown_radius": 0.66,
+      "scale": 0.8245,
+      "rotation_y_rad": 2.2055
+    },
+    {
+      "id": 72,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        92.1688,
+        0.0,
+        77.1554
+      ],
+      "height": 10.777,
+      "crown_radius": 2.158,
+      "scale": 1.1226,
+      "rotation_y_rad": 0.0028
+    },
+    {
+      "id": 73,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        88.4834,
+        0.0,
+        81.3556
+      ],
+      "height": 8.188,
+      "crown_radius": 1.742,
+      "scale": 1.0235,
+      "rotation_y_rad": 5.5778
+    },
+    {
+      "id": 74,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        48.6801,
+        0.0,
+        109.9013
+      ],
+      "height": 7.712,
+      "crown_radius": 1.544,
+      "scale": 0.8033,
+      "rotation_y_rad": 3.4466
+    },
+    {
+      "id": 75,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        43.5,
+        0.0,
+        112.0526
+      ],
+      "height": 1.052,
+      "crown_radius": 0.601,
+      "scale": 0.7517,
+      "rotation_y_rad": 2.3752
+    },
+    {
+      "id": 76,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        37.9091,
+        0.0,
+        114.0655
+      ],
+      "height": 8.727,
+      "crown_radius": 1.658,
+      "scale": 0.808,
+      "rotation_y_rad": 3.5794
+    },
+    {
+      "id": 77,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        32.74,
+        0.0,
+        115.6552
+      ],
+      "height": 5.215,
+      "crown_radius": 1.753,
+      "scale": 0.8992,
+      "rotation_y_rad": 0.8393
+    },
+    {
+      "id": 78,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        27.1136,
+        0.0,
+        117.1021
+      ],
+      "height": 8.694,
+      "crown_radius": 1.741,
+      "scale": 0.9057,
+      "rotation_y_rad": 2.6982
+    },
+    {
+      "id": 79,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        21.3608,
+        0.0,
+        118.2868
+      ],
+      "height": 1.124,
+      "crown_radius": 0.642,
+      "scale": 0.8031,
+      "rotation_y_rad": 0.0166
+    },
+    {
+      "id": 80,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        15.5055,
+        0.0,
+        119.1957
+      ],
+      "height": 7.166,
+      "crown_radius": 1.525,
+      "scale": 0.8958,
+      "rotation_y_rad": 4.7564
+    },
+    {
+      "id": 81,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        9.7771,
+        0.0,
+        119.8017
+      ],
+      "height": 9.099,
+      "crown_radius": 1.729,
+      "scale": 0.8425,
+      "rotation_y_rad": 3.6326
+    },
+    {
+      "id": 82,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        4.0799,
+        0.0,
+        120.1307
+      ],
+      "height": 6.164,
+      "crown_radius": 2.072,
+      "scale": 1.0627,
+      "rotation_y_rad": 2.9722
+    },
+    {
+      "id": 83,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -1.5761,
+        0.0,
+        120.1897
+      ],
+      "height": 1.042,
+      "crown_radius": 0.595,
+      "scale": 0.7443,
+      "rotation_y_rad": 0.1931
+    },
+    {
+      "id": 84,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -7.0587,
+        0.0,
+        119.9926
+      ],
+      "height": 9.928,
+      "crown_radius": 1.988,
+      "scale": 1.0342,
+      "rotation_y_rad": 0.2064
+    },
+    {
+      "id": 85,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -12.5845,
+        0.0,
+        119.5394
+      ],
+      "height": 7.728,
+      "crown_radius": 1.644,
+      "scale": 0.966,
+      "rotation_y_rad": 6.2413
+    },
+    {
+      "id": 86,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -17.9549,
+        0.0,
+        118.8514
+      ],
+      "height": 9.296,
+      "crown_radius": 1.861,
+      "scale": 0.9683,
+      "rotation_y_rad": 1.2688
+    },
+    {
+      "id": 87,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -23.5658,
+        0.0,
+        117.8673
+      ],
+      "height": 1.116,
+      "crown_radius": 0.638,
+      "scale": 0.7973,
+      "rotation_y_rad": 5.093
+    },
+    {
+      "id": 88,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -28.9315,
+        0.0,
+        116.6662
+      ],
+      "height": 11.968,
+      "crown_radius": 2.274,
+      "scale": 1.1081,
+      "rotation_y_rad": 0.9213
+    },
+    {
+      "id": 89,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -33.9561,
+        0.0,
+        115.304
+      ],
+      "height": 5.132,
+      "crown_radius": 1.725,
+      "scale": 0.8848,
+      "rotation_y_rad": 4.9553
+    },
+    {
+      "id": 90,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -39.3598,
+        0.0,
+        113.5731
+      ],
+      "height": 8.419,
+      "crown_radius": 1.686,
+      "scale": 0.877,
+      "rotation_y_rad": 1.2466
+    },
+    {
+      "id": 91,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -44.617,
+        0.0,
+        111.6125
+      ],
+      "height": 1.068,
+      "crown_radius": 0.61,
+      "scale": 0.7631,
+      "rotation_y_rad": 0.6179
+    },
+    {
+      "id": 92,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -49.4684,
+        0.0,
+        109.5487
+      ],
+      "height": 6.417,
+      "crown_radius": 1.365,
+      "scale": 0.8022,
+      "rotation_y_rad": 5.8209
+    },
+    {
+      "id": 93,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -54.8685,
+        0.0,
+        106.9462
+      ],
+      "height": 8.605,
+      "crown_radius": 1.635,
+      "scale": 0.7968,
+      "rotation_y_rad": 2.299
+    },
+    {
+      "id": 94,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -59.988,
+        0.0,
+        104.1609
+      ],
+      "height": 5.302,
+      "crown_radius": 1.782,
+      "scale": 0.9141,
+      "rotation_y_rad": 5.2975
+    },
+    {
+      "id": 95,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -93.462,
+        0.0,
+        75.5837
+      ],
+      "height": 1.145,
+      "crown_radius": 0.654,
+      "scale": 0.8176,
+      "rotation_y_rad": 3.0016
+    },
+    {
+      "id": 96,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -96.9679,
+        0.0,
+        71.0301
+      ],
+      "height": 7.536,
+      "crown_radius": 1.509,
+      "scale": 0.785,
+      "rotation_y_rad": 3.9779
+    },
+    {
+      "id": 97,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -100.1862,
+        0.0,
+        66.4136
+      ],
+      "height": 8.366,
+      "crown_radius": 1.78,
+      "scale": 1.0458,
+      "rotation_y_rad": 0.3562
+    },
+    {
+      "id": 98,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -103.3709,
+        0.0,
+        61.3392
+      ],
+      "height": 10.758,
+      "crown_radius": 2.154,
+      "scale": 1.1207,
+      "rotation_y_rad": 5.9358
+    },
+    {
+      "id": 99,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -106.2805,
+        0.0,
+        56.1471
+      ],
+      "height": 1.177,
+      "crown_radius": 0.672,
+      "scale": 0.8406,
+      "rotation_y_rad": 1.8903
+    },
+    {
+      "id": 100,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -108.6461,
+        0.0,
+        51.4204
+      ],
+      "height": 9.515,
+      "crown_radius": 1.808,
+      "scale": 0.881,
+      "rotation_y_rad": 3.8705
+    },
+    {
+      "id": 101,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -111.0419,
+        0.0,
+        46.0188
+      ],
+      "height": 4.952,
+      "crown_radius": 1.665,
+      "scale": 0.8539,
+      "rotation_y_rad": 0.1063
+    },
+    {
+      "id": 102,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -112.9788,
+        0.0,
+        41.0344
+      ],
+      "height": 10.546,
+      "crown_radius": 2.112,
+      "scale": 1.0985,
+      "rotation_y_rad": 4.4569
+    },
+    {
+      "id": 103,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -119.9241,
+        0.0,
+        -8.1399
+      ],
+      "height": 1.124,
+      "crown_radius": 0.642,
+      "scale": 0.803,
+      "rotation_y_rad": 2.056
+    },
+    {
+      "id": 104,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -119.3901,
+        0.0,
+        -13.93
+      ],
+      "height": 8.406,
+      "crown_radius": 1.789,
+      "scale": 1.0508,
+      "rotation_y_rad": 0.8326
+    },
+    {
+      "id": 105,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -118.6102,
+        0.0,
+        -19.4847
+      ],
+      "height": 12.092,
+      "crown_radius": 2.297,
+      "scale": 1.1196,
+      "rotation_y_rad": 1.9554
+    },
+    {
+      "id": 106,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -117.5508,
+        0.0,
+        -25.0967
+      ],
+      "height": 5.254,
+      "crown_radius": 1.766,
+      "scale": 0.9059,
+      "rotation_y_rad": 2.2406
+    },
+    {
+      "id": 107,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -116.1909,
+        0.0,
+        -30.7851
+      ],
+      "height": 1.098,
+      "crown_radius": 0.627,
+      "scale": 0.784,
+      "rotation_y_rad": 1.4572
+    },
+    {
+      "id": 108,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -114.5731,
+        0.0,
+        -36.3462
+      ],
+      "height": 9.261,
+      "crown_radius": 1.854,
+      "scale": 0.9647,
+      "rotation_y_rad": 3.2898
+    },
+    {
+      "id": 109,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -112.8605,
+        0.0,
+        -41.3588
+      ],
+      "height": 7.907,
+      "crown_radius": 1.682,
+      "scale": 0.9883,
+      "rotation_y_rad": 0.2614
+    },
+    {
+      "id": 110,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -110.7626,
+        0.0,
+        -46.6872
+      ],
+      "height": 9.638,
+      "crown_radius": 1.93,
+      "scale": 1.0039,
+      "rotation_y_rad": 3.5261
+    },
+    {
+      "id": 111,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -108.5764,
+        0.0,
+        -51.5674
+      ],
+      "height": 1.088,
+      "crown_radius": 0.622,
+      "scale": 0.7775,
+      "rotation_y_rad": 1.1838
+    },
+    {
+      "id": 112,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -106.1772,
+        0.0,
+        -56.3422
+      ],
+      "height": 11.726,
+      "crown_radius": 2.228,
+      "scale": 1.0858,
+      "rotation_y_rad": 3.4339
+    },
+    {
+      "id": 113,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -103.3949,
+        0.0,
+        -61.2988
+      ],
+      "height": 4.698,
+      "crown_radius": 1.58,
+      "scale": 0.81,
+      "rotation_y_rad": 5.071
+    },
+    {
+      "id": 114,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -100.6191,
+        0.0,
+        -65.7559
+      ],
+      "height": 9.655,
+      "crown_radius": 1.933,
+      "scale": 1.0058,
+      "rotation_y_rad": 5.4416
+    },
+    {
+      "id": 115,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -97.5989,
+        0.0,
+        -70.1606
+      ],
+      "height": 1.046,
+      "crown_radius": 0.597,
+      "scale": 0.7469,
+      "rotation_y_rad": 1.0607
+    },
+    {
+      "id": 116,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -94.3984,
+        0.0,
+        -74.4109
+      ],
+      "height": 6.258,
+      "crown_radius": 1.331,
+      "scale": 0.7822,
+      "rotation_y_rad": 1.1747
+    },
+    {
+      "id": 117,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -90.8583,
+        0.0,
+        -78.6944
+      ],
+      "height": 11.216,
+      "crown_radius": 2.131,
+      "scale": 1.0385,
+      "rotation_y_rad": 2.0572
+    },
+    {
+      "id": 118,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -86.8667,
+        0.0,
+        -83.0796
+      ],
+      "height": 6.582,
+      "crown_radius": 2.213,
+      "scale": 1.1348,
+      "rotation_y_rad": 1.9232
+    },
+    {
+      "id": 119,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -82.837,
+        0.0,
+        -87.098
+      ],
+      "height": 1.089,
+      "crown_radius": 0.622,
+      "scale": 0.778,
+      "rotation_y_rad": 3.4978
+    },
+    {
+      "id": 120,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -78.4189,
+        0.0,
+        -91.0962
+      ],
+      "height": 8.157,
+      "crown_radius": 1.633,
+      "scale": 0.8497,
+      "rotation_y_rad": 0.3912
+    },
+    {
+      "id": 121,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "outer_ring",
+      "position": [
+        -73.964,
+        0.0,
+        -94.749
+      ],
+      "height": 7.952,
+      "crown_radius": 1.692,
+      "scale": 0.994,
+      "rotation_y_rad": 3.0732
+    },
+    {
+      "id": 122,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -69.2898,
+        0.0,
+        -98.219
+      ],
+      "height": 10.473,
+      "crown_radius": 2.097,
+      "scale": 1.0909,
+      "rotation_y_rad": 5.5763
+    },
+    {
+      "id": 123,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -28.0836,
+        0.0,
+        -116.8732
+      ],
+      "height": 1.117,
+      "crown_radius": 0.638,
+      "scale": 0.7976,
+      "rotation_y_rad": 4.5099
+    },
+    {
+      "id": 124,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "outer_ring",
+      "position": [
+        -22.5851,
+        0.0,
+        -118.0591
+      ],
+      "height": 9.691,
+      "crown_radius": 1.841,
+      "scale": 0.8973,
+      "rotation_y_rad": 1.8644
+    },
+    {
+      "id": 125,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "outer_ring",
+      "position": [
+        -16.7205,
+        0.0,
+        -119.0314
+      ],
+      "height": 4.904,
+      "crown_radius": 1.649,
+      "scale": 0.8456,
+      "rotation_y_rad": 0.8244
+    },
+    {
+      "id": 126,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "outer_ring",
+      "position": [
+        -11.2967,
+        0.0,
+        -119.668
+      ],
+      "height": 8.111,
+      "crown_radius": 1.624,
+      "scale": 0.8449,
+      "rotation_y_rad": 0.532
+    },
+    {
+      "id": 127,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "outer_ring",
+      "position": [
+        -5.7971,
+        0.0,
+        -120.0601
+      ],
+      "height": 1.106,
+      "crown_radius": 0.632,
+      "scale": 0.79,
+      "rotation_y_rad": 0.0826
+    },
+    {
+      "id": 128,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "inner_ring",
+      "position": [
+        2.1128,
+        0.0,
+        -113.5037
+      ],
+      "height": 6.036,
+      "crown_radius": 2.029,
+      "scale": 1.0407,
+      "rotation_y_rad": 2.4074
+    },
+    {
+      "id": 129,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "inner_ring",
+      "position": [
+        99.0799,
+        0.0,
+        -55.2205
+      ],
+      "height": 1.21,
+      "crown_radius": 0.692,
+      "scale": 0.8645,
+      "rotation_y_rad": 5.9212
+    },
+    {
+      "id": 130,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "inner_ring",
+      "position": [
+        98.1792,
+        0.0,
+        59.0131
+      ],
+      "height": 1.122,
+      "crown_radius": 0.641,
+      "scale": 0.8012,
+      "rotation_y_rad": 6.2541
+    },
+    {
+      "id": 131,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "inner_ring",
+      "position": [
+        -2.2266,
+        0.0,
+        113.3494
+      ],
+      "height": 5.314,
+      "crown_radius": 1.787,
+      "scale": 0.9163,
+      "rotation_y_rad": 2.5598
+    },
+    {
+      "id": 132,
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "inner_ring",
+      "position": [
+        -99.8913,
+        0.0,
+        55.9338
+      ],
+      "height": 7.393,
+      "crown_radius": 1.48,
+      "scale": 0.7701,
+      "rotation_y_rad": 2.6017
+    },
+    {
+      "id": 133,
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "inner_ring",
+      "position": [
+        -97.1729,
+        0.0,
+        -57.9007
+      ],
+      "height": 6.761,
+      "crown_radius": 1.439,
+      "scale": 0.8451,
+      "rotation_y_rad": 6.084
+    },
+    {
+      "id": 134,
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "inner_ring",
+      "position": [
+        8.6421,
+        0.0,
+        -114.176
+      ],
+      "height": 1.107,
+      "crown_radius": 0.632,
+      "scale": 0.7905,
+      "rotation_y_rad": 0.3523
+    },
+    {
+      "id": 135,
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "inner_ring",
+      "position": [
+        103.2729,
+        0.0,
+        -49.6873
+      ],
+      "height": 10.41,
+      "crown_radius": 1.978,
+      "scale": 0.9639,
+      "rotation_y_rad": 0.0558
+    },
+    {
+      "id": 136,
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "inner_ring",
+      "position": [
+        93.2665,
+        0.0,
+        64.6016
+      ],
+      "height": 4.45,
+      "crown_radius": 1.496,
+      "scale": 0.7673,
+      "rotation_y_rad": 5.8585
+    },
+    {
+      "id": 137,
+      "name": "court_tree_1",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_1",
+      "position": [
+        -3.2024,
+        0.0,
+        -54.4047
+      ],
+      "height": 6.306,
+      "crown_radius": 2.12,
+      "scale": 1.0872,
+      "rotation_y_rad": 6.156
+    },
+    {
+      "id": 138,
+      "name": "court_tree_2",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_1",
+      "position": [
+        -3.795,
+        0.0,
+        -52.4177
+      ],
+      "height": 10.671,
+      "crown_radius": 2.137,
+      "scale": 1.1116,
+      "rotation_y_rad": 5.7837
+    },
+    {
+      "id": 139,
+      "name": "court_tree_3",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_1",
+      "position": [
+        -5.2405,
+        0.0,
+        -54.2989
+      ],
+      "height": 11.242,
+      "crown_radius": 2.136,
+      "scale": 1.041,
+      "rotation_y_rad": 4.5288
+    },
+    {
+      "id": 140,
+      "name": "court_tree_4",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_1",
+      "position": [
+        -16.2288,
+        0.0,
+        -97.3629
+      ],
+      "height": 10.967,
+      "crown_radius": 2.084,
+      "scale": 1.0155,
+      "rotation_y_rad": 5.654
+    },
+    {
+      "id": 141,
+      "name": "court_tree_5",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_1",
+      "position": [
+        -17.8777,
+        0.0,
+        -98.9251
+      ],
+      "height": 7.864,
+      "crown_radius": 1.673,
+      "scale": 0.983,
+      "rotation_y_rad": 4.3099
+    },
+    {
+      "id": 142,
+      "name": "court_tree_6",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_1",
+      "position": [
+        17.2462,
+        0.0,
+        -95.9806
+      ],
+      "height": 7.918,
+      "crown_radius": 1.685,
+      "scale": 0.9898,
+      "rotation_y_rad": 0.3366
+    },
+    {
+      "id": 143,
+      "name": "court_tree_7",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_1",
+      "position": [
+        14.3678,
+        0.0,
+        -97.4225
+      ],
+      "height": 7.515,
+      "crown_radius": 1.505,
+      "scale": 0.7828,
+      "rotation_y_rad": 2.196
+    },
+    {
+      "id": 144,
+      "name": "court_tree_8",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_1",
+      "position": [
+        16.5652,
+        0.0,
+        -98.8203
+      ],
+      "height": 6.26,
+      "crown_radius": 2.105,
+      "scale": 1.0792,
+      "rotation_y_rad": 2.9862
+    },
+    {
+      "id": 145,
+      "name": "court_tree_9",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_1",
+      "position": [
+        -19.2492,
+        0.0,
+        -109.6143
+      ],
+      "height": 8.423,
+      "crown_radius": 1.792,
+      "scale": 1.0528,
+      "rotation_y_rad": 5.1186
+    },
+    {
+      "id": 146,
+      "name": "court_tree_10",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_1",
+      "position": [
+        -17.5319,
+        0.0,
+        -111.1983
+      ],
+      "height": 11.757,
+      "crown_radius": 2.234,
+      "scale": 1.0886,
+      "rotation_y_rad": 1.7388
+    },
+    {
+      "id": 147,
+      "name": "court_tree_11",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_1",
+      "position": [
+        -17.2305,
+        0.0,
+        -107.8204
+      ],
+      "height": 6.056,
+      "crown_radius": 2.036,
+      "scale": 1.0441,
+      "rotation_y_rad": 3.6894
+    },
+    {
+      "id": 148,
+      "name": "court_tree_12",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_2",
+      "position": [
+        47.1851,
+        0.0,
+        -30.6035
+      ],
+      "height": 9.221,
+      "crown_radius": 1.846,
+      "scale": 0.9605,
+      "rotation_y_rad": 3.9759
+    },
+    {
+      "id": 149,
+      "name": "court_tree_13",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_2",
+      "position": [
+        44.4647,
+        0.0,
+        -28.9285
+      ],
+      "height": 11.518,
+      "crown_radius": 2.188,
+      "scale": 1.0665,
+      "rotation_y_rad": 5.4257
+    },
+    {
+      "id": 150,
+      "name": "court_tree_14",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_2",
+      "position": [
+        43.8305,
+        0.0,
+        -31.0386
+      ],
+      "height": 8.652,
+      "crown_radius": 1.841,
+      "scale": 1.0815,
+      "rotation_y_rad": 4.0815
+    },
+    {
+      "id": 151,
+      "name": "court_tree_15",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_2",
+      "position": [
+        76.723,
+        0.0,
+        -62.9407
+      ],
+      "height": 6.14,
+      "crown_radius": 2.064,
+      "scale": 1.0586,
+      "rotation_y_rad": 2.5016
+    },
+    {
+      "id": 152,
+      "name": "court_tree_16",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_2",
+      "position": [
+        74.5019,
+        0.0,
+        -61.6548
+      ],
+      "height": 6.208,
+      "crown_radius": 1.321,
+      "scale": 0.776,
+      "rotation_y_rad": 2.5552
+    },
+    {
+      "id": 153,
+      "name": "court_tree_17",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_2",
+      "position": [
+        74.7573,
+        0.0,
+        -65.754
+      ],
+      "height": 7.34,
+      "crown_radius": 1.47,
+      "scale": 0.7646,
+      "rotation_y_rad": 4.7192
+    },
+    {
+      "id": 154,
+      "name": "court_tree_18",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_2",
+      "position": [
+        78.2057,
+        0.0,
+        -65.2719
+      ],
+      "height": 10.935,
+      "crown_radius": 2.078,
+      "scale": 1.0125,
+      "rotation_y_rad": 5.0496
+    },
+    {
+      "id": 155,
+      "name": "court_tree_19",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_2",
+      "position": [
+        93.798,
+        0.0,
+        -32.3601
+      ],
+      "height": 10.642,
+      "crown_radius": 2.131,
+      "scale": 1.1085,
+      "rotation_y_rad": 2.0595
+    },
+    {
+      "id": 156,
+      "name": "court_tree_20",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_2",
+      "position": [
+        91.7244,
+        0.0,
+        -34.3776
+      ],
+      "height": 4.554,
+      "crown_radius": 1.531,
+      "scale": 0.7851,
+      "rotation_y_rad": 1.1558
+    },
+    {
+      "id": 157,
+      "name": "court_tree_21",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_2",
+      "position": [
+        93.1014,
+        0.0,
+        -36.4957
+      ],
+      "height": 10.479,
+      "crown_radius": 1.991,
+      "scale": 0.9702,
+      "rotation_y_rad": 0.8226
+    },
+    {
+      "id": 158,
+      "name": "court_tree_22",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_2",
+      "position": [
+        94.8197,
+        0.0,
+        -34.088
+      ],
+      "height": 8.394,
+      "crown_radius": 1.786,
+      "scale": 1.0492,
+      "rotation_y_rad": 5.7839
+    },
+    {
+      "id": 159,
+      "name": "court_tree_23",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_2",
+      "position": [
+        84.5535,
+        0.0,
+        -70.9986
+      ],
+      "height": 11.871,
+      "crown_radius": 2.255,
+      "scale": 1.0992,
+      "rotation_y_rad": 1.8044
+    },
+    {
+      "id": 160,
+      "name": "court_tree_24",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_2",
+      "position": [
+        86.1898,
+        0.0,
+        -71.9897
+      ],
+      "height": 5.12,
+      "crown_radius": 1.721,
+      "scale": 0.8827,
+      "rotation_y_rad": 4.5184
+    },
+    {
+      "id": 161,
+      "name": "court_tree_25",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_2",
+      "position": [
+        86.9475,
+        0.0,
+        -69.9183
+      ],
+      "height": 7.845,
+      "crown_radius": 1.571,
+      "scale": 0.8172,
+      "rotation_y_rad": 3.4221
+    },
+    {
+      "id": 162,
+      "name": "court_tree_26",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_3",
+      "position": [
+        51.1097,
+        0.0,
+        23.8999
+      ],
+      "height": 9.134,
+      "crown_radius": 1.735,
+      "scale": 0.8457,
+      "rotation_y_rad": 2.9501
+    },
+    {
+      "id": 163,
+      "name": "court_tree_27",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_3",
+      "position": [
+        49.5017,
+        0.0,
+        25.5419
+      ],
+      "height": 7.649,
+      "crown_radius": 1.627,
+      "scale": 0.9561,
+      "rotation_y_rad": 2.5231
+    },
+    {
+      "id": 164,
+      "name": "court_tree_28",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_3",
+      "position": [
+        47.2111,
+        0.0,
+        23.6867
+      ],
+      "height": 5.744,
+      "crown_radius": 1.931,
+      "scale": 0.9904,
+      "rotation_y_rad": 2.4494
+    },
+    {
+      "id": 165,
+      "name": "court_tree_29",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_3",
+      "position": [
+        49.5518,
+        0.0,
+        21.5012
+      ],
+      "height": 7.435,
+      "crown_radius": 1.489,
+      "scale": 0.7744,
+      "rotation_y_rad": 5.3321
+    },
+    {
+      "id": 166,
+      "name": "court_tree_30",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_3",
+      "position": [
+        94.1358,
+        0.0,
+        35.1662
+      ],
+      "height": 6.261,
+      "crown_radius": 1.332,
+      "scale": 0.7826,
+      "rotation_y_rad": 1.3874
+    },
+    {
+      "id": 167,
+      "name": "court_tree_31",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_3",
+      "position": [
+        91.682,
+        0.0,
+        35.8658
+      ],
+      "height": 10.672,
+      "crown_radius": 2.137,
+      "scale": 1.1117,
+      "rotation_y_rad": 0.3775
+    },
+    {
+      "id": 168,
+      "name": "court_tree_32",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_3",
+      "position": [
+        91.7712,
+        0.0,
+        33.6384
+      ],
+      "height": 9.752,
+      "crown_radius": 1.853,
+      "scale": 0.9029,
+      "rotation_y_rad": 3.8022
+    },
+    {
+      "id": 169,
+      "name": "court_tree_33",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_3",
+      "position": [
+        94.9438,
+        0.0,
+        32.297
+      ],
+      "height": 5.928,
+      "crown_radius": 1.993,
+      "scale": 1.022,
+      "rotation_y_rad": 1.1993
+    },
+    {
+      "id": 170,
+      "name": "court_tree_34",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_3",
+      "position": [
+        75.9786,
+        0.0,
+        65.2478
+      ],
+      "height": 4.413,
+      "crown_radius": 1.484,
+      "scale": 0.7608,
+      "rotation_y_rad": 4.5515
+    },
+    {
+      "id": 171,
+      "name": "court_tree_35",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_3",
+      "position": [
+        74.957,
+        0.0,
+        63.5926
+      ],
+      "height": 11.367,
+      "crown_radius": 2.16,
+      "scale": 1.0525,
+      "rotation_y_rad": 2.0647
+    },
+    {
+      "id": 172,
+      "name": "court_tree_36",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_3",
+      "position": [
+        75.8689,
+        0.0,
+        61.0275
+      ],
+      "height": 8.469,
+      "crown_radius": 1.802,
+      "scale": 1.0586,
+      "rotation_y_rad": 4.2837
+    },
+    {
+      "id": 173,
+      "name": "court_tree_37",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_3",
+      "position": [
+        76.9106,
+        0.0,
+        63.5546
+      ],
+      "height": 9.366,
+      "crown_radius": 1.875,
+      "scale": 0.9757,
+      "rotation_y_rad": 5.3656
+    },
+    {
+      "id": 174,
+      "name": "court_tree_38",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_3",
+      "position": [
+        102.5844,
+        0.0,
+        39.9717
+      ],
+      "height": 9.075,
+      "crown_radius": 1.724,
+      "scale": 0.8403,
+      "rotation_y_rad": 0.3438
+    },
+    {
+      "id": 175,
+      "name": "court_tree_39",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_3",
+      "position": [
+        102.4843,
+        0.0,
+        37.546
+      ],
+      "height": 5.395,
+      "crown_radius": 1.814,
+      "scale": 0.9301,
+      "rotation_y_rad": 4.7828
+    },
+    {
+      "id": 176,
+      "name": "court_tree_40",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_3",
+      "position": [
+        105.0499,
+        0.0,
+        37.1798
+      ],
+      "height": 9.931,
+      "crown_radius": 1.988,
+      "scale": 1.0345,
+      "rotation_y_rad": 1.6114
+    },
+    {
+      "id": 177,
+      "name": "court_tree_41",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_3",
+      "position": [
+        104.914,
+        0.0,
+        39.4724
+      ],
+      "height": 7.916,
+      "crown_radius": 1.684,
+      "scale": 0.9895,
+      "rotation_y_rad": 3.333
+    },
+    {
+      "id": 178,
+      "name": "court_tree_42",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_4",
+      "position": [
+        6.5636,
+        0.0,
+        53.9676
+      ],
+      "height": 8.897,
+      "crown_radius": 1.893,
+      "scale": 1.1122,
+      "rotation_y_rad": 2.2364
+    },
+    {
+      "id": 179,
+      "name": "court_tree_43",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_4",
+      "position": [
+        4.453,
+        0.0,
+        54.9987
+      ],
+      "height": 6.057,
+      "crown_radius": 2.036,
+      "scale": 1.0443,
+      "rotation_y_rad": 4.9007
+    },
+    {
+      "id": 180,
+      "name": "court_tree_44",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_4",
+      "position": [
+        3.9865,
+        0.0,
+        52.6935
+      ],
+      "height": 8.376,
+      "crown_radius": 1.591,
+      "scale": 0.7756,
+      "rotation_y_rad": 0.5401
+    },
+    {
+      "id": 181,
+      "name": "court_tree_45",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_4",
+      "position": [
+        17.7413,
+        0.0,
+        98.6299
+      ],
+      "height": 9.601,
+      "crown_radius": 1.922,
+      "scale": 1.0001,
+      "rotation_y_rad": 5.6904
+    },
+    {
+      "id": 182,
+      "name": "court_tree_46",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_4",
+      "position": [
+        15.4517,
+        0.0,
+        97.0284
+      ],
+      "height": 4.76,
+      "crown_radius": 1.6,
+      "scale": 0.8208,
+      "rotation_y_rad": 3.0384
+    },
+    {
+      "id": 183,
+      "name": "court_tree_47",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_4",
+      "position": [
+        -16.8803,
+        0.0,
+        99.8604
+      ],
+      "height": 10.21,
+      "crown_radius": 1.94,
+      "scale": 0.9454,
+      "rotation_y_rad": 4.39
+    },
+    {
+      "id": 184,
+      "name": "court_tree_48",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_4",
+      "position": [
+        -18.0033,
+        0.0,
+        98.2584
+      ],
+      "height": 6.535,
+      "crown_radius": 1.39,
+      "scale": 0.8168,
+      "rotation_y_rad": 5.3314
+    },
+    {
+      "id": 185,
+      "name": "court_tree_49",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_4",
+      "position": [
+        -17.4185,
+        0.0,
+        95.2119
+      ],
+      "height": 7.913,
+      "crown_radius": 1.584,
+      "scale": 0.8242,
+      "rotation_y_rad": 1.7137
+    },
+    {
+      "id": 186,
+      "name": "court_tree_50",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_4",
+      "position": [
+        -14.6989,
+        0.0,
+        97.6404
+      ],
+      "height": 5.294,
+      "crown_radius": 1.78,
+      "scale": 0.9127,
+      "rotation_y_rad": 3.2313
+    },
+    {
+      "id": 187,
+      "name": "court_tree_51",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_4",
+      "position": [
+        18.2771,
+        0.0,
+        109.7214
+      ],
+      "height": 6.15,
+      "crown_radius": 2.068,
+      "scale": 1.0603,
+      "rotation_y_rad": 4.3112
+    },
+    {
+      "id": 188,
+      "name": "court_tree_52",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_4",
+      "position": [
+        19.9513,
+        0.0,
+        107.2233
+      ],
+      "height": 7.733,
+      "crown_radius": 1.645,
+      "scale": 0.9666,
+      "rotation_y_rad": 1.193
+    },
+    {
+      "id": 189,
+      "name": "court_tree_53",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_4",
+      "position": [
+        20.6611,
+        0.0,
+        110.1771
+      ],
+      "height": 8.519,
+      "crown_radius": 1.619,
+      "scale": 0.7888,
+      "rotation_y_rad": 0.1835
+    },
+    {
+      "id": 190,
+      "name": "court_tree_54",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_5",
+      "position": [
+        -44.144,
+        0.0,
+        30.8374
+      ],
+      "height": 5.098,
+      "crown_radius": 1.714,
+      "scale": 0.8791,
+      "rotation_y_rad": 2.2351
+    },
+    {
+      "id": 191,
+      "name": "court_tree_55",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_5",
+      "position": [
+        -47.1487,
+        0.0,
+        31.628
+      ],
+      "height": 12.029,
+      "crown_radius": 2.285,
+      "scale": 1.1138,
+      "rotation_y_rad": 3.4387
+    },
+    {
+      "id": 192,
+      "name": "court_tree_56",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_5",
+      "position": [
+        -75.4203,
+        0.0,
+        64.3126
+      ],
+      "height": 9.027,
+      "crown_radius": 1.715,
+      "scale": 0.8358,
+      "rotation_y_rad": 2.5227
+    },
+    {
+      "id": 193,
+      "name": "court_tree_57",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_5",
+      "position": [
+        -77.2844,
+        0.0,
+        64.6289
+      ],
+      "height": 6.152,
+      "crown_radius": 2.068,
+      "scale": 1.0608,
+      "rotation_y_rad": 4.7019
+    },
+    {
+      "id": 194,
+      "name": "court_tree_58",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_5",
+      "position": [
+        -77.6676,
+        0.0,
+        62.2628
+      ],
+      "height": 8.227,
+      "crown_radius": 1.75,
+      "scale": 1.0284,
+      "rotation_y_rad": 1.3998
+    },
+    {
+      "id": 195,
+      "name": "court_tree_59",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_5",
+      "position": [
+        -75.3892,
+        0.0,
+        62.5375
+      ],
+      "height": 7.525,
+      "crown_radius": 1.507,
+      "scale": 0.7839,
+      "rotation_y_rad": 3.652
+    },
+    {
+      "id": 196,
+      "name": "court_tree_60",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_5",
+      "position": [
+        -92.7743,
+        0.0,
+        35.6818
+      ],
+      "height": 8.062,
+      "crown_radius": 1.715,
+      "scale": 1.0078,
+      "rotation_y_rad": 3.617
+    },
+    {
+      "id": 197,
+      "name": "court_tree_61",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_5",
+      "position": [
+        -95.464,
+        0.0,
+        34.6117
+      ],
+      "height": 9.153,
+      "crown_radius": 1.833,
+      "scale": 0.9535,
+      "rotation_y_rad": 0.468
+    },
+    {
+      "id": 198,
+      "name": "court_tree_62",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_5",
+      "position": [
+        -93.3174,
+        0.0,
+        31.9643
+      ],
+      "height": 6.03,
+      "crown_radius": 2.027,
+      "scale": 1.0397,
+      "rotation_y_rad": 0.4504
+    },
+    {
+      "id": 199,
+      "name": "court_tree_63",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_5",
+      "position": [
+        -91.6343,
+        0.0,
+        33.9349
+      ],
+      "height": 9.614,
+      "crown_radius": 1.827,
+      "scale": 0.8901,
+      "rotation_y_rad": 1.0523
+    },
+    {
+      "id": 200,
+      "name": "court_tree_64",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_5",
+      "position": [
+        -85.753,
+        0.0,
+        71.2638
+      ],
+      "height": 8.34,
+      "crown_radius": 1.67,
+      "scale": 0.8687,
+      "rotation_y_rad": 2.8161
+    },
+    {
+      "id": 201,
+      "name": "court_tree_65",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_5",
+      "position": [
+        -86.3446,
+        0.0,
+        69.4475
+      ],
+      "height": 8.057,
+      "crown_radius": 1.714,
+      "scale": 1.0071,
+      "rotation_y_rad": 0.6604
+    },
+    {
+      "id": 202,
+      "name": "court_tree_66",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_5",
+      "position": [
+        -83.5845,
+        0.0,
+        71.4437
+      ],
+      "height": 5.003,
+      "crown_radius": 1.682,
+      "scale": 0.8625,
+      "rotation_y_rad": 1.896
+    },
+    {
+      "id": 203,
+      "name": "court_tree_67",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_6",
+      "position": [
+        -46.8759,
+        0.0,
+        -23.011
+      ],
+      "height": 8.188,
+      "crown_radius": 1.639,
+      "scale": 0.8529,
+      "rotation_y_rad": 3.5109
+    },
+    {
+      "id": 204,
+      "name": "court_tree_68",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_6",
+      "position": [
+        -48.9158,
+        0.0,
+        -21.2431
+      ],
+      "height": 11.321,
+      "crown_radius": 2.151,
+      "scale": 1.0483,
+      "rotation_y_rad": 3.6304
+    },
+    {
+      "id": 205,
+      "name": "court_tree_69",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_6",
+      "position": [
+        -50.8162,
+        0.0,
+        -23.5864
+      ],
+      "height": 8.839,
+      "crown_radius": 1.881,
+      "scale": 1.1048,
+      "rotation_y_rad": 1.4958
+    },
+    {
+      "id": 206,
+      "name": "court_tree_70",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_6",
+      "position": [
+        -48.7354,
+        0.0,
+        -25.1865
+      ],
+      "height": 4.615,
+      "crown_radius": 1.552,
+      "scale": 0.7957,
+      "rotation_y_rad": 2.2478
+    },
+    {
+      "id": 207,
+      "name": "court_tree_71",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_6",
+      "position": [
+        -91.9402,
+        0.0,
+        -32.7781
+      ],
+      "height": 4.763,
+      "crown_radius": 1.601,
+      "scale": 0.8213,
+      "rotation_y_rad": 1.8893
+    },
+    {
+      "id": 208,
+      "name": "court_tree_72",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_6",
+      "position": [
+        -94.3483,
+        0.0,
+        -32.8066
+      ],
+      "height": 7.141,
+      "crown_radius": 1.519,
+      "scale": 0.8926,
+      "rotation_y_rad": 0.0463
+    },
+    {
+      "id": 209,
+      "name": "court_tree_73",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_6",
+      "position": [
+        -93.5791,
+        0.0,
+        -34.7132
+      ],
+      "height": 8.169,
+      "crown_radius": 1.636,
+      "scale": 0.8509,
+      "rotation_y_rad": 5.4951
+    },
+    {
+      "id": 210,
+      "name": "court_tree_74",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_6",
+      "position": [
+        -76.2248,
+        0.0,
+        -62.6726
+      ],
+      "height": 7.343,
+      "crown_radius": 1.47,
+      "scale": 0.7649,
+      "rotation_y_rad": 4.9586
+    },
+    {
+      "id": 211,
+      "name": "court_tree_75",
+      "variant": 0,
+      "species": "slender_canopy_sm",
+      "tag": "court_notch_6",
+      "position": [
+        -104.503,
+        0.0,
+        -36.7446
+      ],
+      "height": 7.042,
+      "crown_radius": 1.498,
+      "scale": 0.8802,
+      "rotation_y_rad": 5.2159
+    },
+    {
+      "id": 212,
+      "name": "court_tree_76",
+      "variant": 2,
+      "species": "slender_canopy_tall",
+      "tag": "court_notch_6",
+      "position": [
+        -105.492,
+        0.0,
+        -39.7749
+      ],
+      "height": 11.832,
+      "crown_radius": 2.248,
+      "scale": 1.0955,
+      "rotation_y_rad": 1.3758
+    },
+    {
+      "id": 213,
+      "name": "court_tree_77",
+      "variant": 4,
+      "species": "spreading_canopy_low",
+      "tag": "court_notch_6",
+      "position": [
+        -101.8269,
+        0.0,
+        -40.2087
+      ],
+      "height": 6.247,
+      "crown_radius": 2.1,
+      "scale": 1.077,
+      "rotation_y_rad": 2.2683
+    },
+    {
+      "id": 214,
+      "name": "court_tree_78",
+      "variant": 1,
+      "species": "slender_canopy_mid",
+      "tag": "court_notch_6",
+      "position": [
+        -102.5075,
+        0.0,
+        -37.948
+      ],
+      "height": 10.543,
+      "crown_radius": 2.111,
+      "scale": 1.0983,
+      "rotation_y_rad": 0.1946
+    }
+  ],
+  "court_shrubs": [
+    {
+      "id": 1,
+      "name": "court_shrub_1",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -3.6721,
+        0.0,
+        -98.9745
+      ],
+      "height": 1.307,
+      "crown_radius": 0.747,
+      "scale": 0.9339,
+      "rotation_y_rad": 0.177
+    },
+    {
+      "id": 2,
+      "name": "court_shrub_2",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -4.2275,
+        0.0,
+        -108.0257
+      ],
+      "height": 1.181,
+      "crown_radius": 0.675,
+      "scale": 0.8438,
+      "rotation_y_rad": 1.461
+    },
+    {
+      "id": 3,
+      "name": "court_shrub_3",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -3.9921,
+        0.0,
+        -111.9577
+      ],
+      "height": 1.066,
+      "crown_radius": 0.609,
+      "scale": 0.7613,
+      "rotation_y_rad": 4.8765
+    },
+    {
+      "id": 4,
+      "name": "court_shrub_4",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        3.5793,
+        0.0,
+        -96.8322
+      ],
+      "height": 1.341,
+      "crown_radius": 0.766,
+      "scale": 0.9577,
+      "rotation_y_rad": 0.1657
+    },
+    {
+      "id": 5,
+      "name": "court_shrub_5",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        4.1403,
+        0.0,
+        -99.6351
+      ],
+      "height": 1.272,
+      "crown_radius": 0.727,
+      "scale": 0.9084,
+      "rotation_y_rad": 3.1849
+    },
+    {
+      "id": 6,
+      "name": "court_shrub_6",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        4.2827,
+        0.0,
+        -108.6827
+      ],
+      "height": 1.228,
+      "crown_radius": 0.702,
+      "scale": 0.8773,
+      "rotation_y_rad": 4.9997
+    },
+    {
+      "id": 7,
+      "name": "court_shrub_7",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        4.2466,
+        0.0,
+        -112.424
+      ],
+      "height": 1.073,
+      "crown_radius": 0.613,
+      "scale": 0.7663,
+      "rotation_y_rad": 2.662
+    },
+    {
+      "id": 8,
+      "name": "court_shrub_8",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -11.8197,
+        0.0,
+        -96.7434
+      ],
+      "height": 1.186,
+      "crown_radius": 0.678,
+      "scale": 0.8472,
+      "rotation_y_rad": 3.7001
+    },
+    {
+      "id": 9,
+      "name": "court_shrub_9",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -9.0731,
+        0.0,
+        -99.8124
+      ],
+      "height": 1.207,
+      "crown_radius": 0.69,
+      "scale": 0.8622,
+      "rotation_y_rad": 1.0767
+    },
+    {
+      "id": 10,
+      "name": "court_shrub_10",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        11.2284,
+        0.0,
+        -96.5969
+      ],
+      "height": 1.037,
+      "crown_radius": 0.593,
+      "scale": 0.7409,
+      "rotation_y_rad": 3.0455
+    },
+    {
+      "id": 11,
+      "name": "court_shrub_11",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        8.7427,
+        0.0,
+        -99.9784
+      ],
+      "height": 1.067,
+      "crown_radius": 0.61,
+      "scale": 0.762,
+      "rotation_y_rad": 5.9147
+    },
+    {
+      "id": 12,
+      "name": "court_shrub_12",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -11.52,
+        0.0,
+        -108.2229
+      ],
+      "height": 1.234,
+      "crown_radius": 0.705,
+      "scale": 0.8815,
+      "rotation_y_rad": 6.2455
+    },
+    {
+      "id": 13,
+      "name": "court_shrub_13",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        12.1467,
+        0.0,
+        -108.4458
+      ],
+      "height": 1.26,
+      "crown_radius": 0.72,
+      "scale": 0.9002,
+      "rotation_y_rad": 4.1867
+    },
+    {
+      "id": 14,
+      "name": "court_shrub_14",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -2.667,
+        0.0,
+        -52.3044
+      ],
+      "height": 1.12,
+      "crown_radius": 0.64,
+      "scale": 0.7998,
+      "rotation_y_rad": 1.8917
+    },
+    {
+      "id": 15,
+      "name": "court_shrub_15",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        -5.454,
+        0.0,
+        -56.5217
+      ],
+      "height": 1.247,
+      "crown_radius": 0.713,
+      "scale": 0.8906,
+      "rotation_y_rad": 3.4424
+    },
+    {
+      "id": 16,
+      "name": "court_shrub_16",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_1",
+      "position": [
+        3.3117,
+        0.0,
+        -58.3444
+      ],
+      "height": 1.115,
+      "crown_radius": 0.637,
+      "scale": 0.7963,
+      "rotation_y_rad": 5.7329
+    },
+    {
+      "id": 17,
+      "name": "court_shrub_17",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        91.3455,
+        0.0,
+        -58.0195
+      ],
+      "height": 1.205,
+      "crown_radius": 0.689,
+      "scale": 0.8607,
+      "rotation_y_rad": 3.5858
+    },
+    {
+      "id": 18,
+      "name": "court_shrub_18",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        94.2376,
+        0.0,
+        -59.6545
+      ],
+      "height": 1.176,
+      "crown_radius": 0.672,
+      "scale": 0.8401,
+      "rotation_y_rad": 4.1584
+    },
+    {
+      "id": 19,
+      "name": "court_shrub_19",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        85.7224,
+        0.0,
+        -45.1805
+      ],
+      "height": 1.231,
+      "crown_radius": 0.704,
+      "scale": 0.8796,
+      "rotation_y_rad": 0.4656
+    },
+    {
+      "id": 20,
+      "name": "court_shrub_20",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        88.3001,
+        0.0,
+        -46.1335
+      ],
+      "height": 1.297,
+      "crown_radius": 0.741,
+      "scale": 0.9265,
+      "rotation_y_rad": 3.4408
+    },
+    {
+      "id": 21,
+      "name": "court_shrub_21",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        96.6202,
+        0.0,
+        -51.0552
+      ],
+      "height": 1.04,
+      "crown_radius": 0.594,
+      "scale": 0.743,
+      "rotation_y_rad": 4.7496
+    },
+    {
+      "id": 22,
+      "name": "court_shrub_22",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        99.3945,
+        0.0,
+        -51.9532
+      ],
+      "height": 1.107,
+      "crown_radius": 0.633,
+      "scale": 0.7909,
+      "rotation_y_rad": 4.9323
+    },
+    {
+      "id": 23,
+      "name": "court_shrub_23",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        77.9396,
+        0.0,
+        -58.082
+      ],
+      "height": 1.278,
+      "crown_radius": 0.73,
+      "scale": 0.9127,
+      "rotation_y_rad": 0.3311
+    },
+    {
+      "id": 24,
+      "name": "court_shrub_24",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        82.2821,
+        0.0,
+        -57.7976
+      ],
+      "height": 1.228,
+      "crown_radius": 0.701,
+      "scale": 0.8768,
+      "rotation_y_rad": 2.0669
+    },
+    {
+      "id": 25,
+      "name": "court_shrub_25",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        89.4884,
+        0.0,
+        -38.0567
+      ],
+      "height": 1.133,
+      "crown_radius": 0.647,
+      "scale": 0.8092,
+      "rotation_y_rad": 2.2991
+    },
+    {
+      "id": 26,
+      "name": "court_shrub_26",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        90.8626,
+        0.0,
+        -42.2232
+      ],
+      "height": 1.119,
+      "crown_radius": 0.639,
+      "scale": 0.7994,
+      "rotation_y_rad": 4.621
+    },
+    {
+      "id": 27,
+      "name": "court_shrub_27",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        88.1352,
+        0.0,
+        -64.0829
+      ],
+      "height": 1.268,
+      "crown_radius": 0.725,
+      "scale": 0.9056,
+      "rotation_y_rad": 4.1894
+    },
+    {
+      "id": 28,
+      "name": "court_shrub_28",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        99.887,
+        0.0,
+        -43.9154
+      ],
+      "height": 1.14,
+      "crown_radius": 0.651,
+      "scale": 0.8143,
+      "rotation_y_rad": 5.1776
+    },
+    {
+      "id": 29,
+      "name": "court_shrub_29",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        46.5092,
+        0.0,
+        -32.8099
+      ],
+      "height": 1.08,
+      "crown_radius": 0.617,
+      "scale": 0.7712,
+      "rotation_y_rad": 3.1847
+    },
+    {
+      "id": 30,
+      "name": "court_shrub_30",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_2",
+      "position": [
+        51.9134,
+        0.0,
+        -26.1226
+      ],
+      "height": 1.092,
+      "crown_radius": 0.624,
+      "scale": 0.7798,
+      "rotation_y_rad": 1.1448
+    },
+    {
+      "id": 31,
+      "name": "court_shrub_31",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        95.7042,
+        0.0,
+        50.4441
+      ],
+      "height": 1.285,
+      "crown_radius": 0.734,
+      "scale": 0.9178,
+      "rotation_y_rad": 3.6956
+    },
+    {
+      "id": 32,
+      "name": "court_shrub_32",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        99.0276,
+        0.0,
+        52.3746
+      ],
+      "height": 1.316,
+      "crown_radius": 0.752,
+      "scale": 0.9398,
+      "rotation_y_rad": 0.9138
+    },
+    {
+      "id": 33,
+      "name": "court_shrub_33",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        81.5763,
+        0.0,
+        51.6042
+      ],
+      "height": 1.154,
+      "crown_radius": 0.66,
+      "scale": 0.8246,
+      "rotation_y_rad": 4.5183
+    },
+    {
+      "id": 34,
+      "name": "court_shrub_34",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        84.074,
+        0.0,
+        53.2765
+      ],
+      "height": 1.123,
+      "crown_radius": 0.642,
+      "scale": 0.8021,
+      "rotation_y_rad": 3.5173
+    },
+    {
+      "id": 35,
+      "name": "court_shrub_35",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        92.0421,
+        0.0,
+        58.6012
+      ],
+      "height": 1.043,
+      "crown_radius": 0.596,
+      "scale": 0.7449,
+      "rotation_y_rad": 2.9137
+    },
+    {
+      "id": 36,
+      "name": "court_shrub_36",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        95.1162,
+        0.0,
+        60.0396
+      ],
+      "height": 1.122,
+      "crown_radius": 0.641,
+      "scale": 0.8012,
+      "rotation_y_rad": 1.6971
+    },
+    {
+      "id": 37,
+      "name": "court_shrub_37",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        89.0192,
+        0.0,
+        38.54
+      ],
+      "height": 1.172,
+      "crown_radius": 0.67,
+      "scale": 0.8374,
+      "rotation_y_rad": 4.8788
+    },
+    {
+      "id": 38,
+      "name": "court_shrub_38",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        90.877,
+        0.0,
+        42.7357
+      ],
+      "height": 1.169,
+      "crown_radius": 0.668,
+      "scale": 0.835,
+      "rotation_y_rad": 5.0214
+    },
+    {
+      "id": 39,
+      "name": "court_shrub_39",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        77.738,
+        0.0,
+        57.8956
+      ],
+      "height": 1.211,
+      "crown_radius": 0.692,
+      "scale": 0.8647,
+      "rotation_y_rad": 3.8507
+    },
+    {
+      "id": 40,
+      "name": "court_shrub_40",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        82.3663,
+        0.0,
+        57.3034
+      ],
+      "height": 1.135,
+      "crown_radius": 0.649,
+      "scale": 0.811,
+      "rotation_y_rad": 1.7657
+    },
+    {
+      "id": 41,
+      "name": "court_shrub_41",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        99.3689,
+        0.0,
+        44.1996
+      ],
+      "height": 1.175,
+      "crown_radius": 0.671,
+      "scale": 0.8392,
+      "rotation_y_rad": 1.9829
+    },
+    {
+      "id": 42,
+      "name": "court_shrub_42",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        87.9394,
+        0.0,
+        64.7846
+      ],
+      "height": 1.293,
+      "crown_radius": 0.739,
+      "scale": 0.9235,
+      "rotation_y_rad": 3.3338
+    },
+    {
+      "id": 43,
+      "name": "court_shrub_43",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_3",
+      "position": [
+        48.7858,
+        0.0,
+        31.9229
+      ],
+      "height": 1.301,
+      "crown_radius": 0.743,
+      "scale": 0.929,
+      "rotation_y_rad": 4.7421
+    },
+    {
+      "id": 44,
+      "name": "court_shrub_44",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        4.0717,
+        0.0,
+        108.0867
+      ],
+      "height": 1.187,
+      "crown_radius": 0.678,
+      "scale": 0.848,
+      "rotation_y_rad": 2.4677
+    },
+    {
+      "id": 45,
+      "name": "court_shrub_45",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        4.4806,
+        0.0,
+        111.5466
+      ],
+      "height": 1.125,
+      "crown_radius": 0.643,
+      "scale": 0.8036,
+      "rotation_y_rad": 4.4719
+    },
+    {
+      "id": 46,
+      "name": "court_shrub_46",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -3.9818,
+        0.0,
+        96.8433
+      ],
+      "height": 1.141,
+      "crown_radius": 0.652,
+      "scale": 0.8153,
+      "rotation_y_rad": 5.3464
+    },
+    {
+      "id": 47,
+      "name": "court_shrub_47",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -4.0348,
+        0.0,
+        99.5658
+      ],
+      "height": 1.198,
+      "crown_radius": 0.684,
+      "scale": 0.8554,
+      "rotation_y_rad": 2.4774
+    },
+    {
+      "id": 48,
+      "name": "court_shrub_48",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -3.9631,
+        0.0,
+        108.9422
+      ],
+      "height": 1.091,
+      "crown_radius": 0.623,
+      "scale": 0.7794,
+      "rotation_y_rad": 3.6183
+    },
+    {
+      "id": 49,
+      "name": "court_shrub_49",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -4.1355,
+        0.0,
+        112.4683
+      ],
+      "height": 1.043,
+      "crown_radius": 0.596,
+      "scale": 0.7447,
+      "rotation_y_rad": 6.1624
+    },
+    {
+      "id": 50,
+      "name": "court_shrub_50",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        11.4524,
+        0.0,
+        96.4442
+      ],
+      "height": 1.315,
+      "crown_radius": 0.751,
+      "scale": 0.9392,
+      "rotation_y_rad": 3.0036
+    },
+    {
+      "id": 51,
+      "name": "court_shrub_51",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        8.9231,
+        0.0,
+        99.7527
+      ],
+      "height": 1.131,
+      "crown_radius": 0.647,
+      "scale": 0.8081,
+      "rotation_y_rad": 1.7182
+    },
+    {
+      "id": 52,
+      "name": "court_shrub_52",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -11.4544,
+        0.0,
+        96.7323
+      ],
+      "height": 1.117,
+      "crown_radius": 0.638,
+      "scale": 0.7978,
+      "rotation_y_rad": 5.193
+    },
+    {
+      "id": 53,
+      "name": "court_shrub_53",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -8.6433,
+        0.0,
+        100.1142
+      ],
+      "height": 1.189,
+      "crown_radius": 0.679,
+      "scale": 0.8491,
+      "rotation_y_rad": 0.4439
+    },
+    {
+      "id": 54,
+      "name": "court_shrub_54",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        11.5115,
+        0.0,
+        108.6553
+      ],
+      "height": 1.287,
+      "crown_radius": 0.735,
+      "scale": 0.919,
+      "rotation_y_rad": 3.0118
+    },
+    {
+      "id": 55,
+      "name": "court_shrub_55",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -11.9831,
+        0.0,
+        108.4798
+      ],
+      "height": 1.268,
+      "crown_radius": 0.725,
+      "scale": 0.9059,
+      "rotation_y_rad": 3.7947
+    },
+    {
+      "id": 56,
+      "name": "court_shrub_56",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        2.6268,
+        0.0,
+        52.2117
+      ],
+      "height": 1.167,
+      "crown_radius": 0.667,
+      "scale": 0.8337,
+      "rotation_y_rad": 6.01
+    },
+    {
+      "id": 57,
+      "name": "court_shrub_57",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        5.5256,
+        0.0,
+        56.744
+      ],
+      "height": 1.211,
+      "crown_radius": 0.692,
+      "scale": 0.8647,
+      "rotation_y_rad": 2.1116
+    },
+    {
+      "id": 58,
+      "name": "court_shrub_58",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_4",
+      "position": [
+        -3.5811,
+        0.0,
+        57.8814
+      ],
+      "height": 1.079,
+      "crown_radius": 0.616,
+      "scale": 0.7706,
+      "rotation_y_rad": 4.9599
+    },
+    {
+      "id": 59,
+      "name": "court_shrub_59",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -91.2664,
+        0.0,
+        58.1767
+      ],
+      "height": 1.246,
+      "crown_radius": 0.712,
+      "scale": 0.8898,
+      "rotation_y_rad": 3.5369
+    },
+    {
+      "id": 60,
+      "name": "court_shrub_60",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -94.4865,
+        0.0,
+        59.5786
+      ],
+      "height": 1.299,
+      "crown_radius": 0.743,
+      "scale": 0.9282,
+      "rotation_y_rad": 0.6829
+    },
+    {
+      "id": 61,
+      "name": "court_shrub_61",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -85.6824,
+        0.0,
+        44.7669
+      ],
+      "height": 1.061,
+      "crown_radius": 0.606,
+      "scale": 0.758,
+      "rotation_y_rad": 3.0024
+    },
+    {
+      "id": 62,
+      "name": "court_shrub_62",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -88.4177,
+        0.0,
+        46.3354
+      ],
+      "height": 1.036,
+      "crown_radius": 0.592,
+      "scale": 0.7402,
+      "rotation_y_rad": 4.4447
+    },
+    {
+      "id": 63,
+      "name": "court_shrub_63",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -96.6704,
+        0.0,
+        50.917
+      ],
+      "height": 1.14,
+      "crown_radius": 0.651,
+      "scale": 0.8142,
+      "rotation_y_rad": 0.3332
+    },
+    {
+      "id": 64,
+      "name": "court_shrub_64",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -99.4237,
+        0.0,
+        52.6543
+      ],
+      "height": 1.134,
+      "crown_radius": 0.648,
+      "scale": 0.8098,
+      "rotation_y_rad": 4.3705
+    },
+    {
+      "id": 65,
+      "name": "court_shrub_65",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -78.1276,
+        0.0,
+        57.9904
+      ],
+      "height": 1.207,
+      "crown_radius": 0.69,
+      "scale": 0.862,
+      "rotation_y_rad": 5.5525
+    },
+    {
+      "id": 66,
+      "name": "court_shrub_66",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -82.3368,
+        0.0,
+        57.3303
+      ],
+      "height": 1.14,
+      "crown_radius": 0.652,
+      "scale": 0.8144,
+      "rotation_y_rad": 3.3101
+    },
+    {
+      "id": 67,
+      "name": "court_shrub_67",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -89.1379,
+        0.0,
+        38.4274
+      ],
+      "height": 1.15,
+      "crown_radius": 0.657,
+      "scale": 0.8213,
+      "rotation_y_rad": 6.1846
+    },
+    {
+      "id": 68,
+      "name": "court_shrub_68",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -91.1717,
+        0.0,
+        42.6034
+      ],
+      "height": 1.119,
+      "crown_radius": 0.639,
+      "scale": 0.7991,
+      "rotation_y_rad": 4.6832
+    },
+    {
+      "id": 69,
+      "name": "court_shrub_69",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -87.6912,
+        0.0,
+        64.6114
+      ],
+      "height": 1.15,
+      "crown_radius": 0.657,
+      "scale": 0.8212,
+      "rotation_y_rad": 1.2647
+    },
+    {
+      "id": 70,
+      "name": "court_shrub_70",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -99.4494,
+        0.0,
+        44.0313
+      ],
+      "height": 1.286,
+      "crown_radius": 0.735,
+      "scale": 0.9186,
+      "rotation_y_rad": 0.5441
+    },
+    {
+      "id": 71,
+      "name": "court_shrub_71",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -44.2243,
+        0.0,
+        28.4599
+      ],
+      "height": 1.294,
+      "crown_radius": 0.74,
+      "scale": 0.9245,
+      "rotation_y_rad": 3.827
+    },
+    {
+      "id": 72,
+      "name": "court_shrub_72",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -46.2267,
+        0.0,
+        32.6132
+      ],
+      "height": 1.208,
+      "crown_radius": 0.69,
+      "scale": 0.863,
+      "rotation_y_rad": 4.0488
+    },
+    {
+      "id": 73,
+      "name": "court_shrub_73",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_5",
+      "position": [
+        -52.1812,
+        0.0,
+        26.2477
+      ],
+      "height": 1.113,
+      "crown_radius": 0.636,
+      "scale": 0.7953,
+      "rotation_y_rad": 3.6808
+    },
+    {
+      "id": 74,
+      "name": "court_shrub_74",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -96.2045,
+        0.0,
+        -50.0947
+      ],
+      "height": 1.202,
+      "crown_radius": 0.687,
+      "scale": 0.8586,
+      "rotation_y_rad": 0.4039
+    },
+    {
+      "id": 75,
+      "name": "court_shrub_75",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -98.6963,
+        0.0,
+        -52.3789
+      ],
+      "height": 1.233,
+      "crown_radius": 0.705,
+      "scale": 0.881,
+      "rotation_y_rad": 5.2059
+    },
+    {
+      "id": 76,
+      "name": "court_shrub_76",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -82.2943,
+        0.0,
+        -51.3926
+      ],
+      "height": 1.162,
+      "crown_radius": 0.664,
+      "scale": 0.83,
+      "rotation_y_rad": 0.1801
+    },
+    {
+      "id": 77,
+      "name": "court_shrub_77",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -84.1115,
+        0.0,
+        -53.5641
+      ],
+      "height": 1.303,
+      "crown_radius": 0.745,
+      "scale": 0.9309,
+      "rotation_y_rad": 1.6451
+    },
+    {
+      "id": 78,
+      "name": "court_shrub_78",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -92.323,
+        0.0,
+        -58.0932
+      ],
+      "height": 1.292,
+      "crown_radius": 0.738,
+      "scale": 0.923,
+      "rotation_y_rad": 2.6076
+    },
+    {
+      "id": 79,
+      "name": "court_shrub_79",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -95.204,
+        0.0,
+        -60.1581
+      ],
+      "height": 1.073,
+      "crown_radius": 0.613,
+      "scale": 0.7668,
+      "rotation_y_rad": 4.3244
+    },
+    {
+      "id": 80,
+      "name": "court_shrub_80",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -89.3199,
+        0.0,
+        -38.438
+      ],
+      "height": 1.171,
+      "crown_radius": 0.669,
+      "scale": 0.8361,
+      "rotation_y_rad": 3.8104
+    },
+    {
+      "id": 81,
+      "name": "court_shrub_81",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -90.7576,
+        0.0,
+        -42.6068
+      ],
+      "height": 1.126,
+      "crown_radius": 0.644,
+      "scale": 0.8044,
+      "rotation_y_rad": 3.7374
+    },
+    {
+      "id": 82,
+      "name": "court_shrub_82",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -77.9641,
+        0.0,
+        -58.021
+      ],
+      "height": 1.152,
+      "crown_radius": 0.658,
+      "scale": 0.8227,
+      "rotation_y_rad": 3.3219
+    },
+    {
+      "id": 83,
+      "name": "court_shrub_83",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -81.9537,
+        0.0,
+        -57.6998
+      ],
+      "height": 1.096,
+      "crown_radius": 0.627,
+      "scale": 0.7832,
+      "rotation_y_rad": 3.9919
+    },
+    {
+      "id": 84,
+      "name": "court_shrub_84",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -99.8686,
+        0.0,
+        -43.8391
+      ],
+      "height": 1.213,
+      "crown_radius": 0.693,
+      "scale": 0.8664,
+      "rotation_y_rad": 0.733
+    },
+    {
+      "id": 85,
+      "name": "court_shrub_85",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -88.0142,
+        0.0,
+        -64.4872
+      ],
+      "height": 1.308,
+      "crown_radius": 0.747,
+      "scale": 0.934,
+      "rotation_y_rad": 4.1605
+    },
+    {
+      "id": 86,
+      "name": "court_shrub_86",
+      "variant": 3,
+      "species": "low_shrub_cluster",
+      "tag": "court_shrub_notch_6",
+      "position": [
+        -48.3425,
+        0.0,
+        -31.9922
+      ],
+      "height": 1.267,
+      "crown_radius": 0.724,
+      "scale": 0.9051,
+      "rotation_y_rad": 4.99
+    }
+  ]
+}

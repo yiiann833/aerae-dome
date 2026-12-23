@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 屋花形建築 world.glb 互動預覽檢視器</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #dce8f5; font-family: system-ui, -apple-system, sans-serif; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; z-index: 20;
+      display: flex; flex-direction: column; gap: 8px; width: 318px;
+      background: rgba(24, 26, 30, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 11px;
+      padding: 11px 13px; color: #f4f4f5; font-size: 12px; user-select: none;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.34);
+      max-height: calc(100vh - 24px); overflow-y: auto;
+    }
+    #hud.collapsed .hud-body { display: none; }
+    .hud-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 12.5px; color: #f4f4f5; }
+    .hud-body { display: flex; flex-direction: column; gap: 8px; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    button {
+      background: rgba(255, 255, 255, 0.08); color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.20); border-radius: 7px;
+      padding: 5px 8px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.38); }
+    label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #d4d4d8; font-size: 11.5px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-head" id="hud-toggle">
+      <span>預覽與視角控制</span>
+      <span id="hud-arrow" style="color:#a1a1aa;font-size:11px;">收合 ▴</span>
+    </div>
+    <div class="hud-body">
+      <div id="status" style="color:#d4d4d8;font-size:11.5px;">載入 Draco 壓縮 world.glb 中...</div>
+      <div style="color:#a1a1aa;font-size:11px;">快速切換視角：</div>
+      <div class="btn-grid">
+        <button data-cam="birdseye">罩外 45° 鳥瞰</button>
+        <button data-cam="hub">大廳廣場 (1.6m)</button>
+        <button data-cam="atrium1">屋 1 四層中庭</button>
+        <button data-cam="room_overview">扇形房間全景</button>
+        <button data-cam="room_imac">新月桌 iMac G3</button>
+        <button data-cam="courtyard">+4.5m 戶外中庭</button>
+        <button data-cam="notch_garden">凹口花園 45°</button>
+        <button data-cam="courtyard_to_ring">平台望向環城步道</button>
+        <button data-cam="bridge_2f">二樓玻璃步橋</button>
+        <button data-cam="promenade">R=117.5 環城步道</button>
+        <button data-cam="fairy" style="grid-column: span 2;">精靈視角 (0.1m)</button>
+      </div>
+      <button id="toggle-night" style="width:100%;">☀️ 切換白天 ／ 🌙 夜晚氛圍</button>
+      <label><input type="checkbox" id="chk-hide-roof" /> 剖開雲朵屋頂與外殼 (roof_cloud / exterior)</label>
+      <label><input type="checkbox" id="chk-colliders" /> 顯示隱藏碰撞網格 (JSON 線框盒)</label>
+      <label><input type="checkbox" id="chk-zones" /> 顯示分區邊界線 (zone_*)</label>
+      <div style="color:#a1a1aa;font-size:11px;line-height:1.45;border-top:1px solid rgba(255,255,255,0.12);padding-top:6px;">
+        操作：左鍵旋轉｜右鍵平移｜滾輪縮放｜WASD + QE 飛行（Shift 加速）
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const skyDay = new THREE.Color(0x9fd0ff);
+    const skyNight = new THREE.Color(0x071124);
+    scene.background = skyDay.clone();
+    scene.fog = new THREE.FogExp2(0x9fd0ff, 0.00065);
+
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.04, 1500);
+    camera.position.set(-142, 156, 168);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 8, -4);
+
+    const hemi = new THREE.HemisphereLight(0xf8fbff, 0xcad6e4, 1.18);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xf8fbff, 2.15);
+    sun.position.set(85, 175, 110);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -140;
+    sun.shadow.camera.right = 140;
+    sun.shadow.camera.top = 140;
+    sun.shadow.camera.bottom = -140;
+    sun.shadow.camera.near = 10;
+    sun.shadow.camera.far = 420;
+    sun.shadow.bias = -0.0004;
+    scene.add(sun);
+
+    const roofAndExterior = [];
+    const nightLights = [];
+    const colliderGroup = new THREE.Group();
+    colliderGroup.visible = false;
+    scene.add(colliderGroup);
+
+    const zoneGroup = new THREE.Group();
+    zoneGroup.visible = false;
+    scene.add(zoneGroup);
+
+    const colLineMat = new THREE.LineBasicMaterial({ color: 0xf87171 });
+    const zoneInMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+    const zoneOutMat = new THREE.LineBasicMaterial({ color: 0x34d399 });
+
+    const isBlenderSubpath = window.location.pathname.includes('/blender/');
+    const dracoPath = isBlenderSubpath ? '../public/draco/' : '/draco/';
+    const cacheBust = '?t=' + Date.now();
+    const glbPath = (isBlenderSubpath ? '../public/world.glb' : '/world.glb') + cacheBust;
+    const markersPath = (isBlenderSubpath ? '../public/world_markers.json' : '/world_markers.json') + cacheBust;
+
+    let glbStats = null;
+    let collidersData = null;
+    let colliderWireBuilt = false;
+    let markersPromise = null;
+
+    function updateStatusText() {
+      if (!glbStats) return;
+      const colInfo = collidersData ? `${collidersData.length} 碰撞體 JSON` : '碰撞 JSON 待載入';
+      document.getElementById('status').textContent =
+        `✅ 已載入（${glbStats.usbCount} 台 iMac G3、${glbStats.lightCount} 光源標記、${colInfo}）`;
+    }
+
+    function ensureMarkersLoaded() {
+      if (!markersPromise) {
+        markersPromise = fetch(markersPath)
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((data) => {
+            collidersData = Array.isArray(data.colliders) ? data.colliders : [];
+            updateStatusText();
+            return collidersData;
+          })
+          .catch((err) => {
+            console.error('載入 world_markers.json 失敗:', err);
+            collidersData = [];
+            return collidersData;
+          });
+      }
+      return markersPromise;
+    }
+
+    function buildColliderWireframesFromJson(list) {
+      if (colliderWireBuilt || !Array.isArray(list) || list.length === 0) return;
+      const unitCorners = [
+        [-0.5, -0.5, -0.5], [ 0.5, -0.5, -0.5], [ 0.5,  0.5, -0.5], [-0.5,  0.5, -0.5],
+        [-0.5, -0.5,  0.5], [ 0.5, -0.5,  0.5], [ 0.5,  0.5,  0.5], [-0.5,  0.5,  0.5],
+      ];
+      const unitEdges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [4, 5], [5, 6], [6, 7], [7, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7],
+      ];
+      const positions = new Float32Array(list.length * 24 * 3);
+      const pos = new THREE.Vector3();
+      const quat = new THREE.Quaternion();
+      const scl = new THREE.Vector3();
+      const mat4 = new THREE.Matrix4();
+      const worldCorners = Array.from({ length: 8 }, () => new THREE.Vector3());
+
+      let offset = 0;
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i];
+        if (!c || !c.center || !c.size || !c.quaternion) continue;
+        pos.fromArray(c.center);
+        quat.fromArray(c.quaternion);
+        scl.fromArray(c.size);
+        mat4.compose(pos, quat, scl);
+        for (let k = 0; k < 8; k++) {
+          worldCorners[k].set(unitCorners[k][0], unitCorners[k][1], unitCorners[k][2]).applyMatrix4(mat4);
+        }
+        for (let e = 0; e < 12; e++) {
+          const a = worldCorners[unitEdges[e][0]];
+          const b = worldCorners[unitEdges[e][1]];
+          positions[offset++] = a.x; positions[offset++] = a.y; positions[offset++] = a.z;
+          positions[offset++] = b.x; positions[offset++] = b.y; positions[offset++] = b.z;
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions.subarray(0, offset), 3));
+      const wire = new THREE.LineSegments(geo, colLineMat);
+      colliderGroup.add(wire);
+      colliderWireBuilt = true;
+    }
+
+    ensureMarkersLoaded();
+
+    const draco = new DRACOLoader();
+    draco.setDecoderPath(dracoPath);
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(draco);
+
+    loader.load(glbPath, (gltf) => {
+      const root = gltf.scene;
+      root.updateMatrixWorld(true);
+
+      let usbCount = 0;
+      let lightCount = 0;
+
+      root.traverse((obj) => {
+        if (
+          obj.name === 'roof_cloud' ||
+          obj.name.startsWith('em_sky_') ||
+          (obj.name.startsWith('bldg_') && obj.name.endsWith('_exterior'))
+        ) {
+          roofAndExterior.push(obj);
+        }
+
+        if (obj.name.startsWith('floor_') && obj.isMesh) {
+          obj.visible = false;
+        } else if (obj.isMesh) {
+          const noShadow = Boolean(obj.userData && obj.userData.noShadow) || obj.name.startsWith('dome_');
+          if (noShadow) {
+            obj.castShadow = false;
+            obj.receiveShadow = false;
+            if (obj.name === 'dome_glass_shell') obj.renderOrder = 3;
+          } else {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        }
+
+        if (obj.name.startsWith('zone_')) {
+          const ex = obj.userData || {};
+          const mat = ex.indoor ? zoneInMat : zoneOutMat;
+          const yOff = (Number(ex.y) || obj.position.y || 0) + 0.22;
+          if (ex.zone_shape === 'polygon' && ex.polygon) {
+            try {
+              const poly = typeof ex.polygon === 'string' ? JSON.parse(ex.polygon) : ex.polygon;
+              const pts = poly.map(([x, z]) => new THREE.Vector3(x, yOff, z));
+              if (pts.length) pts.push(pts[0].clone());
+              zoneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+            } catch (_) {}
+          } else if (ex.zone_shape === 'circle' && ex.radius) {
+            const pts = [];
+            for (let i = 0; i <= 96; i++) {
+              const a = (i / 96) * Math.PI * 2;
+              pts.push(new THREE.Vector3(obj.position.x + Math.sin(a) * ex.radius, yOff, obj.position.z - Math.cos(a) * ex.radius));
+            }
+            zoneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+          }
+        } else if (obj.name.startsWith('light_')) {
+          lightCount++;
+          if (nightLights.length < 18) {
+            const ex = obj.userData || {};
+            const pl = new THREE.PointLight(ex.color === 'warm' ? 0xf8fbff : 0xf2f7ff, 0, ex.range || 28, 1.5);
+            pl.userData.targetIntensity = (Number(ex.intensity_hint) || 1.8) * 16;
+            pl.position.copy(obj.position);
+            scene.add(pl);
+            nightLights.push(pl);
+          }
+        } else if (obj.name.startsWith('usb_')) {
+          usbCount++;
+        }
+      });
+
+      scene.add(root);
+      glbStats = { usbCount, lightCount };
+      updateStatusText();
+    }, undefined, (err) => {
+      document.getElementById('status').textContent = '❌ 載入失敗: ' + err;
+    });
+
+    const PRESETS = {
+      birdseye:          { pos: [-142.0, 156.0, 168.0], tgt: [0.0, 8.0, -4.0] },
+      hub:               { pos: [-7.5, 1.60, 26.0],     tgt: [3.5, 9.0, -20.0] },
+      atrium1:           { pos: [37.5, 1.60, -71.3],    tgt: [53.5, 7.5, -90.3] },
+      room_overview:     { pos: [55.6, 1.60, -82.3],    tgt: [61.25, 1.05, -85.59] },
+      room_imac:         { pos: [59.8, 1.18, -84.74],   tgt: [61.25, 0.98, -85.59] },
+      courtyard:         { pos: [-8.5, 6.10, -72.0],    tgt: [3.0, 6.40, -85.0] },
+      notch_garden:      { pos: [34.0, 42.0, -133.0],   tgt: [-1.5, 2.0, -85.0] },
+      courtyard_to_ring: { pos: [1.85, 6.10, -91.8],    tgt: [0.0, 1.35, -116.5] },
+      bridge_2f:         { pos: [24.0, 7.20, -68.0],    tgt: [9.0, 5.20, -77.5] },
+      promenade:         { pos: [-82.0, 2.00, 84.0],    tgt: [-55.0, 2.50, 104.0] },
+      fairy:             { pos: [-2.0, 0.10, 17.5],     tgt: [2.5, 4.80, -16.0] }
+    };
+
+    document.getElementById('hud-toggle').addEventListener('click', () => {
+      const hud = document.getElementById('hud');
+      const collapsed = hud.classList.toggle('collapsed');
+      document.getElementById('hud-arrow').textContent = collapsed ? '展開 ▾' : '收合 ▴';
+    });
+
+    document.querySelectorAll('button[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.cam];
+        if (!p) return;
+        camera.position.set(...p.pos);
+        controls.target.set(...p.tgt);
+        controls.update();
+      });
+    });
+
+    let isNight = false;
+    document.getElementById('toggle-night').addEventListener('click', () => {
+      isNight = !isNight;
+      scene.background.copy(isNight ? skyNight : skyDay);
+      scene.fog.color.copy(isNight ? skyNight : skyDay);
+      sun.intensity = isNight ? 0.10 : 2.2;
+      hemi.intensity = isNight ? 0.22 : 1.18;
+      nightLights.forEach((pl) => { pl.intensity = isNight ? pl.userData.targetIntensity : 0; });
+    });
+
+    document.getElementById('chk-hide-roof').addEventListener('change', (e) => {
+      roofAndExterior.forEach((g) => { g.visible = !e.target.checked; });
+    });
+    document.getElementById('chk-colliders').addEventListener('change', async (e) => {
+      const checked = e.target.checked;
+      if (checked && !colliderWireBuilt) {
+        const list = await ensureMarkersLoaded();
+        buildColliderWireframesFromJson(list);
+      }
+      colliderGroup.visible = checked;
+    });
+    document.getElementById('chk-zones').addEventListener('change', (e) => {
+      zoneGroup.visible = e.target.checked;
+    });
+
+    const keys = new Set();
+    window.addEventListener('keydown', (e) => keys.add(e.code));
+    window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+    const fwd = new THREE.Vector3();
+    const right = new THREE.Vector3();
+    let last = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+
+      const speed = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 48 : 16;
+      const mf = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0);
+      const mr = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0);
+      const mu = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+      if (mf !== 0 || mr !== 0 || mu !== 0) {
+        camera.getWorldDirection(fwd);
+        right.crossVectors(fwd, camera.up).normalize();
+        const move = new THREE.Vector3()
+          .addScaledVector(fwd, mf * speed * dt)
+          .addScaledVector(right, mr * speed * dt)
+          .addScaledVector(camera.up, mu * speed * dt);
+        camera.position.add(move);
+        controls.target.add(move);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

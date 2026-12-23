@@ -1,0 +1,22 @@
+{
+  "name": "alba-aero-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sim:test": "node scripts/sim-test.mjs",
+    "sim:long": "node scripts/sim-long.mjs",
+    "nav:build": "node scripts/nav-build.mjs",
+    "nav:test": "node scripts/nav-test.mjs"
+  },
+  "dependencies": {
+    "lil-gui": "0.21.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}

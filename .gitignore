@@ -1,0 +1,43 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+
+# Blender Source & Previews
+*.blend
+*.blend1
+*.blend2
+blender/previews/
+blender/world_markers.json
+
+# Legacy Prototype & Reference Assets
+legacy/
+reference/
+references/
+*reference*.png
+*reference*.jpg
+*reference*.jpeg
+*reference*.webp
+
+# Local Logs, Test Outputs & Screenshots
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+test-results/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Environment, OS & Editor / Agent Files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.gemini/
+.vscode/
+.idea/
