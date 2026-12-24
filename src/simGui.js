@@ -1,4 +1,5 @@
 // ==================== src/simGui.js：中性清透淺色正式介面 + D 鍵除錯面板 + ? 快捷鍵說明 ====================
+import { showToast } from './toast.js';
 import * as THREE from 'three';
 
 const USB_STATE_LABELS = {
@@ -59,13 +60,22 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+/** 觸控裝置沒有鍵盤：移除提示與按鈕文字中的按鍵說明 */
+function stripKeyHints(text) {
+  return String(text ?? '')
+    .replace(/（按任意移動鍵或 Esc 取消）/g, '')
+    .replace(/\s*[·｜]\s*按 [ER] [^·｜（]*/g, '')
+    .replace(/按 [ER] /g, '')
+    .replace(/\s*\((?:Esc|[A-Z])\)/g, '');
+}
+
 function hueSwatchCss(isOriginal, hueDeg, healthPct = 100) {
   if (isOriginal) return 'rgb(196, 203, 214)';
   const sat = Math.round(Math.max(12, Math.min(72, 48 * (healthPct / 100))));
   return `hsl(${Math.round(hueDeg)}, ${sat}%, 58%)`;
 }
 
-function formatGameClockDayTime(worldDays) {
+function formatGameClock(worldDays) {
   const safeDays = Math.max(0, Number(worldDays) || 0);
   const dayIndex = Math.floor(safeDays) + 1;
   const phase = safeDays - Math.floor(safeDays);
@@ -73,7 +83,7 @@ function formatGameClockDayTime(worldDays) {
   const totalMinutes = Math.floor(((phase * 24.0 + 5.6) % 24.0) * 60.0);
   const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
   const mm = String(totalMinutes % 60).padStart(2, '0');
-  return `第 ${dayIndex} 天 ${hh}:${mm}`;
+  return `DAY ${dayIndex} · ${hh}:${mm}`;
 }
 
 export function createSimulationOverlayUI({
@@ -109,9 +119,12 @@ export function createSimulationOverlayUI({
   onToggleSelectedPath,
   onToggleXray,
   onCaptureSnapshot,
+  isLiteDevice = false,
+  onPilotZoom,
   onSpawnStressCrowd,
   onClearAllFairies,
   onUpdateAdvancedRender,
+  onOpenMainMenu,
   // 操控精靈模式回呼
   onEnterPilotMode,
   onExitPilotMode,
@@ -156,79 +169,37 @@ export function createSimulationOverlayUI({
   let memoryLogExpanded = false;
   let deskLogExpanded = true;
   let showPlugEvents = false;
-  let debugVisible = false;
   let helpVisible = false;
   let spawnLimitPromptState = null; // null | { message, nearestFairyId, pendingDeskId }
 
-  // 第 4 項：所有可收合面板預設收合（只留最上方標題列），展開／收合狀態存於 localStorage (try/catch)
-  const PANEL_COLLAPSE_STORAGE_KEY = 'aera_ui_panel_collapsed_v1';
-  const collapsed = {
-    topBar: true,
-    stats: true,
-    inspector: true,
-    events: true,
-    settings: true,
-    camBar: true,
-    pilotHint: true,
-  };
+  // 單一面板：預設收合成一行；是否展開記在 localStorage。設定區每次重新整理後預設關閉
+  const PANEL_STORAGE_KEY = 'aerae.panel';
+  let expanded = false;
+  let hintOpen = false;
+  let settingsOpen = false;
   try {
-    const rawSavedCollapse = window.localStorage?.getItem(PANEL_COLLAPSE_STORAGE_KEY);
-    if (rawSavedCollapse) {
-      const parsedCollapse = JSON.parse(rawSavedCollapse);
-      if (parsedCollapse && typeof parsedCollapse === 'object') {
-        for (const k of Object.keys(collapsed)) {
-          if (typeof parsedCollapse[k] === 'boolean') {
-            collapsed[k] = parsedCollapse[k];
-          }
-        }
-      }
-    }
+    const saved = JSON.parse(window.localStorage.getItem(PANEL_STORAGE_KEY));
+    expanded = saved?.expanded === true;
+    hintOpen = saved?.hintOpen === true;
   } catch (_) {}
 
-  function persistCollapsedState() {
+  function persistPanelState() {
     try {
-      window.localStorage?.setItem(PANEL_COLLAPSE_STORAGE_KEY, JSON.stringify(collapsed));
+      window.localStorage.setItem(PANEL_STORAGE_KEY, JSON.stringify({ expanded, hintOpen }));
     } catch (_) {}
   }
 
-  // ==================== 面板顯示規則 v2：平常只顯示上方主面板，其餘面板預設「完全不顯示」 ====================
-  // 統計／事件／設定／視角列只在使用者按上方按鈕時出現（開啟即為展開狀態），開關狀態存於 localStorage；
-  // 預設全部關閉，未主動開過的面板不會出現。上方主面板桌面預設展開兩列，手機（<=768px）預設單行標題。
-  const PANEL_VIS_STORAGE_KEY = 'aera_ui_panels_v2';
-  const isNarrowViewportAtInit = (() => {
+  // 小螢幕條件與 mobile.css 相同；含手機橫向（寬度超過 768 但高度很矮）
+  const isCompactViewport = () => {
     try {
-      return Boolean(window.matchMedia?.('(max-width: 768px)')?.matches);
+      return Boolean(window.matchMedia?.('(max-width: 768px), (max-height: 500px)')?.matches);
     } catch (_) {
       return false;
     }
-  })();
-  const PANEL_OPEN_DEFAULTS = Object.freeze({ stats: false, events: false, settings: false, camBar: false });
-  const panelOpen = { ...PANEL_OPEN_DEFAULTS };
-  collapsed.topBar = isNarrowViewportAtInit;
-  try {
-    const rawV2 = window.localStorage?.getItem(PANEL_VIS_STORAGE_KEY);
-    if (rawV2) {
-      const parsedV2 = JSON.parse(rawV2);
-      for (const k of Object.keys(PANEL_OPEN_DEFAULTS)) {
-        if (typeof parsedV2?.open?.[k] === 'boolean') panelOpen[k] = parsedV2.open[k];
-      }
-      if (typeof parsedV2?.topBarCollapsed === 'boolean') collapsed.topBar = parsedV2.topBarCollapsed;
-    }
-  } catch (_) {}
-  let topBarCollapseTouched = false;
+  };
 
-  function persistPanelVisibility() {
-    try {
-      const payload = { open: { ...panelOpen } };
-      if (topBarCollapseTouched) payload.topBarCollapsed = collapsed.topBar;
-      window.localStorage?.setItem(PANEL_VIS_STORAGE_KEY, JSON.stringify(payload));
-    } catch (_) {}
-  }
-
-  // 操控期間：記住進入操控前的面板開關，離開操控後恢復（預設情況即恢復為只留上方面板）
-  let wasPilotActiveForPanels = false;
-  let panelOpenBeforePilot = null;
-  let lastPilotFairyIdForPanels = null;
+  let wasPilotActive = false;
+  let lastPilotFairyId = null;
 
   let lastRenderStamp = 0;
   let lastPickDurationMs = 0;
@@ -238,20 +209,20 @@ export function createSimulationOverlayUI({
   root.innerHTML = `
     <style>
       #formal-ui-root {
-        --panel-bg: rgba(250, 250, 252, 0.86);
-        --panel-bg-strong: rgba(252, 252, 253, 0.94);
-        --panel-sub-bg: rgba(241, 242, 245, 0.78);
-        --panel-border: rgba(24, 24, 27, 0.11);
-        --panel-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
-        --txt-main: #18181b;
-        --txt-sec: #3f3f46;
-        --txt-muted: #71717a;
-        --btn-bg: rgba(255, 255, 255, 0.85);
-        --btn-hover: #f4f4f5;
-        --btn-border: rgba(24, 24, 27, 0.14);
-        --btn-active-bg: #27272a;
-        --btn-active-fg: #fafafa;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        --panel-bg: var(--ae-glass);
+        --panel-bg-strong: rgba(244, 248, 250, 0.94);
+        --panel-sub-bg: transparent;
+        --panel-border: var(--ae-line);
+        --txt-main: var(--ae-ink);
+        --txt-sec: rgba(14, 26, 43, 0.86);
+        --txt-sub: rgba(14, 26, 43, 0.86);
+        --txt-muted: rgba(14, 26, 43, 0.7);
+        --btn-bg: transparent;
+        --btn-hover: rgba(14, 26, 43, 0.06);
+        --btn-border: var(--ae-line);
+        --btn-active-bg: var(--ae-ice);
+        --btn-active-fg: var(--ae-ink);
+        font-family: var(--ae-sans);
         color: var(--txt-main);
         font-size: 12px;
         line-height: 1.45;
@@ -261,10 +232,9 @@ export function createSimulationOverlayUI({
       .f-card {
         background: var(--panel-bg);
         border: 1px solid var(--panel-border);
-        border-radius: 12px;
-        box-shadow: var(--panel-shadow);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        border-radius: 6px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
       }
 
       .f-btn {
@@ -338,64 +308,11 @@ export function createSimulationOverlayUI({
         background: #e4e4e7;
       }
 
-      /* ==================== 頂部模擬控制面板（預設收合只留最上方標題列） ==================== */
-      #ui-top-bar {
-        position: fixed;
-        top: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 42;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0;
-        min-width: 268px;
-        max-width: calc(100vw - 24px);
-      }
-      #ui-top-body {
-        padding: 8px 12px 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
-      #ui-top-body.hidden {
-        display: none;
-      }
-      .top-bar-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .time-cluster {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      #ui-day-text {
-        font-weight: 700;
-        font-size: 12.5px;
-        font-variant-numeric: tabular-nums;
-        color: var(--txt-main);
-        min-width: 72px;
-      }
-      #ui-phase-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 2px 8px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-        background: rgba(24, 24, 27, 0.06);
-        color: var(--txt-sec);
-      }
       .day-prog-wrap {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        width: 112px;
+        width: 100px;
       }
       .day-prog-track {
         position: relative;
@@ -428,82 +345,10 @@ export function createSimulationOverlayUI({
         color: var(--txt-muted);
         line-height: 1;
       }
-      .v-sep {
-        width: 1px;
-        height: 18px;
-        background: rgba(24, 24, 27, 0.12);
-      }
-      .speed-cluster, .panel-toggles {
+      .speed-cluster {
         display: flex;
         align-items: center;
         gap: 4px;
-      }
-
-      /* ==================== 左右側欄容器 ==================== */
-      #ui-left-col {
-        position: fixed;
-        top: 62px;
-        left: 14px;
-        z-index: 36;
-        width: 308px;
-        max-height: calc(100vh - 124px);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        pointer-events: none;
-      }
-      #ui-right-col {
-        position: fixed;
-        top: 62px;
-        right: 14px;
-        z-index: 36;
-        width: 304px;
-        max-height: calc(100vh - 124px);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        pointer-events: none;
-      }
-      #ui-left-col > *, #ui-right-col > * {
-        pointer-events: auto;
-      }
-
-      .card-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 6px 12px;
-        min-height: 30px;
-        max-height: 36px;
-        box-sizing: border-box;
-        border-bottom: 1px solid rgba(24, 24, 27, 0.08);
-        cursor: pointer;
-        line-height: 1.25;
-      }
-      .card-head.no-border {
-        border-bottom: none;
-      }
-      .card-title {
-        font-weight: 600;
-        font-size: 12px;
-        color: var(--txt-main);
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .card-body {
-        padding: 10px 12px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .card-body.hidden {
-        display: none;
       }
 
       /* 統計小面板 */
@@ -545,19 +390,6 @@ export function createSimulationOverlayUI({
         font-variant-numeric: tabular-nums;
       }
 
-      /* 選取精靈／桌機檢視面板 */
-      #ui-inspector-card {
-        display: none;
-        flex-direction: column;
-        min-height: 0;
-        flex: 1 1 auto;
-      }
-      #ui-inspector-card.visible {
-        display: flex;
-      }
-      #ui-inspector-body {
-        max-height: calc(100vh - 295px);
-      }
       .kv-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -680,19 +512,6 @@ export function createSimulationOverlayUI({
         font-size: 11.5px;
       }
 
-      /* 左下角可收合預設視角快捷列（預設收合只顯示最上方標題列） */
-      #ui-cam-bar {
-        position: fixed;
-        left: 14px;
-        bottom: 14px;
-        z-index: 35;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0;
-        min-width: 158px;
-        max-width: calc(100vw - 28px);
-      }
       #ui-cam-buttons-wrap {
         padding: 7px 10px;
         display: flex;
@@ -700,10 +519,7 @@ export function createSimulationOverlayUI({
         gap: 4px;
         flex-wrap: wrap;
       }
-      #ui-cam-buttons-wrap.hidden {
-        display: none;
-      }
-      #ui-cam-bar .kbd-tag {
+      #ui-cam-buttons-wrap .kbd-tag {
         display: inline-block;
         padding: 0 4px;
         margin-right: 3px;
@@ -713,24 +529,9 @@ export function createSimulationOverlayUI({
         font-size: 10px;
         color: var(--txt-sec);
       }
-      #ui-cam-bar .f-btn.active .kbd-tag {
+      #ui-cam-buttons-wrap .f-btn.active .kbd-tag {
         background: rgba(255, 255, 255, 0.22);
         color: #ffffff;
-      }
-
-      /* D 鍵除錯面板（預設隱藏） */
-      #ui-debug-panel {
-        display: none;
-        position: fixed;
-        right: 328px;
-        top: 62px;
-        z-index: 48;
-        width: 316px;
-        max-height: calc(100vh - 124px);
-        flex-direction: column;
-      }
-      #ui-debug-panel.visible {
-        display: flex;
       }
 
       /* ? 鍵盤快捷鍵說明視窗 */
@@ -778,141 +579,9 @@ export function createSimulationOverlayUI({
         color: #18181b;
       }
 
-      /* 窄視窗與手機直向（底部抽屜，不破版） */
-      @media (max-width: 1120px) {
-        #ui-debug-panel {
-          right: 14px;
-          top: auto;
-          bottom: 58px;
-          max-height: 55vh;
-        }
-      }
-      @media (max-width: 768px) {
-        .card-head {
-          padding: 5px 10px;
-          min-height: 28px;
-          max-height: 34px;
-        }
-        #ui-top-bar {
-          top: 8px;
-          padding: 0;
-          width: calc(100vw - 16px);
-          max-width: calc(100vw - 16px);
-        }
-        #ui-top-bar .v-sep,
-        #ui-top-bar .day-prog-wrap {
-          display: none;
-        }
-        #ui-audio-unlock-hint {
-          top: 48px;
-        }
-        #ui-mobile-toast {
-          top: 80px;
-          z-index: 44;
-        }
-        #ui-left-col {
-          top: 48px;
-          left: 8px;
-          width: calc(50vw - 12px);
-          max-height: none;
-          gap: 6px;
-        }
-        #ui-right-col {
-          top: 48px;
-          right: 8px;
-          left: auto;
-          bottom: auto;
-          width: calc(50vw - 12px);
-          max-height: none;
-          border-radius: 12px;
-          z-index: 36;
-          pointer-events: none;
-          gap: 6px;
-        }
-        /* 手機直向僅在展開內容時改為底部抽屜，收合時維持上方 <=34px 單行標題列絕不遮擋搖桿 */
-        #ui-inspector-card.visible:not(.is-collapsed),
-        #ui-debug-panel.visible {
-          position: fixed;
-          left: 0;
-          right: 0;
-          top: auto;
-          bottom: 0;
-          width: 100vw;
-          max-height: 48vh;
-          border-radius: 16px 16px 0 0;
-          z-index: 52;
-        }
-        #ui-cam-bar {
-          left: 8px;
-          bottom: 8px;
-          min-width: 136px;
-          z-index: 34;
-        }
-      }
-
-      /* 面板顯示規則 v2：手機（<=768px）操控中隱藏上方主面板與所有一般面板，只留搖桿、四角 HUD 與必要提示 */
-      @media (max-width: 768px) {
-        #formal-ui-root.is-piloting #ui-top-bar,
-        #formal-ui-root.is-piloting #ui-left-col,
-        #formal-ui-root.is-piloting #ui-right-col,
-        #formal-ui-root.is-piloting #ui-cam-bar {
-          display: none !important;
-        }
-      }
-      .panel-close-btn {
-        padding: 0 6px;
-        min-height: 20px;
-        line-height: 18px;
-        font-size: 11px;
-      }
-
-      /* 首次使用者互動前之「點擊以啟用聲音」中性提示膠囊 */
-      #ui-audio-unlock-hint {
-        position: fixed;
-        top: 58px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 41;
-        padding: 5px 14px;
-        border-radius: 999px;
-        font-size: 11.5px;
-        font-weight: 500;
-        color: var(--txt-sec);
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        user-select: none;
-        transition: opacity 0.18s ease;
-      }
-      #ui-audio-unlock-hint:hover {
-        color: var(--txt-main);
-        background: rgba(255, 255, 255, 0.96);
-      }
-      #ui-audio-unlock-hint.hidden {
+      #formal-ui-root .touch-only {
         display: none;
       }
-
-      /* 行動裝置首次輕量模式簡短提示 */
-      #ui-mobile-toast {
-        position: fixed;
-        top: 90px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 41;
-        padding: 6px 14px;
-        border-radius: 10px;
-        font-size: 11.5px;
-        color: var(--txt-sec);
-        max-width: calc(100vw - 28px);
-        text-align: center;
-        cursor: pointer;
-        transition: opacity 0.25s ease;
-      }
-      #ui-mobile-toast.hidden {
-        display: none;
-      }
-
       /* ==================== 操控一隻精靈（Pilot Mode）四角 HUD 與觸控控制層 ==================== */
       #ui-pilot-hud {
         display: none;
@@ -926,31 +595,10 @@ export function createSimulationOverlayUI({
         display: block;
       }
       #ui-pilot-hud.modal-occluded,
+      #ui-fab-pilot.modal-occluded,
       #pilot-touch-layer.modal-occluded {
         opacity: 0 !important;
         pointer-events: none !important;
-      }
-      #pilot-hud-tl {
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        width: min(310px, calc(100vw - 165px));
-        padding: 10px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        pointer-events: auto;
-      }
-      #pilot-hud-tr {
-        position: fixed;
-        top: 12px;
-        right: 12px;
-        padding: 7px 12px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        pointer-events: auto;
-        font-variant-numeric: tabular-nums;
       }
       #pilot-hud-bottom {
         position: fixed;
@@ -970,13 +618,12 @@ export function createSimulationOverlayUI({
       .pilot-prompt-bar {
         display: none;
         padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
+        border-radius: 6px;
+        font-size: 13px;
         font-weight: 500;
-        color: #18181b;
-        background: rgba(252, 252, 253, 0.95);
-        border: 1px solid rgba(24, 24, 27, 0.16);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+        color: var(--ae-ink);
+        background: rgba(244, 248, 250, 0.9);
+        border: 1px solid var(--ae-line);
         align-items: center;
         gap: 8px;
         max-width: 100%;
@@ -985,52 +632,6 @@ export function createSimulationOverlayUI({
       }
       .pilot-prompt-bar.visible {
         display: inline-flex;
-      }
-      .pilot-tl-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.9fr 0.95fr;
-        gap: 5px;
-      }
-      .pilot-cell {
-        padding: 5px 7px;
-        border-radius: 8px;
-        background: var(--panel-sub-bg);
-        border: 1px solid rgba(24, 24, 27, 0.07);
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-      }
-      .pilot-cell .pk {
-        font-size: 10px;
-        color: var(--txt-muted);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .pilot-cell .pv {
-        font-size: 12.5px;
-        font-weight: 600;
-        color: var(--txt-main);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .pilot-bar-track {
-        height: 4px;
-        border-radius: 999px;
-        background: rgba(24, 24, 27, 0.10);
-        overflow: hidden;
-      }
-      .pilot-bar-fill {
-        height: 100%;
-        border-radius: 999px;
-        background: #3f3f46;
-        transition: width 0.12s linear;
       }
       .pilot-compass {
         width: 17px;
@@ -1042,22 +643,6 @@ export function createSimulationOverlayUI({
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
-      }
-      #pilot-low-bat-banner {
-        display: none;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        padding: 5px 9px;
-        border-radius: 8px;
-        font-size: 11.5px;
-        font-weight: 600;
-        color: #9a3412;
-        background: rgba(254, 243, 199, 0.88);
-        border: 1px solid rgba(217, 119, 6, 0.35);
-      }
-      #pilot-low-bat-banner.visible {
-        display: flex;
       }
       #pilot-controls-bar {
         padding: 0;
@@ -1130,10 +715,7 @@ export function createSimulationOverlayUI({
       }
       #pilot-touch-look-pad {
         position: fixed;
-        top: 64px;
-        right: 0;
-        bottom: 0;
-        width: 56vw;
+        inset: 0;
         pointer-events: auto;
         touch-action: none;
       }
@@ -1197,63 +779,6 @@ export function createSimulationOverlayUI({
         background: #27272a;
         color: #fafafa;
       }
-      @media (max-width: 768px) {
-        #pilot-hud-bottom {
-          bottom: 10px;
-          width: calc(100vw - 16px);
-        }
-        #pilot-hud-tl {
-          width: min(248px, calc(100vw - 166px));
-          padding: 8px 10px;
-        }
-      }
-      @media (max-width: 540px) {
-        #pilot-hud-tr {
-          top: 8px;
-          right: 8px;
-          padding: 5px 9px;
-          font-size: 11px;
-        }
-        #pilot-hud-tl {
-          top: 46px;
-          left: 8px;
-          right: 8px;
-          width: auto;
-          padding: 7px 10px;
-        }
-        #pilot-joy-zone {
-          left: 16px;
-          bottom: 84px;
-          width: 108px;
-          height: 108px;
-        }
-        #pilot-touch-vert {
-          right: 16px;
-          bottom: 86px;
-        }
-      }
-
-      /* 操控模式提示 Toast（例如速度自動降至 5×） */
-      #ui-pilot-toast {
-        display: none;
-        position: fixed;
-        top: 90px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 56;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 11.5px;
-        font-weight: 500;
-        color: #18181b;
-        background: rgba(252, 252, 253, 0.95);
-        border: 1px solid rgba(24, 24, 27, 0.15);
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
-      }
-      #ui-pilot-toast.visible {
-        display: inline-flex;
-      }
-
       /* 精靈離世旅程結束提示卡片 */
       #ui-pilot-death-card {
         display: none;
@@ -1276,48 +801,73 @@ export function createSimulationOverlayUI({
         opacity: 0.38;
       }
 
-      /* 載入頁面偵測到本機存檔時的「繼續上次的世界 / 重新開始」提示遮罩 */
-      #ui-save-resume-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 92;
-        background: rgba(24, 24, 27, 0.22);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        align-items: center;
-        justify-content: center;
-        padding: 18px;
-      }
-      #ui-save-resume-backdrop.visible {
-        display: flex;
-      }
-      .resume-dialog {
-        width: min(390px, 92vw);
-        padding: 20px 22px;
-        border-radius: 14px;
-        background: rgba(252, 252, 253, 0.96);
-        border: 1px solid rgba(24, 24, 27, 0.14);
-        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-      }
     </style>
 
-    <!-- 1. 頂部主模擬控制面板（預設收合只顯示最上方標題列） -->
+    <!-- 1. 單一面板：平常只有一行，按「展開」往下打開 -->
     <div id="ui-top-bar" class="f-card">
-      <div class="card-head no-border" id="ui-top-head" title="點擊展開或收合模擬控制面板">
-        <span class="card-title">
-          <span id="ui-day-text">第 0.00 日</span>
-          <span id="ui-phase-pill">☀ 白天</span>
-          <span id="ui-top-spd-pill" style="font-size:11px;font-weight:500;color:var(--txt-muted);">1×</span>
-          <span id="ui-top-puz-badge" style="display:none;font-size:10.5px;padding:1px 6px;border-radius:999px;background:#27272a;color:#fafafa;font-weight:600;">解謎</span>
-        </span>
-        <span id="ui-top-arrow" style="font-size:11px;color:var(--txt-muted);">展開 ▾</span>
-      </div>
-      <div id="ui-top-body" class="hidden">
-        <div class="top-bar-row">
+      <button type="button" id="ui-top-head" aria-expanded="false" aria-controls="ui-top-body">
+        <i id="ui-phase-dot"></i>
+        <span id="ui-clock-text" class="caps">DAY 1 · 05:36</span>
+        <span id="ui-head-info"></span>
+        <span id="ui-top-arrow">展開</span>
+      </button>
+      <div id="ui-top-body" hidden>
+        <section id="panel-pilot" hidden>
+          <div class="panel-row">
+            <strong id="pilot-title">Aera · 空靈 #1</strong>
+            <span id="pilot-state-pill" class="tag"></span>
+            <span id="pilot-charge-tag" class="tag"></span>
+          </div>
+          <dl class="panel-facts">
+            <div><dt>健康</dt><dd id="pilot-val-health">--%</dd></div>
+            <div><dt>年齡</dt><dd id="pilot-val-age">-- 日</dd></div>
+            <div><dt>目前桌機</dt><dd id="pilot-lbl-desk">#1</dd></div>
+            <div><dt>距離與方向</dt><dd>
+            <span class="pilot-compass" title="自己桌機相對鏡頭方向">
+              <svg id="pilot-arrow-svg" width="11" height="11" viewBox="0 0 12 12" style="transform:rotate(0deg);transition:transform 0.08s linear;">
+                <path d="M6 1 L10 10 L6 8 L2 10 Z" fill="#18181b" />
+              </svg>
+            </span>
+            <span id="pilot-val-desk">-- m</span></dd></div>
+          </dl>
+        </section>
+
+        <!-- 點選精靈、桌機或北門後的資訊 -->
+        <section id="ui-inspector-card" hidden>
+          <div class="panel-row">
+            <strong id="insp-title">選取資訊</strong>
+            <button type="button" class="f-btn sm" id="insp-btn-focus" title="緩動鏡頭至此目標">定位</button>
+            <button type="button" class="f-btn sm" id="insp-btn-close" title="取消選取 (Esc)">取消選取</button>
+          </div>
+          <div id="ui-inspector-body"></div>
+        </section>
+
+        <section id="panel-actions">
+          <div class="panel-buttons">
+            <button type="button" class="f-btn" id="ui-btn-desk-dir" hidden>桌機目錄</button>
+            <button type="button" class="f-btn" id="ui-btn-clueboard" title="開啟調查線索板 (J)">線索板<span class="key-hint"> (J)</span></button>
+            <button type="button" class="f-btn" id="ui-btn-main-menu" title="回到模式選擇畫面">主選單</button>
+            <button type="button" class="f-btn" id="ui-btn-settings" aria-expanded="false">設定</button>
+            <button type="button" class="f-btn no-touch" id="ui-btn-spawn-pilot" title="生成一隻精靈並附身">附身一隻</button>
+          </div>
+          <div id="ui-puzzle-strip" hidden>
+            <span id="ui-puzzle-status">解謎模式</span>
+            <label>
+              <span>倍速</span>
+              <input type="range" id="ui-puz-spd-slider" min="1" max="6" step="0.5" value="3" />
+              <strong id="ui-puz-spd-val">3.0×</strong>
+            </label>
+            <label>
+              <input type="checkbox" id="ui-chk-puz-direct" checked />
+              <span>直接閱讀</span>
+            </label>
+            <button type="button" class="f-btn sm" id="ui-btn-fly-north" hidden>前往北門</button>
+          </div>
+        </section>
+
+        <section id="ui-settings" hidden>
+          <details open>
+            <summary>時間與模式</summary>
           <div class="day-prog-wrap" title="每日日夜進度（前 60% 為白天日照期）">
             <div class="day-prog-track">
               <div class="day-prog-dayzone"></div>
@@ -1325,7 +875,6 @@ export function createSimulationOverlayUI({
             </div>
             <div class="day-prog-caption"><span>清晨</span><span>60%日落</span><span>午夜</span></div>
           </div>
-          <div class="v-sep"></div>
           <div class="speed-cluster">
             <button type="button" class="f-btn sm" id="ui-btn-pause">暫停</button>
             <button type="button" class="f-btn sm spd-btn active" data-mult="1">1×</button>
@@ -1333,126 +882,17 @@ export function createSimulationOverlayUI({
             <button type="button" class="f-btn sm spd-btn" data-mult="20">20×</button>
             <button type="button" class="f-btn sm spd-btn" data-mult="100">100×</button>
           </div>
-          <div class="v-sep"></div>
-          <div class="panel-toggles">
-            <button type="button" class="f-btn sm" id="ui-tog-clueboard" title="開啟調查線索板 (快捷鍵 J)">線索板 (J)</button>
-            <button type="button" class="f-btn sm" id="ui-tog-stats">統計</button>
-            <button type="button" class="f-btn sm" id="ui-tog-events">事件</button>
-            <button type="button" class="f-btn sm" id="ui-tog-settings">設定</button>
-            <button type="button" class="f-btn sm" id="ui-tog-cam" title="開關底部視角快捷列（數字鍵 1–5、0、F 隨時可用）">視角</button>
-            <button type="button" class="f-btn sm" id="ui-tog-debug" style="display:none;" title="按 D 關閉除錯面板">除錯 (D)</button>
-            <button type="button" class="f-btn sm" id="ui-tog-help" title="鍵盤快捷鍵說明 (?)">?</button>
-          </div>
-        </div>
-
-        <div class="top-bar-row" style="padding-top:5px;border-top:1px solid rgba(24,24,27,0.08);">
-          <button type="button" class="f-btn sm active" id="ui-btn-spawn-pilot" style="font-weight:600;">生成並操控一隻</button>
-          <div class="v-sep"></div>
-          <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;cursor:pointer;">
+          <label class="check-row">
             <input type="checkbox" id="ui-chk-puzzle-mode" />
-            <span>解謎模式</span>
+            <span>解謎模式（不耗電，可自動飛往桌機）</span>
           </label>
-          <div id="ui-puzzle-strip" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="f-btn sm" id="ui-btn-desk-dir" style="font-weight:600;">桌機目錄 (192)</button>
-            <button type="button" class="f-btn sm" id="ui-btn-fly-north" style="display:none;font-weight:600;">前往北門</button>
-            <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;">
-              <span>飛行倍率</span>
-              <input type="range" id="ui-puz-spd-slider" min="1" max="6" step="0.5" value="3" style="width:74px;" />
-              <strong id="ui-puz-spd-val" style="font-family:ui-monospace,monospace;min-width:28px;">3.0×</strong>
-            </label>
-            <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;cursor:pointer;">
-              <input type="checkbox" id="ui-chk-puz-direct" checked />
-              <span>直接閱讀</span>
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 瀏覽器自動播放限制提示：首次點擊或按鍵後自動隱藏 -->
-    <div id="ui-audio-unlock-hint" class="f-card" title="點擊畫面任一處或按任意鍵即可啟動音訊合成">
-      <span style="width:7px;height:7px;border-radius:50%;background:#71717a;display:inline-block;"></span>
-      <span>點擊以啟用聲音</span>
-    </div>
-
-    <!-- 觸控小螢幕行動裝置首次提示（自動於數秒後收起或點擊關閉） -->
-    <div id="ui-mobile-toast" class="f-card hidden">
-      已啟用行動裝置輕量模式（低畫質、關閉陰影與泛光、近級精靈上限 3 隻）
-    </div>
-
-    <!-- 2. 左側欄：統計小面板 + 選取資訊面板（精靈／桌機） -->
-    <div id="ui-left-col">
-      <div id="ui-stats-card" class="f-card">
-        <div class="card-head" id="ui-stats-head">
-          <span class="card-title">群體與桌機統計</span>
-          <button type="button" class="f-btn sm ghost panel-close-btn" data-panel-close="stats" title="關閉">✕</button>
-        </div>
-        <div class="card-body" id="ui-stats-body">
-          <div class="stats-grid">
-            <div class="stat-cell"><span>精靈數</span><strong id="st-fairies">0 / 0</strong></div>
-            <div class="stat-cell"><span>伴侶數</span><strong id="st-couples">0</strong></div>
-            <div class="stat-cell"><span>平均年齡</span><strong id="st-avg-age">0.0 日</strong></div>
-          </div>
-          <div class="sub-sec" style="gap:4px;">
-            <div class="sub-sec-title">
-              <span>桌機狀態分佈（共 192 台）</span>
-              <span id="st-avg-charge" style="font-weight:500;color:var(--txt-muted);">均電 --%</span>
-            </div>
-            <div class="desk-dist-bar">
-              <div id="bar-d-ok" style="width:4%;background:#10b981;"></div>
-              <div id="bar-d-fault" style="width:0%;background:#f59e0b;"></div>
-              <div id="bar-d-dest" style="width:0%;background:#ef4444;"></div>
-              <div id="bar-d-inac" style="width:96%;background:#d4d4d8;"></div>
-            </div>
-            <div class="desk-dist-legend">
-              <span>正常 <strong id="st-d-ok">0</strong></span>
-              <span>故障 <strong id="st-d-fault">0</strong></span>
-              <span>損毀 <strong id="st-d-dest">0</strong></span>
-              <span>未啟用 <strong id="st-d-inac">0</strong></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 點選精靈或桌機時自動出現（預設收合只顯示最上方標題列，點標題列展開／收合） -->
-      <div id="ui-inspector-card" class="f-card">
-        <div class="card-head" id="ui-inspector-head" title="點擊展開或收合選取資訊">
-          <span class="card-title" id="insp-title">選取資訊</span>
-          <div style="display:flex;align-items:center;gap:4px;">
-            <span id="ui-insp-arrow" style="font-size:11px;color:var(--txt-muted);">展開 ▾</span>
-            <button type="button" class="f-btn sm" id="insp-btn-focus" title="緩動鏡頭至此目標">定位</button>
-            <button type="button" class="f-btn sm ghost" id="insp-btn-close" title="取消選取 (Esc)">✕</button>
-          </div>
-        </div>
-        <div class="card-body hidden" id="ui-inspector-body"></div>
-      </div>
-    </div>
-
-    <!-- 3. 右側欄：事件列表（可收合，點擊帶鏡頭前往） + 設定面板（可收合） -->
-    <div id="ui-right-col">
-      <div id="ui-events-card" class="f-card">
-        <div class="card-head" id="ui-events-head">
-          <span class="card-title">事件列表 <small id="ev-count-badge" style="font-weight:500;color:var(--txt-muted);"></small></span>
-          <button type="button" class="f-btn sm ghost panel-close-btn" data-panel-close="events" title="關閉">✕</button>
-        </div>
-        <div class="card-body" id="ui-events-body" style="gap:6px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--txt-muted);">
-            <span>點擊任一事件可將鏡頭帶往發生位置</span>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-              <input type="checkbox" id="ev-chk-plug" />
-              <span>含插拔</span>
-            </label>
-          </div>
-          <div id="ui-events-list" class="mini-list" style="max-height:185px;"></div>
-        </div>
-      </div>
-
-      <div id="ui-settings-card" class="f-card">
-        <div class="card-head" id="ui-settings-head">
-          <span class="card-title">設定面板</span>
-          <button type="button" class="f-btn sm ghost panel-close-btn" data-panel-close="settings" title="關閉">✕</button>
-        </div>
-        <div class="card-body" id="ui-settings-body" style="max-height:calc(100vh - 340px);">
+          <label class="check-row">
+            <input type="checkbox" id="set-auto-return" checked />
+            <span>自動返家輔助（低電量或近天黑提示<span class="key-hint">，按 H 返家</span>）</span>
+          </label>
+          </details>
+          <details open>
+            <summary>畫質、聲音與世界大小</summary>
           <div class="ctrl-row">
             <div class="ctrl-head">
               <span>畫質預設</span>
@@ -1483,6 +923,79 @@ export function createSimulationOverlayUI({
           </div>
 
           <div class="ctrl-row">
+            <div class="ctrl-head"><span>世界大小</span><strong id="set-world-size">中</strong></div>
+            <button type="button" class="f-btn sm" id="set-btn-world-size">到主選單更換（會開新世界）</button>
+          </div>
+          </details>
+          <details>
+            <summary>視角</summary>
+      <div id="ui-cam-buttons-wrap">
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="birdseye"><span class="kbd-tag">1</span>鳥瞰</button>
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="hub"><span class="kbd-tag">2</span>大廳</button>
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="notch_garden"><span class="kbd-tag">3</span>凹口花園</button>
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="ring_walk"><span class="kbd-tag">4</span>環城步道</button>
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="fairy_closeup"><span class="kbd-tag">5</span>精靈特寫</button>
+        <button type="button" class="f-btn sm preset-cam-btn" data-view="fairy"><span class="kbd-tag">0</span>精靈視角 0.1m</button>
+        <button type="button" class="f-btn sm" id="ui-btn-flymode"><span class="kbd-tag">F</span>軌道模式</button>
+      </div>
+          </details>
+          <details>
+            <summary>統計</summary>
+          <div class="stats-grid">
+            <div class="stat-cell"><span>精靈數</span><strong id="st-fairies">0 / 0</strong></div>
+            <div class="stat-cell"><span>伴侶數</span><strong id="st-couples">0</strong></div>
+            <div class="stat-cell"><span>平均年齡</span><strong id="st-avg-age">0.0 日</strong></div>
+          </div>
+          <div class="sub-sec" style="gap:4px;">
+            <div class="sub-sec-title">
+              <span>桌機狀態分佈（共 192 台）</span>
+              <span id="st-avg-charge" style="font-weight:500;color:var(--txt-muted);">均電 --%</span>
+            </div>
+            <div class="desk-dist-bar">
+              <div id="bar-d-ok" style="width:4%;background:#10b981;"></div>
+              <div id="bar-d-fault" style="width:0%;background:#f59e0b;"></div>
+              <div id="bar-d-dest" style="width:0%;background:#ef4444;"></div>
+              <div id="bar-d-inac" style="width:96%;background:#d4d4d8;"></div>
+            </div>
+            <div class="desk-dist-legend">
+              <span>正常 <strong id="st-d-ok">0</strong></span>
+              <span>故障 <strong id="st-d-fault">0</strong></span>
+              <span>損毀 <strong id="st-d-dest">0</strong></span>
+              <span>未啟用 <strong id="st-d-inac">0</strong></span>
+            </div>
+          </div>
+          </details>
+          <details>
+            <summary>事件 <small id="ev-count-badge"></small></summary>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--txt-muted);">
+            <span>點擊任一事件可將鏡頭帶往發生位置</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="ev-chk-plug" />
+              <span>含插拔</span>
+            </label>
+          </div>
+          <div id="ui-events-list" class="mini-list"></div>
+          </details>
+          <details>
+            <summary>存檔與調查進度</summary>
+          <div class="sub-sec">
+            <div class="sub-sec-title">
+              <span>本機存檔（IndexedDB）</span>
+              <span id="set-save-status" style="font-weight:400;font-size:10.5px;color:var(--txt-muted);">每 60s 自動存檔</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
+              <button type="button" class="f-btn sm" id="set-btn-save-now">手動存檔</button>
+              <button type="button" class="f-btn sm" id="set-btn-export-save">匯出 JSON</button>
+              <button type="button" class="f-btn sm" id="set-btn-import-save">匯入 JSON</button>
+            </div>
+            <button type="button" class="f-btn sm danger" id="set-btn-reset-inv" style="width:100%;margin-top:3px;">重設調查進度</button>
+            <input type="file" id="set-file-import-save" accept=".json,application/json" style="display:none;" />
+          </div>
+
+          </details>
+          <details>
+            <summary>外觀與飛行風格</summary>
+          <div class="ctrl-row">
             <div class="ctrl-head"><span>顯示放大倍率</span><strong id="set-scale-val">8.0×</strong></div>
             <input type="range" id="set-scale-slider" min="1" max="16" step="0.5" value="8" />
           </div>
@@ -1508,41 +1021,6 @@ export function createSimulationOverlayUI({
           </div>
 
           <div class="sub-sec">
-            <div class="sub-sec-title">
-              <span>本機存檔（IndexedDB）</span>
-              <span id="set-save-status" style="font-weight:400;font-size:10.5px;color:var(--txt-muted);">每 60s 自動存檔</span>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
-              <button type="button" class="f-btn sm" id="set-btn-save-now">手動存檔</button>
-              <button type="button" class="f-btn sm" id="set-btn-export-save">匯出 JSON</button>
-              <button type="button" class="f-btn sm" id="set-btn-import-save">匯入 JSON</button>
-            </div>
-            <button type="button" class="f-btn sm danger" id="set-btn-reset-inv" style="width:100%;margin-top:3px;">重設調查進度</button>
-            <input type="file" id="set-file-import-save" accept=".json,application/json" style="display:none;" />
-          </div>
-
-          <div class="sub-sec">
-            <div class="sub-sec-title"><span>操控輔助與除錯線</span></div>
-            <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">
-              <input type="checkbox" id="set-auto-return" checked />
-              <span>自動返家輔助（低電量或近天黑提示，按 H 返家）</span>
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">
-              <input type="checkbox" id="set-chk-debug-lines" />
-              <span>顯示除錯線（腳下辨識光圈、當日路徑與目標線）</span>
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">
-              <input type="checkbox" id="set-chk-north-gate-diag" />
-              <span>顯示北門診斷</span>
-            </label>
-          </div>
-
-          <div class="sub-sec">
-            <div class="sub-sec-title"><span>介面</span></div>
-            <button type="button" class="f-btn sm" id="set-btn-reset-ui" style="width:100%;">重設介面（只留上方面板）</button>
-          </div>
-
-          <div class="sub-sec">
             <div class="sub-sec-title"><span>飛行風格（顯示層自然化）</span></div>
             <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">
               <input type="checkbox" id="set-nat-enable" checked />
@@ -1565,34 +1043,13 @@ export function createSimulationOverlayUI({
               <input type="range" id="set-wing-slider" min="0" max="2" step="0.05" value="1.00" />
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. 左下角可收合視角快捷提示列（預設收合只留最上方標題列） -->
-    <div id="ui-cam-bar" class="f-card">
-      <div class="card-head" id="ui-cam-head">
-        <span class="card-title">視角快捷列 (1–5)</span>
-        <button type="button" class="f-btn sm ghost panel-close-btn" data-panel-close="camBar" title="關閉">✕</button>
-      </div>
-      <div id="ui-cam-buttons-wrap">
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="birdseye"><span class="kbd-tag">1</span>鳥瞰</button>
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="hub"><span class="kbd-tag">2</span>大廳</button>
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="notch_garden"><span class="kbd-tag">3</span>凹口花園</button>
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="ring_walk"><span class="kbd-tag">4</span>環城步道</button>
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="fairy_closeup"><span class="kbd-tag">5</span>精靈特寫</button>
-        <button type="button" class="f-btn sm preset-cam-btn" data-view="fairy"><span class="kbd-tag">0</span>精靈視角 0.1m</button>
-        <button type="button" class="f-btn sm" id="ui-btn-flymode"><span class="kbd-tag">F</span>軌道模式</button>
-      </div>
-    </div>
-
-    <!-- 5. D 鍵除錯面板（預設隱藏，完整收納所有開發與除錯功能） -->
-    <div id="ui-debug-panel" class="f-card">
-      <div class="card-head" style="cursor:default;">
-        <span class="card-title">除錯面板（快捷鍵 D）</span>
-        <button type="button" class="f-btn sm ghost" id="dbg-btn-close">✕</button>
-      </div>
-      <div class="card-body" style="max-height:calc(100vh - 180px);">
+          </details>
+          <details id="ui-advanced">
+            <summary>進階<span class="key-hint"> (D)</span></summary>
+          <label class="check-row">
+            <input type="checkbox" id="set-chk-north-gate-diag" />
+            <span>顯示北門診斷</span>
+          </label>
         <!-- 5a. 效能監控與快照 -->
         <div class="sub-sec">
           <div id="dbg-perf-mount"></div>
@@ -1718,6 +1175,9 @@ export function createSimulationOverlayUI({
           </div>
           <button type="button" class="f-btn sm" id="dbg-snd-seq" style="width:100%;">全部依序播放（1 → 10）</button>
         </div>
+          </details>
+          <button type="button" class="f-btn sm no-touch" id="ui-tog-help">鍵盤快捷鍵 (?)</button>
+        </section>
       </div>
     </div>
 
@@ -1740,7 +1200,7 @@ export function createSimulationOverlayUI({
           <div class="kbd-row"><span>操控模式：水平 / 上升 / 下降 / 視角 / 放開</span><span class="kbd-key">WASD · Space · Shift/Q · V · Esc</span></div>
           <div class="kbd-row"><span>操控模式：插孔 (≤0.55m) 插拔優先 / 螢幕 (≤1.0m) 閱讀</span><span class="kbd-key">E · R</span></div>
           <div class="kbd-row"><span>開啟／關閉全螢幕調查線索板</span><span class="kbd-key">J</span></div>
-          <div class="kbd-row"><span>開關除錯面板（預設隱藏）</span><span class="kbd-key">D</span></div>
+          <div class="kbd-row"><span>開關「設定」內的進階（預設隱藏）</span><span class="kbd-key">D</span></div>
           <div class="kbd-row"><span>取消選取 / 放開操控 / 關閉視窗</span><span class="kbd-key">Esc</span></div>
           <div class="kbd-row" style="border-bottom:none;"><span>呼叫或關閉本快捷鍵說明</span><span class="kbd-key">?</span></div>
         </div>
@@ -1748,8 +1208,6 @@ export function createSimulationOverlayUI({
     </div>
 
     <!-- 7. 操控精靈模式專屬四角 HUD、觸控控制層與簡短釋放提示卡 -->
-    <div id="ui-pilot-toast"></div>
-
     <div id="pilot-touch-layer">
       <div id="pilot-touch-look-pad" title="拖曳旋轉視角"></div>
       <div id="pilot-joy-zone" aria-label="水平飛行搖桿">
@@ -1761,82 +1219,37 @@ export function createSimulationOverlayUI({
       </div>
     </div>
 
+    <!-- 觸控裝置右下角：附身／離開（桌面版以 C／Esc 操作，不顯示） -->
+    <button type="button" class="f-btn active touch-only" id="ui-fab-pilot">附身</button>
+    <button type="button" class="f-btn touch-only" id="ui-fab-view" title="切換第一人稱／第三人稱" hidden>視角</button>
+
     <div id="ui-pilot-hud">
-      <!-- 左上：精靈名稱／編號、電量、健康、年齡、低電量提示 -->
-      <div id="pilot-hud-tl" class="f-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-          <strong style="font-size:13px;color:#18181b;" id="pilot-title">Aera · 空靈 #1</strong>
-          <div style="display:inline-flex;align-items:center;gap:4px;">
-            <span id="pilot-state-pill" style="font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(24,24,27,0.08);color:#3f3f46;">戶外</span>
-            <span id="pilot-charge-tag" style="display:none;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(16,185,129,0.14);color:#065f46;"></span>
-            <button type="button" class="f-btn sm" id="pilot-btn-leave-top" title="放開操控回到自由視角 (Esc)">放開</button>
-          </div>
-        </div>
-
-        <div class="pilot-tl-grid">
-          <div class="pilot-cell">
-            <span class="pk"><span>電量</span><span id="pilot-spd-sub"></span></span>
-            <span class="pv" id="pilot-val-charge">--%</span>
-            <div class="pilot-bar-track"><div class="pilot-bar-fill" id="pilot-bar-charge" style="width:0%;"></div></div>
-          </div>
-          <div class="pilot-cell">
-            <span class="pk">健康</span>
-            <span class="pv" id="pilot-val-health">--%</span>
-          </div>
-          <div class="pilot-cell">
-            <span class="pk">年齡</span>
-            <span class="pv" id="pilot-val-age">-- 日</span>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--txt-sub);padding-top:1px;">
-          <span style="display:inline-flex;align-items:center;gap:5px;">
-            <span class="pilot-compass" title="自己桌機相對鏡頭方向">
-              <svg id="pilot-arrow-svg" width="11" height="11" viewBox="0 0 12 12" style="transform:rotate(0deg);transition:transform 0.08s linear;">
-                <path d="M6 1 L10 10 L6 8 L2 10 Z" fill="#18181b" />
-              </svg>
-            </span>
-            <span id="pilot-lbl-desk">桌機 #1</span>
-          </span>
-          <span id="pilot-val-desk" style="font-weight:600;color:#27272a;">-- m</span>
-        </div>
-
-        <div id="pilot-low-bat-banner">
-          <span id="pilot-low-bat-text">該回桌機充電了</span>
-          <button type="button" class="f-btn sm active" id="pilot-btn-ai-home" style="display:none;white-space:nowrap;">自動回桌機</button>
-        </div>
-      </div>
-
-      <!-- 右上：遊戲時間（第 N 天 HH:MM）＋線索板與解謎目錄按鈕 -->
-      <div id="pilot-hud-tr" class="f-card">
-        <span id="pilot-clock-phase-dot" style="width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
-        <strong id="pilot-clock-text" style="font-size:12.5px;color:#18181b;">第 1 天 05:36</strong>
-        <button type="button" class="f-btn sm" id="pilot-btn-desk-dir" style="display:none;font-weight:600;" title="開啟解謎桌機目錄">桌機目錄</button>
-        <button type="button" class="f-btn sm" id="pilot-btn-fly-north" style="display:none;font-weight:600;" title="自動飛往北側維修門">前往北門</button>
-        <button type="button" class="f-btn sm" id="pilot-btn-clueboard" title="開啟線索板 (J)">線索板 (J)</button>
-      </div>
-
-      <!-- 下方：明確互動提示列 ＋ 預設收合只留一行標題的操作提示 -->
+      <!-- 情境提示（手機一次只顯示最前面一則）＋預設收合的操作提示 -->
       <div id="pilot-hud-bottom">
-        <div id="pilot-waypoint-bar" class="pilot-prompt-bar">
-          <span id="pilot-waypoint-text"></span>
-          <button type="button" class="f-btn sm" id="pilot-waypoint-clear">清除標記</button>
-        </div>
-
         <div id="pilot-interact-bar" class="pilot-prompt-bar">
           <span id="pilot-interact-text"></span>
           <button type="button" class="f-btn sm active" id="pilot-interact-primary-btn" style="display:none;"></button>
           <button type="button" class="f-btn sm" id="pilot-interact-secondary-btn" style="display:none;"></button>
         </div>
 
+        <div id="pilot-low-bat-banner" class="pilot-prompt-bar">
+          <span id="pilot-low-bat-text">該回桌機充電了</span>
+          <button type="button" class="f-btn sm active" id="pilot-btn-ai-home" style="display:none;">自動回桌機</button>
+        </div>
+
+        <div id="pilot-waypoint-bar" class="pilot-prompt-bar">
+          <span id="pilot-waypoint-text"></span>
+          <button type="button" class="f-btn sm" id="pilot-waypoint-clear">清除標記</button>
+        </div>
+
         <div id="pilot-controls-bar" class="f-card collapsed">
           <div id="pilot-controls-head" title="點擊展開或收合操作提示">
-            <span style="font-weight:600;color:var(--txt-main);">操作提示</span>
-            <span id="pilot-hint-arrow" style="font-size:11px;color:var(--txt-muted);">展開 ▴</span>
+            <span>操作提示</span>
+            <span id="pilot-hint-arrow">展開</span>
           </div>
           <div id="pilot-controls-body">
-            <span id="pilot-controls-text">WASD 水平 · Space 上升 · Shift/Q 下降 · 拖曳視角 · 滾輪距離 (0.4–3m) · E 互動 · R 閱讀 · V 視角 · Esc 放開</span>
-            <div style="display:inline-flex;align-items:center;gap:4px;">
+            <span id="pilot-controls-text">WASD 水平 · Space 上升 · Shift/Q 下降 · 拖曳視角 · 滾輪距離 · E 互動 · R 閱讀 · V 視角 · Esc 放開</span>
+            <div class="no-touch" style="display:inline-flex;align-items:center;gap:4px;">
               <button type="button" class="f-btn sm" id="pilot-btn-view" title="切換第三人稱／第一人稱視角 (V)">第三人稱 (V)</button>
               <button type="button" class="f-btn sm" id="pilot-btn-leave" title="放開操控回到自由視角 (Esc)">放開 (Esc)</button>
             </div>
@@ -1863,17 +1276,6 @@ export function createSimulationOverlayUI({
       </div>
     </div>
 
-    <!-- 8. 載入頁面偵測到本機 IndexedDB 存檔時的選擇視窗 -->
-    <div id="ui-save-resume-backdrop">
-      <div class="resume-dialog">
-        <div style="font-size:15px;font-weight:700;color:#18181b;">偵測到上次的世界紀錄</div>
-        <div id="resume-save-summary" style="font-size:12px;color:#52525b;line-height:1.65;"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-          <button type="button" class="f-btn" id="resume-btn-fresh" style="padding:6px 14px;">重新開始</button>
-          <button type="button" class="f-btn active" id="resume-btn-continue" style="padding:6px 14px;font-weight:600;">繼續上次的世界</button>
-        </div>
-      </div>
-    </div>
   `;
 
   document.body.appendChild(root);
@@ -1888,44 +1290,31 @@ export function createSimulationOverlayUI({
 
   // 阻止面板內滑鼠事件穿透觸發場景點選或鏡頭旋轉
   const stopUiEvents = ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mouseup', 'click', 'wheel'];
-  root.querySelectorAll('.f-card, .help-dialog, .resume-dialog, .pilot-prompt-bar').forEach((card) => {
+  root.querySelectorAll('.f-card, .help-dialog, .pilot-prompt-bar').forEach((card) => {
     stopUiEvents.forEach((ev) => card.addEventListener(ev, (e) => e.stopPropagation()));
   });
-  root.querySelector('#ui-save-resume-backdrop').addEventListener('pointerdown', (e) => e.stopPropagation());
-  root.querySelector('#ui-save-resume-backdrop').addEventListener('click', (e) => e.stopPropagation());
   root.querySelector('#ui-help-backdrop').addEventListener('click', (e) => {
     if (e.target.id === 'ui-help-backdrop') setHelpVisible(false);
   });
 
   // ==================== DOM 參照 ====================
-  const elDayText = root.querySelector('#ui-day-text');
-  const elPhasePill = root.querySelector('#ui-phase-pill');
+  const elPanel = root.querySelector('#ui-top-bar');
+  const elTopHead = root.querySelector('#ui-top-head');
+  const elTopBody = root.querySelector('#ui-top-body');
+  const elTopArrow = root.querySelector('#ui-top-arrow');
+  const elPhaseDot = root.querySelector('#ui-phase-dot');
+  const elClockText = root.querySelector('#ui-clock-text');
+  const elHeadInfo = root.querySelector('#ui-head-info');
+  const elPanelPilot = root.querySelector('#panel-pilot');
+  const elSettings = root.querySelector('#ui-settings');
+  const elAdvanced = root.querySelector('#ui-advanced');
+  const elBtnSettings = root.querySelector('#ui-btn-settings');
+  const elWorldSize = root.querySelector('#set-world-size');
   const elDayProgFill = root.querySelector('#ui-day-prog-fill');
   const elPauseBtn = root.querySelector('#ui-btn-pause');
   const spdBtns = Array.from(root.querySelectorAll('.spd-btn'));
 
-  const btnTogStats = root.querySelector('#ui-tog-stats');
-  const btnTogEvents = root.querySelector('#ui-tog-events');
-  const btnTogSettings = root.querySelector('#ui-tog-settings');
-  const btnTogCam = root.querySelector('#ui-tog-cam');
-  const btnTogDebug = root.querySelector('#ui-tog-debug');
   const btnTogHelp = root.querySelector('#ui-tog-help');
-
-  const elTopHead = root.querySelector('#ui-top-head');
-  const elTopBody = root.querySelector('#ui-top-body');
-  const elTopArrow = root.querySelector('#ui-top-arrow');
-  const elTopSpdPill = root.querySelector('#ui-top-spd-pill');
-  const elTopPuzBadge = root.querySelector('#ui-top-puz-badge');
-
-  const elStatsHead = root.querySelector('#ui-stats-head');
-  const elStatsBody = root.querySelector('#ui-stats-body');
-  const elStatsArrow = root.querySelector('#ui-stats-arrow');
-  const elEventsHead = root.querySelector('#ui-events-head');
-  const elEventsBody = root.querySelector('#ui-events-body');
-  const elEventsArrow = root.querySelector('#ui-events-arrow');
-  const elSettingsBody = root.querySelector('#ui-settings-body');
-  const elSettingsArrow = root.querySelector('#ui-settings-arrow');
-  const elSettingsHead = root.querySelector('#ui-settings-head');
 
   const elStFairies = root.querySelector('#st-fairies');
   const elStCouples = root.querySelector('#st-couples');
@@ -1941,145 +1330,90 @@ export function createSimulationOverlayUI({
   const elStDInac = root.querySelector('#st-d-inac');
 
   const elInspCard = root.querySelector('#ui-inspector-card');
-  const elInspHead = root.querySelector('#ui-inspector-head');
   const elInspTitle = root.querySelector('#insp-title');
-  const elInspArrow = root.querySelector('#ui-insp-arrow');
   const elInspBody = root.querySelector('#ui-inspector-body');
   const elEventsList = root.querySelector('#ui-events-list');
   const elEvCountBadge = root.querySelector('#ev-count-badge');
   const elEvChkPlug = root.querySelector('#ev-chk-plug');
 
-  const elCamHead = root.querySelector('#ui-cam-head');
-  const elCamArrow = root.querySelector('#ui-cam-arrow');
-  const elCamWrap = root.querySelector('#ui-cam-buttons-wrap');
   const elBtnFlyMode = root.querySelector('#ui-btn-flymode');
   const presetCamBtns = Array.from(root.querySelectorAll('.preset-cam-btn'));
 
-  const elDebugPanel = root.querySelector('#ui-debug-panel');
   const elHelpBackdrop = root.querySelector('#ui-help-backdrop');
   const elDbgPickMs = root.querySelector('#dbg-pick-ms');
 
-  // ==================== 收合與 localStorage 持久化 ====================
-  function syncCollapseUI() {
-    elTopBody?.classList.toggle('hidden', collapsed.topBar);
-    elTopHead?.classList.toggle('no-border', collapsed.topBar);
-    if (elTopArrow) elTopArrow.textContent = collapsed.topBar ? '展開 ▾' : '收合 ▴';
-
-    // 統計／事件／設定／視角列：開啟即展開（不再先出現收合條），關閉即完全不顯示
-    elStatsBody?.classList.remove('hidden');
-    elEventsBody?.classList.remove('hidden');
-    elSettingsBody?.classList.remove('hidden');
-    elCamWrap?.classList.remove('hidden');
-    btnTogStats?.classList.toggle('active', panelOpen.stats);
-    btnTogEvents?.classList.toggle('active', panelOpen.events);
-    btnTogSettings?.classList.toggle('active', panelOpen.settings);
-    btnTogCam?.classList.toggle('active', panelOpen.camBar);
-    applyPanelVisibility();
-
-    elInspBody?.classList.toggle('hidden', collapsed.inspector);
-    elInspHead?.classList.toggle('no-border', collapsed.inspector);
-    elInspCard?.classList.toggle('is-collapsed', collapsed.inspector);
-    if (elInspArrow) elInspArrow.textContent = collapsed.inspector ? '展開 ▾' : '收合 ▴';
-
-
-    const pCtrlBar = root.querySelector('#pilot-controls-bar');
-    const pHintArrow = root.querySelector('#pilot-hint-arrow');
-    pCtrlBar?.classList.toggle('collapsed', collapsed.pilotHint);
-    if (pHintArrow) pHintArrow.textContent = collapsed.pilotHint ? '展開 ▴' : '收合 ▾';
+  // ==================== 面板展開、設定與進階 ====================
+  function syncPanel() {
+    elTopBody.hidden = !expanded;
+    elTopHead.setAttribute('aria-expanded', String(expanded));
+    elTopArrow.textContent = expanded ? '收合' : '展開';
+    elSettings.hidden = !settingsOpen;
+    elBtnSettings.setAttribute('aria-expanded', String(settingsOpen));
+    elBtnSettings.classList.toggle('active', settingsOpen);
+    root.querySelector('#pilot-controls-bar').classList.toggle('collapsed', !hintOpen);
+    root.querySelector('#pilot-hint-arrow').textContent = hintOpen ? '收合' : '展開';
   }
 
-  function togglePanelCollapsed(key) {
-    collapsed[key] = !collapsed[key];
-    persistCollapsedState();
-    syncCollapseUI();
-  }
-
-  /**
-   * 依 panelOpen 與操控狀態套用各面板顯示（render 與按鈕共用，單一來源）
-   */
-  function applyPanelVisibility() {
-    const statsCardEl = root.querySelector('#ui-stats-card');
-    const eventsCardEl = root.querySelector('#ui-events-card');
-    const settingsCardEl = root.querySelector('#ui-settings-card');
-    const camBarEl = root.querySelector('#ui-cam-bar');
-    if (statsCardEl) statsCardEl.style.display = panelOpen.stats ? '' : 'none';
-    if (eventsCardEl) eventsCardEl.style.display = panelOpen.events ? '' : 'none';
-    if (settingsCardEl) settingsCardEl.style.display = panelOpen.settings ? '' : 'none';
-    if (camBarEl) camBarEl.style.display = panelOpen.camBar ? 'flex' : 'none';
-  }
-
-  function setPanelOpen(key, open) {
-    if (!(key in panelOpen)) return;
-    panelOpen[key] = Boolean(open);
-    persistPanelVisibility();
-    syncCollapseUI();
-  }
-
-  function resetUiLayout() {
-    Object.assign(panelOpen, PANEL_OPEN_DEFAULTS);
-    collapsed.topBar = isNarrowViewportAtInit;
-    collapsed.pilotHint = true;
-    topBarCollapseTouched = false;
-    panelOpenBeforePilot = wasPilotActiveForPanels ? { ...PANEL_OPEN_DEFAULTS } : null;
-    try {
-      window.localStorage?.removeItem(PANEL_VIS_STORAGE_KEY);
-    } catch (_) {}
-    persistCollapsedState();
-    syncCollapseUI();
-  }
-
-  elTopHead?.addEventListener('click', () => {
-    topBarCollapseTouched = true;
-    togglePanelCollapsed('topBar');
-    persistPanelVisibility();
-  });
-  btnTogStats?.addEventListener('click', () => setPanelOpen('stats', !panelOpen.stats));
-  btnTogCam?.addEventListener('click', () => setPanelOpen('camBar', !panelOpen.camBar));
-  root.querySelectorAll('[data-panel-close]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setPanelOpen(btn.dataset.panelClose, false);
-    });
-  });
-  root.querySelector('#set-btn-reset-ui')?.addEventListener('click', () => resetUiLayout());
-
-  elInspHead?.addEventListener('click', (e) => {
-    if (e.target.closest('button')) return;
-    togglePanelCollapsed('inspector');
-  });
-
-  btnTogEvents?.addEventListener('click', () => setPanelOpen('events', !panelOpen.events));
-  btnTogSettings?.addEventListener('click', () => setPanelOpen('settings', !panelOpen.settings));
-
-  function setDebugVisible(vis) {
-    debugVisible = Boolean(vis);
-    elDebugPanel.classList.toggle('visible', debugVisible);
-    btnTogDebug.style.display = debugVisible ? 'inline-block' : 'none';
-    btnTogDebug.classList.toggle('active', debugVisible);
+  function setExpanded(next, { persist = true } = {}) {
+    expanded = Boolean(next);
+    if (persist) persistPanelState();
+    syncPanel();
     render(performance.now(), true);
   }
+
+  function setSettingsOpen(next) {
+    settingsOpen = Boolean(next);
+    syncPanel();
+    if (settingsOpen) elTopBody.scrollTop = elSettings.offsetTop - elTopBody.offsetTop;
+  }
+
+  elTopHead.addEventListener('click', () => setExpanded(!expanded));
+  elBtnSettings.addEventListener('click', () => setSettingsOpen(!settingsOpen));
+  root.querySelector('#ui-btn-main-menu').addEventListener('click', () => onOpenMainMenu?.());
+  root.querySelector('#set-btn-world-size').addEventListener('click', () => onOpenMainMenu?.({ settings: true }));
+
+  // 短訊顯示在面板正下方，需要知道面板目前的底部位置
+  new ResizeObserver(() => {
+    const bottom = elPanel.offsetTop + elPanel.offsetHeight;
+    document.documentElement.style.setProperty('--panel-bottom', `${bottom}px`);
+  }).observe(elPanel);
+
+  function setDebugVisible(vis) {
+    if (!elAdvanced.isConnected) return;
+    elAdvanced.open = Boolean(vis);
+    if (elAdvanced.open) {
+      settingsOpen = true;
+      setExpanded(true, { persist: false });
+      elTopBody.scrollTop += elAdvanced.getBoundingClientRect().top - elTopBody.getBoundingClientRect().top;
+    }
+  }
+  const isDebugVisible = () =>
+    elAdvanced.isConnected && elAdvanced.open && expanded && settingsOpen;
+  elAdvanced.addEventListener('toggle', () => render(performance.now(), true));
 
   function setHelpVisible(vis) {
     helpVisible = Boolean(vis);
     elHelpBackdrop.classList.toggle('visible', helpVisible);
-    btnTogHelp.classList.toggle('active', helpVisible);
   }
 
-  btnTogDebug.addEventListener('click', () => setDebugVisible(false));
-  root.querySelector('#dbg-btn-close').addEventListener('click', () => setDebugVisible(false));
   btnTogHelp.addEventListener('click', () => setHelpVisible(!helpVisible));
   root.querySelector('#help-btn-close').addEventListener('click', () => setHelpVisible(false));
 
-  let pilotToastTimer = null;
-  const elPilotToast = root.querySelector('#ui-pilot-toast');
-  function showPilotToast(msg, durationMs = 3400) {
-    if (!elPilotToast || !msg) return;
-    elPilotToast.textContent = msg;
-    elPilotToast.classList.add('visible');
-    if (pilotToastTimer) clearTimeout(pilotToastTimer);
-    pilotToastTimer = setTimeout(() => {
-      elPilotToast.classList.remove('visible');
-    }, durationMs);
+  // 內容會定時重繪：沒有變化或手指／滑鼠正按著時不重繪，否則按下與放開之間按鈕被換掉會漏掉點擊
+  let pressedInPanel = false;
+  elTopBody.addEventListener('pointerdown', () => (pressedInPanel = true));
+  for (const type of ['pointerup', 'pointercancel']) {
+    window.addEventListener(type, () => setTimeout(() => (pressedInPanel = false), 60), true);
+  }
+  const lastHtml = new WeakMap();
+  function setHtml(el, html) {
+    if (pressedInPanel || lastHtml.get(el) === html) return;
+    lastHtml.set(el, html);
+    el.innerHTML = html;
+  }
+
+  function showPilotToast(msg, durationMs) {
+    showToast(isTouchCapableDevice() ? stripKeyHints(msg) : msg, durationMs);
   }
 
   // ==================== 時間與速度控制 ====================
@@ -2135,10 +1469,13 @@ export function createSimulationOverlayUI({
     if (!Number.isFinite(norm.id) || norm.id < 1) return;
     if (!selection || selection.type !== norm.type || selection.id !== norm.id) {
       memoryLogExpanded = false;
-      // 點選新目標時選取資訊面板直接以展開狀態出現
-      if (collapsed.inspector) {
-        collapsed.inspector = false;
-        syncCollapseUI();
+      // 點選新目標時展開面板顯示資訊；附身時自動選取自己則不展開
+      const isSelf = norm.type === 'fairy' && resolveAuthority()?.getControlledFairyId?.() === norm.id;
+      if (!isSelf) {
+        expanded = true;
+        settingsOpen = false;
+        syncPanel();
+        elTopBody.scrollTop = 0;
       }
     }
     selection = norm;
@@ -2274,8 +1611,10 @@ export function createSimulationOverlayUI({
 
   rendererDom.addEventListener('pointerup', (e) => {
     if (e.button !== 0) return;
-    if (isInputBlocked?.() || resumeModalVisible) return;
-    if (Math.hypot(e.clientX - ptrDownX, e.clientY - ptrDownY) > 5) return;
+    if (isInputBlocked?.()) return;
+    // 手指點按本來就會有些微位移，容許範圍比滑鼠大
+    const tapSlopPx = e.pointerType === 'touch' ? 12 : 5;
+    if (Math.hypot(e.clientX - ptrDownX, e.clientY - ptrDownY) > tapSlopPx) return;
     if (performance.now() - ptrDownTime > 650) return;
     performCanvasPick(e.clientX, e.clientY);
   });
@@ -2314,13 +1653,7 @@ export function createSimulationOverlayUI({
     });
   }
 
-  const elMobileToast = root.querySelector('#ui-mobile-toast');
-  let mobileToastShownOnce = false;
-  if (elMobileToast) {
-    elMobileToast.addEventListener('click', () => {
-      elMobileToast.classList.add('hidden');
-    });
-  }
+  let liteToastShown = false;
 
   const bindSlider = (sel, valSel, fmt, onInput, onChange) => {
     const el = root.querySelector(sel);
@@ -2352,14 +1685,6 @@ export function createSimulationOverlayUI({
       render(performance.now(), true);
     });
   }
-  const elSetDebugLines = root.querySelector('#set-chk-debug-lines');
-  if (elSetDebugLines) {
-    elSetDebugLines.addEventListener('change', (e) => {
-      onToggleSelectedPath?.(Boolean(e.target.checked));
-      render(performance.now(), true);
-    });
-  }
-
   const elSetNorthGateDiag = root.querySelector('#set-chk-north-gate-diag');
   if (elSetNorthGateDiag) {
     elSetNorthGateDiag.addEventListener('change', (e) => {
@@ -2387,7 +1712,8 @@ export function createSimulationOverlayUI({
     elSpawnLimitCard?.classList.remove('visible');
   }
 
-  root.querySelector('#ui-btn-spawn-pilot')?.addEventListener('click', () => {
+  const elBtnSpawnPilot = root.querySelector('#ui-btn-spawn-pilot');
+  elBtnSpawnPilot.addEventListener('click', () => {
     onSpawnAndPilot?.();
     render(performance.now(), true);
   });
@@ -2406,6 +1732,7 @@ export function createSimulationOverlayUI({
   // 第 5 項：解謎模式主面板控制項綁定
   const elChkPuzzleMode = root.querySelector('#ui-chk-puzzle-mode');
   const elPuzzleStrip = root.querySelector('#ui-puzzle-strip');
+  const elPuzzleStatus = root.querySelector('#ui-puzzle-status');
   const elPuzSpdSlider = root.querySelector('#ui-puz-spd-slider');
   const elPuzSpdVal = root.querySelector('#ui-puz-spd-val');
   const elChkPuzDirect = root.querySelector('#ui-chk-puz-direct');
@@ -2432,15 +1759,11 @@ export function createSimulationOverlayUI({
     onAutoFlyToNorthGate?.();
   });
 
-  // 本機存檔、匯出與匯入控制 + 啟動讀檔選擇視窗
+  // 本機存檔、匯出與匯入控制
   const elSetSaveStatus = root.querySelector('#set-save-status');
   const elFileImportSave = root.querySelector('#set-file-import-save');
-  const elResumeBackdrop = root.querySelector('#ui-save-resume-backdrop');
-  const elResumeSummary = root.querySelector('#resume-save-summary');
-  let resumeModalVisible = false;
-  let resumeCallbacks = { onContinue: null, onStartFresh: null };
 
-  root.querySelector('#ui-tog-clueboard')?.addEventListener('click', () => {
+  root.querySelector('#ui-btn-clueboard')?.addEventListener('click', () => {
     onToggleClueBoard?.();
   });
   root.querySelector('#set-btn-save-now')?.addEventListener('click', () => {
@@ -2463,48 +1786,6 @@ export function createSimulationOverlayUI({
     if (f) {
       onImportSaveJsonFile?.(f);
     }
-  });
-
-  function showSaveResumePrompt(saveRecord, { onContinue, onStartFresh } = {}) {
-    resumeCallbacks = { onContinue, onStartFresh };
-    resumeModalVisible = true;
-    const snap = saveRecord?.simSnapshot;
-    const dayVal = Number(snap?.simClock?.worldDays ?? 0).toFixed(2);
-    const aliveCount = Array.isArray(snap?.simFairies)
-      ? snap.simFairies.filter((f) => !f.isDead).length
-      : 0;
-    const discCount = Array.isArray(saveRecord?.discoveredFileIds)
-      ? saveRecord.discoveredFileIds.length
-      : 0;
-    let timeStr = '';
-    try {
-      const dt = new Date(saveRecord?.savedAtIso || Date.now());
-      timeStr = dt.toLocaleString('zh-TW', { hour12: false });
-    } catch (_) {
-      timeStr = String(saveRecord?.savedAtIso || '');
-    }
-    if (elResumeSummary) {
-      elResumeSummary.innerHTML = `
-        <div>進度：<strong>第 ${dayVal} 日</strong> · 存活 Aera <strong>${aliveCount} 隻</strong></div>
-        <div>桌機檔案收集：<strong>已發現 ${discCount} / 576</strong></div>
-        <div style="font-size:11px;color:#71717a;margin-top:2px;">存檔時間：${escapeHtml(timeStr)}（版本 v${saveRecord?.schemaVersion ?? 1}）</div>
-      `;
-    }
-    elResumeBackdrop?.classList.add('visible');
-  }
-
-  function hideSaveResumePrompt() {
-    resumeModalVisible = false;
-    elResumeBackdrop?.classList.remove('visible');
-  }
-
-  root.querySelector('#resume-btn-continue')?.addEventListener('click', () => {
-    hideSaveResumePrompt();
-    resumeCallbacks.onContinue?.();
-  });
-  root.querySelector('#resume-btn-fresh')?.addEventListener('click', () => {
-    hideSaveResumePrompt();
-    resumeCallbacks.onStartFresh?.();
   });
 
   // ==================== 操控精靈 HUD、觸控搖桿與釋放按鈕綁定 ====================
@@ -2664,9 +1945,20 @@ export function createSimulationOverlayUI({
   bindTouchVertBtn(elPilotBtnTouchDown, 'downPressed');
 
   if (elPilotTouchLookPad) {
+    // 單指轉視角、雙指縮放距離、輕點則照常選取場景中的精靈或桌機
+    const padPointers = new Map();
+    let pinchDist = 0;
+    let tapStart = null;
+    const pointerGap = () => {
+      const [a, b] = [...padPointers.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    };
     elPilotTouchLookPad.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      padPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      tapStart = padPointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+      if (padPointers.size === 2) pinchDist = pointerGap();
       touchCtrl.lookPointerId = e.pointerId;
       touchCtrl.lookLastX = e.clientX;
       touchCtrl.lookLastY = e.clientY;
@@ -2675,9 +1967,17 @@ export function createSimulationOverlayUI({
       } catch (_) {}
     });
     elPilotTouchLookPad.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== touchCtrl.lookPointerId) return;
+      if (!padPointers.has(e.pointerId)) return;
       e.preventDefault();
       e.stopPropagation();
+      padPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (padPointers.size === 2) {
+        const gap = Math.max(1, pointerGap());
+        onPilotZoom?.(pinchDist / gap);
+        pinchDist = gap;
+        return;
+      }
+      if (e.pointerId !== touchCtrl.lookPointerId) return;
       const dx = e.clientX - touchCtrl.lookLastX;
       const dy = e.clientY - touchCtrl.lookLastY;
       touchCtrl.lookLastX = e.clientX;
@@ -2685,8 +1985,23 @@ export function createSimulationOverlayUI({
       onTouchLookDelta?.({ dx, dy });
     });
     const endLook = (e) => {
-      if (e.pointerId !== touchCtrl.lookPointerId) return;
-      touchCtrl.lookPointerId = null;
+      padPointers.delete(e.pointerId);
+      if (
+        e.type === 'pointerup' &&
+        tapStart &&
+        performance.now() - tapStart.t < 400 &&
+        Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) < 12
+      ) {
+        performCanvasPick(e.clientX, e.clientY);
+      }
+      tapStart = null;
+      // 雙指放開一指後，由剩下的手指接續轉視角，避免視角跳動
+      const [rest] = padPointers;
+      touchCtrl.lookPointerId = rest ? rest[0] : null;
+      if (rest) {
+        touchCtrl.lookLastX = rest[1].x;
+        touchCtrl.lookLastY = rest[1].y;
+      }
     };
     elPilotTouchLookPad.addEventListener('pointerup', endLook);
     elPilotTouchLookPad.addEventListener('pointercancel', endLook);
@@ -2703,22 +2018,28 @@ export function createSimulationOverlayUI({
     render(performance.now(), true);
   };
   root.querySelector('#pilot-btn-leave')?.addEventListener('click', handleLeavePilotClick);
-  root.querySelector('#pilot-btn-leave-top')?.addEventListener('click', handleLeavePilotClick);
-  root.querySelector('#pilot-btn-clueboard')?.addEventListener('click', () => {
-    onToggleClueBoard?.();
+
+  // 右下角附身鈕：已選取精靈時附身該隻，否則沿用「生成並操控一隻」（含上限後備提示）
+  const elFabPilot = root.querySelector('#ui-fab-pilot');
+  elFabPilot?.addEventListener('click', () => {
+    if (getPilotModeState?.()?.active) {
+      handleLeavePilotClick();
+      return;
+    }
+    if (selection?.type === 'fairy' && onEnterPilotMode?.(selection.id)?.ok) return;
+    onSpawnAndPilot?.();
   });
-  root.querySelector('#pilot-btn-desk-dir')?.addEventListener('click', () => {
-    onOpenPuzzleDeskDirectory?.();
-  });
-  root.querySelector('#pilot-btn-fly-north')?.addEventListener('click', () => {
-    onAutoFlyToNorthGate?.();
-  });
-  root.querySelector('#pilot-btn-view')?.addEventListener('click', () => {
-    onTogglePilotViewMode?.();
-    render(performance.now(), true);
-  });
+  const elFabView = root.querySelector('#ui-fab-view');
+  for (const btn of [elFabView, root.querySelector('#pilot-btn-view')]) {
+    btn.addEventListener('click', () => {
+      onTogglePilotViewMode?.();
+      render(performance.now(), true);
+    });
+  }
   elPilotControlsHead?.addEventListener('click', () => {
-    togglePanelCollapsed('pilotHint');
+    hintOpen = !hintOpen;
+    persistPanelState();
+    syncPanel();
   });
   elPilotBtnAiHome?.addEventListener('click', () => {
     resetTouchControlInputs();
@@ -2761,17 +2082,10 @@ export function createSimulationOverlayUI({
   bindSlider('#set-wing-slider', '#set-wing-val', (v) => v.toFixed(2), (v) => onUpdateFlightStyle?.({ wingResponseStrength: v }));
 
   // 聲音系統：首次點擊啟用提示、總音量滑桿 (預設 0.35)、靜音按鈕 (M) 與測試鈕
-  const elAudioHint = root.querySelector('#ui-audio-unlock-hint');
   const elAudioMuteBtn = root.querySelector('#set-audio-mute');
   const elAudioVolSlider = root.querySelector('#set-audio-vol');
   const elAudioVolVal = root.querySelector('#set-audio-vol-val');
 
-  if (elAudioHint) {
-    elAudioHint.addEventListener('click', () => {
-      window.__ALBA_AUDIO__?.unlockAudioSystem?.();
-      render(performance.now(), true);
-    });
-  }
   if (elAudioMuteBtn) {
     elAudioMuteBtn.addEventListener('click', () => {
       const a = window.__ALBA_AUDIO__;
@@ -2803,8 +2117,9 @@ export function createSimulationOverlayUI({
     window.__ALBA_AUDIO__?.playAllSoundTestsSequentially?.();
     render(performance.now(), true);
   });
+  // 點擊會先觸發聲音通知，再觸發勾選框的 change；延到下一影格重繪，避免把剛勾的狀態改回去
   window.__ALBA_AUDIO__?.onSoundStateChange?.(() => {
-    render(performance.now(), true);
+    requestAnimationFrame(() => render(performance.now(), true));
   });
 
   // ==================== D 鍵除錯面板控制綁定 ====================
@@ -2913,7 +2228,7 @@ export function createSimulationOverlayUI({
     const stateZh = USB_STATE_LABELS[detail.usbState] || detail.usbState;
     const amnTxt = detail.isAmnesic ? ' · <span style="color:#b45309;">失憶中</span>' : '';
     const deadTxt = detail.isDead ? ' · <span style="color:#b91c1c;">已離世</span>' : '';
-    elInspTitle.innerHTML = `Aera · 空靈 #${detail.id} <span style="font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;background:rgba(24,24,27,0.08);color:#3f3f46;">${stateZh}${amnTxt}${deadTxt}</span>`;
+    setHtml(elInspTitle, `Aera · 空靈 #${detail.id} <span style="font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;background:rgba(24,24,27,0.08);color:#3f3f46;">${stateZh}${amnTxt}${deadTxt}</span>`);
 
     const isFollow = camModeState?.trackMode === 'follow' && camModeState?.targetFairyId === detail.id;
     const isFp = camModeState?.trackMode === 'first_person' && camModeState?.targetFairyId === detail.id;
@@ -2996,7 +2311,7 @@ export function createSimulationOverlayUI({
     const pModeState = getPilotModeState?.() || { active: false };
     const isPilotingThis = pModeState.active && pModeState.fairyId === detail.id;
 
-    elInspBody.innerHTML = `
+    setHtml(elInspBody, `
       <!-- 操控按鈕（點選後亦可按 C 進入）+ 鏡頭跟隨與第一人稱 + 開啟所在桌機閱讀 -->
       <div class="sub-sec">
         <div style="display:flex;gap:5px;">
@@ -3070,7 +2385,7 @@ export function createSimulationOverlayUI({
         </button>
         ${memBodyHtml}
       </div>
-    `;
+    `);
   }
 
   function renderDeskInspector(desk) {
@@ -3081,7 +2396,7 @@ export function createSimulationOverlayUI({
       INACTIVE: { txt: '未啟用', fg: '#52525b', bg: 'rgba(113,113,122,0.15)' },
     };
     const badge = stateColors[desk.deskState] || stateColors.OK;
-    elInspTitle.innerHTML = `桌機 #${desk.id} <span style="font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;color:${badge.fg};background:${badge.bg};">${badge.txt}</span>`;
+    setHtml(elInspTitle, `桌機 #${desk.id} <span style="font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;color:${badge.fg};background:${badge.bg};">${badge.txt}</span>`);
 
     let repairHtml = '—（無需修復）';
     if (desk.deskState === 'FAULTY' && desk.remainingRepairDays !== null) {
@@ -3133,7 +2448,7 @@ export function createSimulationOverlayUI({
         }</div>`
       : '';
 
-    elInspBody.innerHTML = `
+    setHtml(elInspBody, `
       <div class="sub-sec">
         <button type="button" class="f-btn sm active" data-insp-act="read_screen" style="width:100%;font-weight:600;padding:6px 10px;">讀取螢幕</button>
       </div>
@@ -3165,7 +2480,7 @@ export function createSimulationOverlayUI({
         </button>
         ${memBody}
       </div>
-    `;
+    `);
   }
 
   const _camFwdTmp = new THREE.Vector3();
@@ -3202,15 +2517,12 @@ export function createSimulationOverlayUI({
       elAudioSec.style.display = audioApi ? 'flex' : 'none';
     }
     if (audioApi) {
-      const unlocked = Boolean(audioApi.isSoundUnlocked?.());
-      if (elAudioHint) {
-        elAudioHint.classList.toggle('hidden', unlocked);
-      }
       const muted = Boolean(audioApi.isSoundMuted?.());
       const vol = Number(audioApi.getMasterSoundVolume?.() ?? 0.35);
       if (elAudioMuteBtn) {
         elAudioMuteBtn.classList.toggle('active', muted);
-        elAudioMuteBtn.textContent = muted ? '已靜音 (M)' : '靜音 (M)';
+        const muteLabel = muted ? '已靜音 (M)' : '靜音 (M)';
+        elAudioMuteBtn.textContent = isTouchCapableDevice() ? stripKeyHints(muteLabel) : muteLabel;
       }
       if (elAudioVolSlider && document.activeElement !== elAudioVolSlider) {
         elAudioVolSlider.value = vol.toFixed(2);
@@ -3218,15 +2530,13 @@ export function createSimulationOverlayUI({
       if (elAudioVolVal) {
         elAudioVolVal.textContent = `${Math.round(vol * 100)}%`;
       }
-      if (debugVisible) {
+      if (isDebugVisible()) {
         const vs = audioApi.getSoundVoiceStats?.();
         const elDbgVoices = root.querySelector('#dbg-audio-voices');
         if (vs && elDbgVoices) {
           elDbgVoices.textContent = `持續 ${vs.continuous} (翼 ${vs.wingVoices}/${vs.maxWings}) · 複音 ${vs.transients}/${vs.maxTransients}`;
         }
       }
-    } else if (elAudioHint) {
-      elAudioHint.classList.add('hidden');
     }
 
     // 同步設定面板數值顯示（非拖曳中才覆寫）
@@ -3241,26 +2551,19 @@ export function createSimulationOverlayUI({
       const baseLbl = appCfg.qualityPreset === 'low' ? '低' : appCfg.qualityPreset === 'high' ? '高' : '中';
       qLbl.textContent = appCfg.autoQuality ? `${baseLbl} (自動)` : baseLbl;
     }
-    if (appCfg.isMobileDevice && !mobileToastShownOnce && elMobileToast) {
-      mobileToastShownOnce = true;
-      elMobileToast.classList.remove('hidden');
-      setTimeout(() => {
-        elMobileToast.classList.add('hidden');
-      }, 6000);
+    if (isLiteDevice && !liteToastShown && !document.body.classList.contains('intro-open')) {
+      liteToastShown = true;
+      if (appCfg.qualityPreset === 'low') showPilotToast('手機精簡模式：低畫質，已關閉光暈與陰影');
     }
 
     if (!sim) return;
     const st = sim.getState();
 
     // 1. 頂部時間列與速度
-    elDayText.textContent = `第 ${st.clock.worldDays.toFixed(2)} 日`;
-    const pctDay = Math.max(0, Math.min(100, st.clock.phase * 100));
-    elDayProgFill.style.width = `${pctDay.toFixed(1)}%`;
-    if (st.clock.isDaytime) {
-      elPhasePill.textContent = '☀ 白天';
-    } else {
-      elPhasePill.textContent = '☾ 夜晚';
-    }
+    elClockText.textContent = formatGameClock(st.clock.worldDays);
+    elPhaseDot.classList.toggle('night', !st.clock.isDaytime);
+    elDayProgFill.style.width = `${Math.max(0, Math.min(100, st.clock.phase * 100)).toFixed(1)}%`;
+    elWorldSize.textContent = { small: '小', medium: '中', large: '大' }[st.preset] || '自訂';
 
     const mult = sim.getSpeedMultiplier();
     const paused = sim.isPaused();
@@ -3273,17 +2576,22 @@ export function createSimulationOverlayUI({
     };
     const ngMeta = getNorthGateStatus?.() || { isRevealed: false, isOpened: false };
 
-    if (elTopSpdPill) {
-      elTopSpdPill.textContent = paused ? '已暫停' : `${mult}×`;
-    }
-    if (elTopPuzBadge) {
-      elTopPuzBadge.style.display = puzState.enabled ? 'inline-block' : 'none';
-    }
+    const speedText = paused ? '已暫停' : `${mult}×`;
+    setHtml(
+      elHeadInfo,
+      pilotStatus.active
+        ? `<span>Aera #${pilotStatus.fairyId}</span><span class="num">${Math.round(pilotStatus.charge)}%</span>`
+        : `<span>${st.clock.isDaytime ? '白天' : '夜晚'}</span><span class="num">${speedText}</span>`
+    );
     if (elChkPuzzleMode && document.activeElement !== elChkPuzzleMode) {
       elChkPuzzleMode.checked = Boolean(puzState.enabled);
     }
     if (elPuzzleStrip) {
-      elPuzzleStrip.style.display = puzState.enabled ? 'inline-flex' : 'none';
+      elPuzzleStrip.hidden = !puzState.enabled;
+      elBtnDeskDir.hidden = !puzState.enabled;
+      elPuzzleStatus.textContent = pilotStatus.autoFlyActive
+        ? `前往 ${pilotStatus.autoFlyLabel || '目標'}`
+        : '解謎模式';
     }
     if (elPuzSpdSlider && document.activeElement !== elPuzSpdSlider) {
       elPuzSpdSlider.value = String(puzState.speedMultiplier ?? 3);
@@ -3295,13 +2603,8 @@ export function createSimulationOverlayUI({
       elChkPuzDirect.checked = Boolean(puzState.directReadEnabled);
     }
     if (elBtnFlyNorth) {
-      elBtnFlyNorth.style.display =
-        puzState.enabled && ngMeta.isRevealed && !ngMeta.isOpened ? 'inline-block' : 'none';
+      elBtnFlyNorth.hidden = !(puzState.enabled && ngMeta.isRevealed && !ngMeta.isOpened);
     }
-    if (elSetDebugLines && document.activeElement !== elSetDebugLines) {
-      elSetDebugLines.checked = Boolean(appCfg.showSelectedPath);
-    }
-
     elPauseBtn.textContent = paused ? '繼續' : '暫停';
     elPauseBtn.classList.toggle('active', paused);
     for (const b of spdBtns) {
@@ -3342,16 +2645,16 @@ export function createSimulationOverlayUI({
 
     // 3. 選取檢視面板
     if (!selection) {
-      elInspCard.classList.remove('visible');
+      elInspCard.hidden = true;
     } else if (selection.type === 'fairy') {
       const fd = sim.getFairyDetail(selection.id);
       if (!fd) {
         // 該精靈已淡出移除，自動取消選取
         selection = null;
         onSelectChange?.(null);
-        elInspCard.classList.remove('visible');
+        elInspCard.hidden = true;
       } else {
-        elInspCard.classList.add('visible');
+        elInspCard.hidden = pilotStatus.active && selection.type === 'fairy' && selection.id === pilotStatus.fairyId;
         // 若使用者正在拖曳跟隨滑桿，避免重繪整個 innerHTML 打斷拖曳
         const activeTag = document.activeElement?.id;
         if (activeTag !== 'insp-follow-dist' && activeTag !== 'insp-follow-height') {
@@ -3363,12 +2666,12 @@ export function createSimulationOverlayUI({
       if (!ng || !ng.isRevealed) {
         selection = null;
         onSelectChange?.(null);
-        elInspCard.classList.remove('visible');
+        elInspCard.hidden = true;
       } else {
-        elInspCard.classList.add('visible');
+        elInspCard.hidden = pilotStatus.active && selection.type === 'fairy' && selection.id === pilotStatus.fairyId;
         const statusTxt = ng.isOpened ? '已開啟' : '密封中 (程序 K-9)';
-        elInspTitle.innerHTML = `北側維修門 <span style="font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(24,24,27,0.08);color:#3f3f46;">${statusTxt}</span>`;
-        elInspBody.innerHTML = `
+        setHtml(elInspTitle, `北側維修門 <span style="font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:rgba(24,24,27,0.08);color:#3f3f46;">${statusTxt}</span>`);
+        setHtml(elInspBody, `
           <div class="kv-grid">
             <div class="kv-box"><span class="k">方位</span><span class="v">北側外牆 (-Z)</span></div>
             <div class="kv-box"><span class="k">介面規格</span><span class="v">Type-A 維修埠</span></div>
@@ -3387,16 +2690,16 @@ export function createSimulationOverlayUI({
               ? `<div class="sub-sec"><button type="button" class="f-btn sm active" data-insp-act="plug_north_gate" style="width:100%;font-weight:600;padding:6px 10px;">插上維修埠並輸入授權碼</button></div>`
               : ''
           }
-        `;
+        `);
       }
     } else if (selection.type === 'desk') {
       const dd = sim.getDeskDetail(selection.id);
       if (!dd) {
         selection = null;
         onSelectChange?.(null);
-        elInspCard.classList.remove('visible');
+        elInspCard.hidden = true;
       } else {
-        elInspCard.classList.add('visible');
+        elInspCard.hidden = pilotStatus.active && selection.type === 'fairy' && selection.id === pilotStatus.fairyId;
         renderDeskInspector(dd);
       }
     }
@@ -3405,9 +2708,9 @@ export function createSimulationOverlayUI({
     const evSource = showPlugEvents ? st.recentEvents : (st.importantEvents || st.recentEvents);
     elEvCountBadge.textContent = `(${evSource.length})`;
     if (evSource.length === 0) {
-      elEventsList.innerHTML = '<div style="color:var(--txt-muted);padding:4px 2px;">尚無事件紀錄</div>';
+      setHtml(elEventsList, '<div style="color:var(--txt-muted);padding:4px 2px;">尚無事件紀錄</div>');
     } else {
-      elEventsList.innerHTML = evSource
+      setHtml(elEventsList, evSource
         .slice(0, 30)
         .map((ev) => {
           const m = EVENT_META[ev.type] || { label: ev.type, fg: '#3f3f46', bg: 'rgba(113,113,122,0.14)' };
@@ -3417,11 +2720,11 @@ export function createSimulationOverlayUI({
             : '';
           return `<div class="evt-item" ${posAttrs}><span style="color:var(--txt-muted);font-family:ui-monospace,monospace;">D${ev.day.toFixed(2)}</span><span class="evt-badge" style="color:${m.fg};background:${m.bg};">${m.label}</span>${escapeHtml(formatSimEventText(ev))}</div>`;
         })
-        .join('');
+        .join(''));
     }
 
     // 5. 若 D 鍵除錯面板開啟，同步除錯資訊
-    if (debugVisible) {
+    if (isDebugVisible()) {
       root.querySelector('#dbg-preset-tag').textContent = `${st.preset} (${st.summary.activeDeskCount}桌)`;
       for (const sb of dbgScaleBtns) {
         sb.classList.toggle('active', sb.dataset.scale === st.preset);
@@ -3451,9 +2754,13 @@ export function createSimulationOverlayUI({
     // 6. 同步「操控一隻精靈」四角 HUD、觸控搖桿層、互動／低電量提示與簡短死亡訊息
     if (elPilotHud) {
       const isPilotActive = Boolean(pilotStatus.active);
-      const modalBlocked = Boolean(isModalBlockingPilotHud?.() || helpVisible || resumeModalVisible);
+      const modalBlocked = Boolean(isModalBlockingPilotHud?.() || helpVisible);
       const touchActive = isTouchCapableDevice();
 
+      if (elFabPilot) {
+        elFabPilot.textContent = isPilotActive ? '離開' : '附身';
+        elFabPilot.classList.toggle('modal-occluded', modalBlocked);
+      }
       elPilotHud.classList.toggle('visible', isPilotActive);
       elPilotHud.classList.toggle('modal-occluded', modalBlocked);
 
@@ -3463,8 +2770,10 @@ export function createSimulationOverlayUI({
         // 搖桿與升降鍵永遠位於底部提示堆疊（互動提示＋操作提示列）之上，避免被遮擋
         if (showTouch && elPilotHudBottomStack) {
           const stackTop = elPilotHudBottomStack.getBoundingClientRect().top;
-          const liftPx = Math.max(0, Math.round(window.innerHeight - stackTop + 10));
-          const liftStr = liftPx > 0 ? `${liftPx}px` : '';
+          // 小螢幕由 mobile.css 固定搖桿位置（提示列改放在搖桿上方），避免提示出現時搖桿在拇指下移動；
+          // 其他觸控裝置至少留 74px 給右下角「離開」鈕
+          const liftPx = Math.max(74, Math.round(window.innerHeight - stackTop + 10));
+          const liftStr = isCompactViewport() ? '' : `${liftPx}px`;
           if (elPilotJoyZone && elPilotJoyZone.style.bottom !== liftStr) elPilotJoyZone.style.bottom = liftStr;
           if (elPilotTouchVert && elPilotTouchVert.style.bottom !== liftStr) elPilotTouchVert.style.bottom = liftStr;
         }
@@ -3474,42 +2783,26 @@ export function createSimulationOverlayUI({
         }
       }
 
-      // 操控模式中收起自由觀察頂部／統計／右側欄與底部視角列，避免遮擋四角 HUD；若點選另一隻精靈仍可於左欄下方切換操控
-      // 面板顯示規則 v2：上方主面板操控中仍保留（統計／事件／設定／視角列可由按鈕開啟，關閉後不會自動跳回）；
-      // 左上精靈資訊、右上遊戲時間、底部操作提示由 #ui-pilot-hud 自動顯示並鎖定。
-      if (isPilotActive) lastPilotFairyIdForPanels = pilotStatus.fairyId;
-      if (isPilotActive !== wasPilotActiveForPanels) {
-        if (isPilotActive) {
-          panelOpenBeforePilot = { ...panelOpen };
-        } else {
-          if (panelOpenBeforePilot) {
-            Object.assign(panelOpen, panelOpenBeforePilot);
-            panelOpenBeforePilot = null;
-            persistPanelVisibility();
-            syncCollapseUI();
-          }
-          // 關閉因操控而自動選取的被控精靈選取資訊
-          if (selection && selection.type === 'fairy' && selection.id === lastPilotFairyIdForPanels) {
-            selection = null;
-            memoryLogExpanded = false;
-            onSelectChange?.(null);
-          }
-        }
-        wasPilotActiveForPanels = isPilotActive;
+      if (isPilotActive) lastPilotFairyId = pilotStatus.fairyId;
+      if (isPilotActive !== wasPilotActive) {
+        wasPilotActive = isPilotActive;
         root.classList.toggle('is-piloting', isPilotActive);
+        // 放開後取消因附身而自動選取的自己
+        if (!isPilotActive && selection?.type === 'fairy' && selection.id === lastPilotFairyId) {
+          selection = null;
+          memoryLogExpanded = false;
+          elInspCard.hidden = true;
+          onSelectChange?.(null);
+        }
       }
-      applyPanelVisibility();
-      const leftColEl = root.querySelector('#ui-left-col');
-      if (leftColEl) {
-        // 操控中左欄下移避開左上精靈資訊卡；被控精靈本身的選取資訊不重複顯示
-        leftColEl.style.top = isPilotActive ? '168px' : '';
-        const inspectingSelfWhilePilot =
-          isPilotActive && selection && selection.type === 'fairy' && selection.id === pilotStatus.fairyId;
-        if (elInspCard) elInspCard.style.display = inspectingSelfWhilePilot ? 'none' : '';
-      }
+      elPanelPilot.hidden = !isPilotActive;
+      elBtnSpawnPilot.hidden = isPilotActive;
+      elFabView.hidden = !isPilotActive;
+      elFabView.classList.toggle('modal-occluded', modalBlocked);
+      elFabView.classList.toggle('active', pilotUiState.viewMode === 'first_person');
+      elFabView.setAttribute('aria-pressed', String(pilotUiState.viewMode === 'first_person'));
 
       if (isPilotActive) {
-        // 左上：Aera · 空靈 #編號、電量、健康、年齡
         root.querySelector('#pilot-title').textContent = `Aera · 空靈 #${pilotStatus.fairyId}`;
         const stateLabel = pilotStatus.autoFlyActive
           ? '快速前往'
@@ -3519,32 +2812,13 @@ export function createSimulationOverlayUI({
         const stPill = root.querySelector('#pilot-state-pill');
         if (stPill) stPill.textContent = stateLabel;
 
-        const chgTag = root.querySelector('#pilot-charge-tag');
-        if (chgTag) {
-          if (pilotStatus.puzzleModeEnabled) {
-            chgTag.style.display = 'inline-block';
-            chgTag.textContent = `解謎模式 (${Number(pilotStatus.puzzleSpeedMultiplier || 3).toFixed(1)}×)`;
-          } else if (pilotStatus.isSunCharging) {
-            chgTag.style.display = 'inline-block';
-            chgTag.textContent = '☀ 日照充電';
-          } else if (pilotStatus.usbState === 'RESTING') {
-            chgTag.style.display = 'inline-block';
-            chgTag.textContent = '待機不耗電';
-          } else {
-            chgTag.style.display = 'none';
-          }
-        }
-
-        const cPct = Math.max(0, Math.min(100, Number(pilotStatus.charge) || 0));
-        root.querySelector('#pilot-val-charge').textContent = `${cPct.toFixed(1)}%`;
-        root.querySelector('#pilot-spd-sub').textContent = `${pilotStatus.currentFlySpeedMps}m/s`;
-        const barEl = root.querySelector('#pilot-bar-charge');
-        if (barEl) {
-          barEl.style.width = `${cPct.toFixed(1)}%`;
-          barEl.style.background =
-            cPct < 25 ? '#d97706' : pilotStatus.isSunCharging ? '#10b981' : '#3f3f46';
-          if (cPct < 10) barEl.style.background = '#dc2626';
-        }
+        root.querySelector('#pilot-charge-tag').textContent = pilotStatus.puzzleModeEnabled
+          ? '不耗電'
+          : pilotStatus.isSunCharging
+            ? '日照充電'
+            : pilotStatus.usbState === 'RESTING'
+              ? '待機不耗電'
+              : `${pilotStatus.currentFlySpeedMps} m/s`;
 
         root.querySelector('#pilot-val-health').textContent = `${pilotStatus.health.toFixed(1)}%`;
         root.querySelector('#pilot-val-age').textContent = `${pilotStatus.ageDays.toFixed(1)} 日`;
@@ -3568,28 +2842,8 @@ export function createSimulationOverlayUI({
           }
         }
 
-        // 右上：第 N 天 HH:MM ＋ 解謎模式桌機目錄／前往北門捷徑
-        const clockEl = root.querySelector('#pilot-clock-text');
-        if (clockEl) {
-          clockEl.textContent = formatGameClockDayTime(st.clock.worldDays);
-        }
-        const pBtnDir = root.querySelector('#pilot-btn-desk-dir');
-        if (pBtnDir) {
-          pBtnDir.style.display = puzState.enabled ? 'inline-block' : 'none';
-        }
-        const pBtnNorth = root.querySelector('#pilot-btn-fly-north');
-        if (pBtnNorth) {
-          pBtnNorth.style.display =
-            puzState.enabled && ngMeta.isRevealed && !ngMeta.isOpened ? 'inline-block' : 'none';
-        }
-        const phaseDot = root.querySelector('#pilot-clock-phase-dot');
-        if (phaseDot) {
-          phaseDot.style.background = st.clock.isDaytime ? '#f59e0b' : '#71717a';
-          phaseDot.title = st.clock.isDaytime ? '白天日照期' : '夜晚';
-        }
-
         // 自己桌機相對鏡頭方位羅盤
-        root.querySelector('#pilot-lbl-desk').textContent = `桌機 #${pilotStatus.deskId} (${pilotStatus.deskFloor}F)`;
+        root.querySelector('#pilot-lbl-desk').textContent = `#${pilotStatus.deskId}（${pilotStatus.deskFloor}F）`;
         camera.getWorldDirection(_camFwdTmp);
         let cfx = _camFwdTmp.x;
         let cfz = _camFwdTmp.z;
@@ -3729,17 +2983,31 @@ export function createSimulationOverlayUI({
           }
         }
 
+        if (touchActive) {
+          // 手機寬度有限：桌機提示只留編號，動作由按鈕表示
+          if (pilotStatus.autoFlyActive) {
+            elPilotInteractText.textContent = `前往${(pilotStatus.autoFlyLabel || '目標').replace(/（.*$/, '')}`;
+          } else if (pilotStatus.autoReturnActive) {
+            elPilotInteractText.textContent = '自動返家中';
+          } else if (primaryInteractAction === 'usb' || primaryInteractAction === 'read_screen') {
+            elPilotInteractText.textContent = `桌機 #${nearScr?.deskId ?? pilotStatus.deskId}`;
+          }
+          for (const el of [elPilotInteractText, elPilotInteractPrimaryBtn, elPilotInteractSecondaryBtn]) {
+            if (el) el.textContent = stripKeyHints(el.textContent);
+          }
+        }
+
         // 下方操作提示文字（桌面／觸控裝置自動切換）與 V 鍵視角按鈕
         const viewBtn = root.querySelector('#pilot-btn-view');
         if (viewBtn) {
           viewBtn.textContent =
-            pilotUiState.viewMode === 'first_person' ? '第一人稱 (V)' : '第三人稱 (V)';
+            (pilotUiState.viewMode === 'first_person' ? '第一人稱' : '第三人稱') + (touchActive ? '' : ' (V)');
           viewBtn.classList.toggle('active', pilotUiState.viewMode === 'first_person');
         }
         if (elPilotControlsText) {
           elPilotControlsText.textContent = touchActive
-            ? '左下搖桿水平飛行 · 右下 ▲/▼ 升降 · 右側拖曳旋轉視角 · 點擊上方按鈕互動'
-            : 'WASD 水平 · Space 上升 · Shift/Q 下降 · 拖曳視角 · 滾輪距離 (0.4–3m) · E 互動 · R 閱讀 · V 視角 · Esc 放開';
+            ? '左下搖桿飛行 · 右下 ▲▼ 升降 · 單指拖曳轉視角 · 雙指縮放距離'
+            : 'WASD 水平 · Space 上升 · Shift/Q 下降 · 拖曳視角 · 滾輪距離 · E 互動 · R 閱讀 · V 視角 · Esc 放開';
         }
       }
     }
@@ -3759,7 +3027,10 @@ export function createSimulationOverlayUI({
     }
   }
 
-  syncCollapseUI();
+  root.classList.toggle('is-lite', isLiteDevice);
+  // 手機精簡模式不提供除錯、效能快照與熱度圖；等所有控制項綁定完才移除
+  if (isLiteDevice) elAdvanced.remove();
+  syncPanel();
 
   return {
     root,
@@ -3767,17 +3038,7 @@ export function createSimulationOverlayUI({
     showPilotToast,
     showSpawnLimitPrompt,
     hideSpawnLimitPrompt,
-    getCollapsedState: () => ({ ...collapsed }),
-    setPanelCollapsed: (key, val) => {
-      if (key in collapsed) {
-        collapsed[key] = Boolean(val);
-        persistCollapsedState();
-        syncCollapseUI();
-      }
-    },
-    showSaveResumePrompt,
-    hideSaveResumePrompt,
-    isResumePromptVisible: () => resumeModalVisible,
+    resetTouchInputs: resetTouchControlInputs,
     setForceTouchUiForTest: (flag) => {
       forceTouchUiForTest = typeof flag === 'boolean' ? flag : null;
       render(performance.now(), true);
@@ -3792,21 +3053,20 @@ export function createSimulationOverlayUI({
     getSelectedDeskId: () => (selection?.type === 'desk' ? selection.id : null),
     performCanvasPick,
     getLastPickDurationMs: () => lastPickDurationMs,
-    toggleDebugPanel: () => setDebugVisible(!debugVisible),
+    toggleDebugPanel: () => setDebugVisible(!isDebugVisible()),
     setDebugVisible,
-    isDebugVisible: () => debugVisible,
+    isDebugVisible,
     toggleHelpModal: () => setHelpVisible(!helpVisible),
     setHelpVisible,
     isHelpVisible: () => helpVisible,
-    setSettingsExpanded: (exp) => {
-      setPanelOpen('settings', Boolean(exp));
+    setExpanded,
+    setSettingsOpen,
+    /** 把其他模組的除錯畫面放進「進階」；精簡模式不提供，直接移除 */
+    mountAdvanced: (el) => {
+      if (!el) return;
+      if (isLiteDevice) el.remove();
+      else elAdvanced.appendChild(el);
     },
-    setEventsExpanded: (exp) => {
-      setPanelOpen('events', Boolean(exp));
-    },
-    setPanelOpen,
-    getPanelOpenState: () => ({ ...panelOpen, topBarCollapsed: collapsed.topBar }),
-    resetUiLayout,
     setVisible: (vis) => {
       root.style.display = vis ? 'block' : 'none';
     },

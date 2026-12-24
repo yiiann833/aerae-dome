@@ -7,7 +7,7 @@
 //      （「已找到 N 條相關線索」／「尚無線索」，只顯示已讀份數，絕不顯示需要幾份；相關線索被上鎖桌機擋住時另顯示「部分線索被鎖住」）。
 //    - 授權碼：六格，已取得的段顯示數字，其餘顯示「－」；若最終之門已開啟，提供「重看結語」按鈕。
 // 3. 「重設調查」按鈕（含二次確認），只清空 IndexedDB 的 "investigation" store。
-// 4. 事實解鎖通知：右下角單行顯示「事實解鎖：<title>」，不遮擋互動，3 秒自動淡出。
+// 4. 事實解鎖通知：由 toast.js 顯示「事實解鎖：<title>」，不遮擋互動，3 秒自動淡出。
 
 import {
   FINAL_EPILOGUE_LINES,
@@ -31,6 +31,8 @@ const FILE_TYPE_ICON = {
   log: '📊',
   photo: '🖼',
 };
+
+import { isTouchPrimaryDevice } from './settings.js';
 
 export function createClueBoardUI({
   getInvestigation,
@@ -60,36 +62,6 @@ export function createClueBoardUI({
       #clue-board-root {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
         color: #18181b;
-      }
-
-      /* 右下角 3 秒淡出通知（不遮擋畫面與點擊） */
-      #fact-toast-stack {
-        position: fixed;
-        right: 16px;
-        bottom: 18px;
-        z-index: 95;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 6px;
-        pointer-events: none;
-      }
-      .fact-toast-line {
-        padding: 7px 14px;
-        border-radius: 999px;
-        background: rgba(250, 250, 252, 0.94);
-        border: 1px solid rgba(24, 24, 27, 0.16);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-        font-size: 12.5px;
-        font-weight: 600;
-        color: #18181b;
-        opacity: 1;
-        transform: translateY(0);
-        transition: opacity 0.45s ease, transform 0.45s ease;
-      }
-      .fact-toast-line.fading {
-        opacity: 0;
-        transform: translateY(6px);
       }
 
       /* 全螢幕線索板 */
@@ -619,9 +591,6 @@ export function createClueBoardUI({
       }
     </style>
 
-    <!-- 右下角事實解鎖 3 秒淡出通知 -->
-    <div id="fact-toast-stack"></div>
-
     <!-- 全螢幕線索板 -->
     <div id="cb-backdrop">
       <div class="cb-header">
@@ -636,7 +605,7 @@ export function createClueBoardUI({
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <button type="button" class="cb-btn danger" id="cb-btn-reset">重設調查</button>
-          <button type="button" class="cb-btn" id="cb-btn-close">✕ 關閉 (J / Esc)</button>
+          <button type="button" class="cb-btn" id="cb-btn-close">✕ 關閉<span class="key-hint"> (J / Esc)</span></button>
         </div>
       </div>
       <div class="cb-scroll-body" id="cb-body"></div>
@@ -674,7 +643,6 @@ export function createClueBoardUI({
   const elResetModal = host.querySelector('#cb-reset-confirm-modal');
   const elEpilogueModal = host.querySelector('#cb-epilogue-modal');
   const elBody = host.querySelector('#cb-body');
-  const elToastStack = host.querySelector('#fact-toast-stack');
 
   for (const el of [elBackdrop, elResetModal, elEpilogueModal]) {
     for (const ev of stopEvts) {
@@ -754,6 +722,13 @@ export function createClueBoardUI({
       }
       return;
     }
+    // 觸控裝置：點整張桌機卡片即自動飛過去
+    const deskRow = isTouchPrimaryDevice() ? e.target.closest('[data-desk-row]') : null;
+    if (deskRow) {
+      setOpen(false);
+      onAutoFlyToDesk?.(Number(deskRow.dataset.deskRow));
+      return;
+    }
     const infoTip = e.target.closest('.cb-info-tip');
     if (infoTip) {
       e.preventDefault();
@@ -813,22 +788,6 @@ export function createClueBoardUI({
     host.querySelectorAll('[data-cb-tab]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.cbTab === activeTab);
     });
-  }
-
-  function showFactUnlockToast(factObj) {
-    if (!factObj?.title) return;
-    while (elToastStack.children.length >= 3) {
-      elToastStack.firstElementChild.remove();
-    }
-    const line = document.createElement('div');
-    line.className = 'fact-toast-line';
-    line.textContent = `事實解鎖：${factObj.title}`;
-    elToastStack.appendChild(line);
-
-    setTimeout(() => {
-      line.classList.add('fading');
-      setTimeout(() => line.remove(), 480);
-    }, 3000);
   }
 
   function showEpilogueModal() {
@@ -1291,13 +1250,13 @@ export function createClueBoardUI({
 
   return {
     setOpen,
-    toggle: () => setOpen(!isOpen),
+    // 「線索板」一律回到線索分頁；桌機目錄有自己的按鈕
+    toggle: () => setOpen(!isOpen, activeTab === 'desks' ? 'board' : null),
     isOpen: () => isAnyModalOpen(),
     isBoardOpen: () => isOpen,
     isEpilogueVisible: () => epilogueVisible,
     handleEscape,
     renderContent,
-    showFactUnlockToast,
     showEpilogueModal,
   };
 }

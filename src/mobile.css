@@ -1,0 +1,128 @@
+/* 手機與觸控裝置共用樣式。
+   小螢幕條件 (max-width: 768px), (max-height: 500px) 與 simGui.js 的 isCompactViewport 相同，後者涵蓋手機橫向。
+   各模組的 <style> 位於 body 內，這裡以 body 前綴提高優先序。 */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+
+/* 停用雙擊／雙指頁面縮放與下拉重新整理；可捲動區域仍可單指捲動 */
+html, body { overscroll-behavior: none; touch-action: pan-x pan-y; }
+canvas { touch-action: none; -webkit-touch-callout: none; }
+button, label, input { -webkit-tap-highlight-color: transparent; }
+
+@media (pointer: coarse), (max-width: 768px), (max-height: 500px) {
+  .key-hint, body #formal-ui-root .no-touch { display: none !important; }
+  body #formal-ui-root .touch-only { display: inline-block; }
+
+  /* 觸控區至少 44×44 */
+  body .f-btn, body .f-btn.sm, body .cb-btn, body .retro-btn, body .retro-tab-btn, body .f-link-chip,
+  body .ng-pad-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  body .f-link-chip { justify-content: center; margin: 3px 6px 3px 0; }
+  body #formal-ui-root label { min-height: 44px; }
+  body #formal-ui-root input[type='range'], body .cb-dir-toolbar input[type='range'] { height: 44px; }
+  body #formal-ui-root input[type='checkbox'], body .cb-dir-toolbar input[type='checkbox'] { width: 22px; height: 22px; flex: 0 0 22px; }
+  /* 16px 以下的輸入框會觸發 iOS 自動放大 */
+  body #formal-ui-root input[type='number'], body .cb-dir-search, body .lock-code-input { min-height: 44px; font-size: 16px; }
+  body #ui-top-head, body #ui-settings summary, body .panel-buttons .f-btn { min-height: 44px; }
+  body #formal-ui-root .pilot-prompt-bar .f-btn { font-size: 13px; }
+  body .evt-item { padding: 10px 8px; }
+  body .retro-file-row, body .retro-link-btn { min-height: 48px; }
+  body #pilot-controls-head { min-height: 44px; max-height: none; }
+  body .speed-cluster { flex-wrap: wrap; gap: 8px; }
+  body .cb-dir-item, body .cb-dir-search, body .cb-dir-tools .cb-btn, body .cb-dir-row-actions .cb-btn { height: 44px; }
+  body .cb-dir-row-actions, body .cb-tabs { gap: 8px; }
+  body .cb-info-tip::before { content: ''; position: absolute; inset: -14px; }
+
+  /* 右下角附身／離開，左側為視角切換 */
+  body #ui-fab-pilot, body #ui-fab-view {
+    position: fixed;
+    right: calc(16px + var(--sar));
+    bottom: calc(16px + var(--sab));
+    z-index: 35;
+    width: 64px;
+    min-height: 48px;
+    padding: 0;
+    font-size: 14px;
+    touch-action: manipulation;
+  }
+  body #ui-fab-view { right: calc(88px + var(--sar)); width: 48px; background: var(--ae-glass); }
+  body #ui-fab-view.active { background: var(--ae-ice); }
+}
+
+@media (max-width: 768px), (max-height: 500px) {
+  body #ui-top-head { gap: 9px; padding: 0 12px; }
+  body #ui-head-info { gap: 9px; }
+  body #ui-head-info > span, body #ui-top-arrow { padding-left: 9px; }
+  body .panel-facts { grid-template-columns: 1fr 1.4fr; }
+
+  /* 附身中：搖桿左下、升降與離開右下，提示列在搖桿上方 */
+  body #pilot-joy-zone { left: calc(16px + var(--sal)); bottom: calc(20px + var(--sab)); width: 112px; height: 112px; }
+  body #pilot-touch-vert { right: calc(16px + var(--sar)); bottom: calc(74px + var(--sab)); }
+  body .pilot-touch-vbtn { width: 64px; }
+  /* 提示夾在搖桿（右緣 128px）與升降鍵（左緣 80px）之間，不往上蓋到精靈；一次只顯示一則 */
+  body #pilot-hud-bottom { left: calc(136px + var(--sal)); right: calc(88px + var(--sar)); bottom: calc(74px + var(--sab)); width: auto; transform: none; }
+  body #pilot-hud-bottom > .pilot-prompt-bar.visible ~ .pilot-prompt-bar { display: none; }
+  body .pilot-prompt-bar { padding: 6px 8px; gap: 4px 8px; text-align: center; }
+  body #pilot-controls-bar { position: fixed; left: calc(136px + var(--sal)); bottom: calc(18px + var(--sab)); min-width: 0; }
+  body #pilot-controls-bar.collapsed #pilot-hint-arrow { display: none; }
+  body #pilot-controls-bar.collapsed #pilot-controls-head { padding: 0 10px; }
+  body #pilot-controls-bar:not(.collapsed) { left: calc(8px + var(--sal)); right: calc(8px + var(--sar)); bottom: calc(196px + var(--sab)); }
+
+  /* 其他彈出視窗：不超出螢幕 */
+  body .help-dialog, body .ng-keypad-card, body .cb-dialog-card, body #ui-spawn-limit-card, body #ui-pilot-death-card {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px - var(--sat) - var(--sab));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  body #ng-hint-line { bottom: calc(80px + var(--sab)) !important; width: max-content; max-width: calc(100vw - 32px); white-space: normal !important; text-align: center; }
+
+  /* 線索板與桌機目錄：全螢幕，關閉鈕固定右上角 */
+  body .cb-header { position: relative; padding: calc(8px + var(--sat)) calc(12px + var(--sar)) 8px calc(12px + var(--sal)); }
+  body .cb-header > div:first-child { width: 100%; gap: 8px !important; }
+  body .cb-header strong { line-height: 48px; }
+  body .cb-tabs { width: 100%; }
+  body .cb-tabs .cb-btn { flex: 1; padding: 0 6px; }
+  body #cb-btn-close, body #cb-btn-reset { position: absolute; top: calc(8px + var(--sat)); min-height: 48px; }
+  body #cb-btn-close { right: calc(12px + var(--sar)); min-width: 84px; }
+  body #cb-btn-reset { right: calc(108px + var(--sar)); }
+  body .cb-scroll-body { padding: 12px calc(12px + var(--sar)) calc(24px + var(--sab)) calc(12px + var(--sal)); overscroll-behavior: contain; }
+  body .cb-dir-toolbar { padding: 8px 12px; }
+  body .cb-dir-search { width: 100%; }
+
+  /* 桌機檔案閱讀器：全螢幕 */
+  body #imac-modal-backdrop { padding: 0; }
+  body .imac-g3-chassis {
+    width: 100%;
+    height: 100%;
+    padding: var(--sat) var(--sar) var(--sab) var(--sal);
+    border: 0;
+    border-radius: 0;
+  }
+  body .imac-top-vent, body .imac-chin-bar { display: none; }
+  body .imac-crt-bezel { padding: 0; border-radius: 0; }
+  body .imac-crt-glass { border: 0; border-radius: 0; }
+  body .retro-titlebar { padding: 6px 8px 6px 12px; }
+  body .retro-titlebar .retro-btn { flex: 0 0 auto; }
+  body #imac-btn-close { min-width: 84px; min-height: 48px; }
+  body .retro-left-list, body .retro-right-pane { overscroll-behavior: contain; }
+  body .retro-right-pane { padding: 14px 16px; }
+  body .retro-doc-body { font-size: 15px; }
+}
+
+/* 手機橫向 */
+@media (max-height: 500px) and (orientation: landscape) {
+  body .panel-facts { grid-template-columns: 0.8fr 0.8fr 1fr 1.7fr; }
+  body #pilot-hud-bottom { bottom: calc(16px + var(--sab)); left: calc(210px + var(--sal)); right: calc(150px + var(--sar)); }
+  body #pilot-controls-bar:not(.collapsed) { left: calc(136px + var(--sal)); right: calc(150px + var(--sar)); bottom: calc(18px + var(--sab)); }
+  body .cb-header > div:first-child { flex-wrap: nowrap !important; padding-right: 200px; }
+  body .cb-header strong { white-space: nowrap; }
+  body .ng-keypad-card { display: grid; grid-template-columns: 1fr 230px; width: min(680px, 94vw); padding: 14px 18px; gap: 8px 20px; }
+  body .ng-numpad { grid-column: 2; grid-row: 1 / 5; }
+}

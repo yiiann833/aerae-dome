@@ -1,0 +1,148 @@
+/* 單一面板與共用外觀：霧白玻璃、深藍細線；冰藍與琥珀只用於狀態點與選中狀態 */
+:root {
+  --ae-ink: #0e1a2b;
+  --ae-ice: #7cc8d6;
+  --ae-amber: #e8b04a;
+  --ae-line: rgba(14, 26, 43, 0.4);
+  --ae-hairline: rgba(14, 26, 43, 0.16);
+  --ae-glass: rgba(244, 248, 250, 0.78);
+  --ae-sans: 'Noto Sans TC', 'PingFang TC', system-ui, -apple-system, sans-serif;
+  --ae-caps: 'Jost', 'Avenir Next', 'Noto Sans TC', system-ui, sans-serif;
+  --panel-bottom: 56px;
+}
+
+body #formal-ui-root [hidden] { display: none !important; }
+
+body #ui-top-bar {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  width: max-content;
+  max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  max-height: 40vh;
+  max-height: 40dvh;
+  display: flex;
+  flex-direction: column;
+}
+body #ui-top-bar:has(#ui-top-body:not([hidden])) { width: 480px; }
+
+body #ui-top-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ae-ink);
+  font: 500 13px/1 var(--ae-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+body #ui-top-head .caps, body #ui-top-head .num {
+  font-family: var(--ae-caps);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+body #ui-head-info { display: inline-flex; align-items: center; gap: 12px; }
+body #ui-head-info > span, body #ui-top-arrow { padding-left: 12px; border-left: 1px solid var(--ae-hairline); line-height: 18px; }
+body #ui-top-arrow { margin-left: auto; }
+body #ui-phase-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ae-amber); }
+body #ui-phase-dot.night { background: var(--ae-ice); }
+body #formal-ui-root :is(button, summary, input):focus-visible { outline: 2px solid var(--ae-ink); outline-offset: 1px; }
+
+body #ui-top-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--ae-line);
+  font-size: 13px;
+}
+body #ui-top-body > section { padding: 10px 14px; }
+body #ui-top-body > section + section { border-top: 1px solid var(--ae-hairline); }
+body #ui-top-body > section[hidden]:first-child + section { border-top: 0; }
+
+/* 手機精簡模式：桌機目錄等功能列排在最前面 */
+body .is-lite #ui-top-body:not([hidden]) { display: flex; flex-direction: column; }
+body .is-lite #ui-top-body > section { flex: none; }
+body .is-lite #panel-actions { order: -1; }
+body .is-lite #ui-top-body > section:not(#panel-actions) { border-top: 1px solid var(--ae-hairline) !important; }
+body .is-lite #panel-actions { border-top: 0 !important; }
+
+body .panel-row { display: flex; align-items: center; gap: 8px; }
+body .panel-row strong { margin-right: auto; font-size: 13px; }
+body .panel-row .tag { font-size: 12px; color: var(--txt-sec); }
+body .panel-row .tag + .tag { padding-left: 8px; border-left: 1px solid var(--ae-hairline); }
+body .panel-facts { display: grid; grid-template-columns: 0.8fr 0.8fr 1fr 1.7fr; gap: 6px 12px; margin: 8px 0 0; }
+body .panel-facts dt { font: 400 11px/1.5 var(--ae-caps); letter-spacing: 0.08em; color: var(--txt-muted); }
+body .panel-facts dd { margin: 0; display: flex; align-items: center; gap: 6px; font: 500 14px/1.5 var(--ae-caps); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+body .panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+body .panel-buttons .f-btn { flex: 1 1 auto; min-height: 34px; padding: 0 12px; font-size: 13px; }
+body #ui-puzzle-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 10px; }
+body #ui-puzzle-strip label, body .check-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+body #formal-ui-root #ui-puz-spd-slider { width: 110px; }
+body #ui-puz-spd-val { min-width: 34px; font: 500 13px/1 var(--ae-caps); font-variant-numeric: tabular-nums; }
+body #ui-inspector-body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+/* 設定：以細線分隔的可收合分組 */
+body #ui-settings { display: flex; flex-direction: column; }
+body #ui-settings details { border-bottom: 1px solid var(--ae-hairline); }
+body #ui-settings summary { display: flex; align-items: center; min-height: 36px; gap: 6px; cursor: pointer; font-weight: 500; list-style: none; }
+body #ui-settings summary::-webkit-details-marker { display: none; }
+body #ui-settings summary::after { content: '＋'; margin-left: auto; }
+body #ui-settings details[open] > summary::after { content: '－'; }
+body #ui-settings details > :not(summary) { margin-bottom: 10px; }
+body #ui-inspector-body .kv-grid { column-gap: 24px; }
+body #ui-tog-help { margin-top: 10px; min-height: 32px; }
+body #formal-ui-root .day-prog-wrap { width: 100%; }
+body #formal-ui-root :is(.sub-sec, .stat-cell, .kv-box) { padding-left: 0; padding-right: 0; border: 0; border-radius: 0; background: none; }
+body #formal-ui-root :is(.f-btn, .f-link-chip, .evt-item, input[type='number']) { border-radius: 4px; }
+body #formal-ui-root :is(input[type='range'], input[type='checkbox']) { accent-color: var(--ae-ice); }
+body #formal-ui-root .evt-item { background: none; }
+
+/* 進階：其他模組的除錯畫面改為嵌在面板內 */
+body #ui-advanced :is(#dwell-heatmap-hud, #ng-diag-panel, #snapshot-panel) {
+  position: static !important;
+  width: auto !important;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  color: inherit !important;
+  white-space: pre-wrap !important;
+}
+
+body #pilot-controls-head { gap: 14px; }
+body #pilot-hud-bottom > .pilot-prompt-bar { order: -1; }
+body #ui-fab-view.modal-occluded { opacity: 0; pointer-events: none; }
+
+/* 短訊：同一時間只有一則，位於面板正下方 */
+#aerae-toast {
+  position: fixed;
+  top: calc(var(--panel-bottom) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 7px 14px;
+  border: 1px solid var(--ae-line);
+  border-radius: 6px;
+  background: rgba(244, 248, 250, 0.92);
+  color: var(--ae-ink);
+  font: 400 13px/1.5 var(--ae-sans);
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+#aerae-toast.visible { visibility: visible; opacity: 1; }

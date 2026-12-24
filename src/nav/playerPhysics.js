@@ -550,7 +550,11 @@ export function createPlayerPhysicsEngine(rawColliders = [], navData = null) {
     const maxY = Math.max(targetPos.y, desiredCamPos.y) + camMarginM;
     const minZ = Math.min(targetPos.z, desiredCamPos.z) - camMarginM;
     const maxZ = Math.max(targetPos.z, desiredCamPos.z) + camMarginM;
-    const candidates = queryCandidates(minX, maxX, minY, maxY, minZ, maxZ);
+    // 精靈停在插孔旁或桌面上時，注視點已在桌機碰撞盒的外擴範圍內，任何方向都會算成被擋而把鏡頭壓到最近；
+    // 這種「起點就在裡面」的桌機不列入阻擋，牆體等其他碰撞體維持嚴格判定
+    const candidates = queryCandidates(minX, maxX, minY, maxY, minZ, maxZ).filter(
+      (c) => c.category !== 'desk' || !segmentHitsCollider3D(targetPos, targetPos, c, camMarginM, 0.05)
+    );
 
     const isSegmentClearForCam = (pEnd) => {
       if (pEnd.y < MIN_WORLD_Y_M + 0.04) return false;

@@ -1,3 +1,9 @@
+import { isTouchPrimaryDevice } from './settings.js';
+
+// 觸控裝置像素比上限；低畫質再收緊
+const MOBILE_PIXEL_RATIO_CAP = 2;
+const MOBILE_LOW_PIXEL_RATIO_CAP = 1.5;
+
 export const QUALITY_PRESETS = {
   low: {
     key: 'low',
@@ -55,20 +61,24 @@ export function createQualityManager({
   onQualityChanged,
   onAutoQualityStep,
 }) {
-  const isMobileDevice = detectMobileTouchDevice();
+  const isMobileDevice = detectMobileTouchDevice() || isTouchPrimaryDevice();
+  const pixelRatioFor = (preset) => {
+    if (!isMobileDevice) return preset.maxPixelRatio;
+    return preset.key === 'low'
+      ? MOBILE_LOW_PIXEL_RATIO_CAP
+      : Math.min(MOBILE_PIXEL_RATIO_CAP, preset.maxPixelRatio);
+  };
   const initialPresetKey = isMobileDevice ? 'low' : 'medium';
   const initPreset = QUALITY_PRESETS[initialPresetKey];
 
   const state = {
     preset: initPreset.key,
     isMobileDevice,
-    mobilePixelRatioCap: 1.5,
+    mobilePixelRatioCap: MOBILE_PIXEL_RATIO_CAP,
     recommendedNearFairyCap: isMobileDevice ? 3 : 8,
     autoQuality: true,                 // 預設開啟自動品質；使用者手動切換品質後自動關閉
     autoMaxCeiling: isMobileDevice ? 'low' : 'high', // 行動裝置最高維持省電檔，桌機最高可達「高」且防震盪鎖定
-    maxPixelRatio: isMobileDevice
-      ? Math.min(1.5, initPreset.maxPixelRatio)
-      : initPreset.maxPixelRatio,
+    maxPixelRatio: pixelRatioFor(initPreset),
     shadows: isMobileDevice ? false : initPreset.shadows,
     shadowMapSize: initPreset.shadowMapSize,
     globalShadow: false, // false = 跟隨相機約 80m 動態陰影；true = 全域 ±142m 陰影
@@ -149,9 +159,7 @@ export function createQualityManager({
   function applyPreset(presetKey, { source = 'manual' } = {}) {
     const p = QUALITY_PRESETS[presetKey] || QUALITY_PRESETS.medium;
     state.preset = p.key;
-    state.maxPixelRatio = state.isMobileDevice
-      ? Math.min(state.mobilePixelRatioCap, p.maxPixelRatio)
-      : p.maxPixelRatio;
+    state.maxPixelRatio = pixelRatioFor(p);
     state.shadows = p.shadows;
     state.shadowMapSize = p.shadowMapSize;
     state.bloom = p.bloom;

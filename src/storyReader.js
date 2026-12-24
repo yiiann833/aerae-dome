@@ -481,8 +481,8 @@ export function createStoryReaderUI({
                 <span class="retro-status-pill" id="imac-status-pill">正常</span>
               </div>
               <div style="display:flex;gap:6px;align-items:center;">
-                <button type="button" class="retro-btn" id="imac-btn-board" title="開啟調查線索板 (J)">線索板 (J)</button>
-                <button type="button" class="retro-btn" id="imac-btn-close" title="關閉視窗 (Esc)">✕ 關閉 (Esc)</button>
+                <button type="button" class="retro-btn" id="imac-btn-board" title="開啟調查線索板 (J)">線索板<span class="key-hint"> (J)</span></button>
+                <button type="button" class="retro-btn" id="imac-btn-close" title="關閉視窗 (Esc)">✕ 關閉<span class="key-hint"> (Esc)</span></button>
               </div>
             </div>
 

@@ -101,6 +101,11 @@ import {
   clearInvestigationFromIDB,
 } from './storage.js';
 import { createDebugVisualizations } from './debugViz.js';
+import { createIntroUI } from './intro.js';
+import { createSettingsStore } from './settings.js';
+import { showToast } from './toast.js';
+import './panel.css';
+import './mobile.css';
 
 // 手動檢視與壓力測試用編號
 const ID_CENTER_INSPECT_FAIRY = 9001;
@@ -172,11 +177,13 @@ const elError = document.getElementById('loading-error');
 
 // 載入失敗後停止更新進度文字，避免並行中的下載進度蓋掉錯誤標題
 let loadingFailed = false;
+let introUI = null;
 
 function setLoadingProgress(ratio, detailText) {
   if (loadingFailed) return;
   const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
   if (elBarFill) elBarFill.style.width = `${pct}%`;
+  introUI?.setProgress(pct);
   if (detailText && elDetail) elDetail.textContent = detailText;
 }
 
@@ -235,35 +242,7 @@ let storageHintShown = false;
 function showStorageUnavailableHint() {
   if (storageHintShown) return;
   storageHintShown = true;
-  const el = document.createElement('div');
-  el.id = 'storage-unavailable-hint';
-  el.textContent = '此模式無法儲存進度，重新整理後會重頭開始';
-  el.setAttribute('role', 'status');
-  el.style.cssText = [
-    'position:fixed',
-    'left:50%',
-    'bottom:20px',
-    'transform:translateX(-50%)',
-    'z-index:80',
-    'pointer-events:none',
-    'padding:6px 14px',
-    'border-radius:999px',
-    'background:rgba(255,255,255,0.82)',
-    'border:1px solid rgba(24,24,27,0.10)',
-    'color:#71717a',
-    'font-size:12px',
-    'white-space:nowrap',
-    'max-width:calc(100vw - 24px)',
-    'overflow:hidden',
-    'text-overflow:ellipsis',
-    'opacity:1',
-    'transition:opacity 0.8s ease',
-  ].join(';');
-  document.body.appendChild(el);
-  setTimeout(() => {
-    el.style.opacity = '0';
-    setTimeout(() => el.remove(), 900);
-  }, 5000);
+  showToast('此模式無法儲存進度，重新整理後會重頭開始', 5000);
 }
 
 function easeInOutCubic(t) {
@@ -334,6 +313,8 @@ async function initApp() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.info.autoReset = false;
+  // iOS Safari 會忽略 viewport 的縮放限制，雙指手勢另外擋下（場景縮放由 OrbitControls 處理）
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -359,6 +340,8 @@ async function initApp() {
   composer.addPass(outputPass);
 
   const sky = createSkySystem(scene);
+
+  const userSettings = createSettingsStore();
 
   const appState = {
     currentViewKey: 'lobe1_sim',
@@ -439,13 +422,13 @@ async function initApp() {
     showHeatmap: false,
     showSelectedPath: false,
     syncSkyWithSim: true,
-    preset: 'small',
+    preset: userSettings.get('worldSize'),
     seed: 20261221,
     spreadInitialAges: true,
     worldDistanceScale: WORLD_DISTANCE_SCALE,
-    initialFairyCount: SIM_SCALE_PRESETS.small.initialFairyCount,
-    activeDeskCount: SIM_SCALE_PRESETS.small.activeDeskCount,
-    maxFairies: SIM_SCALE_PRESETS.small.maxFairies,
+    initialFairyCount: SIM_SCALE_PRESETS[userSettings.get('worldSize')].initialFairyCount,
+    activeDeskCount: SIM_SCALE_PRESETS[userSettings.get('worldSize')].activeDeskCount,
+    maxFairies: SIM_SCALE_PRESETS[userSettings.get('worldSize')].maxFairies,
   };
 
   // 第 5 項：解謎模式設定（預設關閉，持久化於本機存檔與 localStorage）
@@ -486,6 +469,19 @@ async function initApp() {
 
   let simOverlayUI = null;
   let storyReader = null;
+  // 開場畫面／主選單狀態：worldEntered 之前的世界只是背景，不存檔
+  const introState = {
+    worldEntered: false,
+    pendingSave: null,
+    pausedBeforeMenu: false,
+    savedCamera: null,
+    camAngle: Math.atan2(CAMERA_VIEWS.birdseye.pos[0], CAMERA_VIEWS.birdseye.pos[2]),
+    reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false },
+    markEntered: null,
+  };
+  const firstEntryPromise = new Promise((resolve) => {
+    introState.markEntered = resolve;
+  });
   let clueBoard = null;
   let northGate = null;
   let investigation = null;
@@ -520,7 +516,7 @@ async function initApp() {
     return Boolean(
       clueBoard?.isOpen?.() ||
         northGate?.isKeypadOpen?.() ||
-        simOverlayUI?.isResumePromptVisible?.()
+        introUI?.isOpen()
     );
   }
 
@@ -540,8 +536,40 @@ async function initApp() {
       simOverlayUI?.render(performance.now(), true);
     },
   });
-  // 依裝置自動套用初始品質（桌機預設「中」，觸控行動螢幕預設「低」且關閉泛光與陰影）
+  // 套用已儲存的畫質；沒有儲存時桌面依裝置自動判斷，觸控裝置為「低」（關閉泛光與陰影）
+  function applyQualityChoice(choice) {
+    if (QUALITY_PRESETS[choice]) quality.applyPreset(choice, { source: 'manual' });
+    else quality.setAutoQuality(true);
+  }
   quality.applyCurrentSettings();
+  if (userSettings.get('quality') !== 'auto') applyQualityChoice(userSettings.get('quality'));
+
+  // 聲音設定跨世界保留（M 鍵、面板滑桿與開場畫面都經由同一個通知寫回）
+  SoundEngine.setSoundMuted(userSettings.get('muted'));
+  SoundEngine.setMasterSoundVolume(userSettings.get('volume'));
+  SoundEngine.onSoundStateChange(() => {
+    userSettings.update({
+      muted: SoundEngine.isSoundMuted(),
+      volume: SoundEngine.getMasterSoundVolume(),
+    });
+  });
+
+  // 畫布與相機比例同步。必須在載入世界之前註冊：載入期間改變視窗大小（關閉開發者工具、進出全螢幕）
+  // 若漏掉事件，畫布會停在舊寬度，右側留白。每幀另外比對一次，涵蓋沒有發出 resize 的情況（如像素比改變）。
+  const viewportSeen = { w: 0, h: 0, dpr: 0 };
+  function syncViewport() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dpr = window.devicePixelRatio;
+    if (w === viewportSeen.w && h === viewportSeen.h && dpr === viewportSeen.dpr) return;
+    if (w < 1 || h < 1) return;
+    Object.assign(viewportSeen, { w, h, dpr });
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    quality.syncViewportSize();
+  }
+  syncViewport();
+  window.addEventListener('resize', syncViewport);
 
   const perf = createPerfMonitor({
     renderer,
@@ -564,6 +592,20 @@ async function initApp() {
       fairyTiers: getFairyManagerStats(),
     }),
   });
+
+  // 畫質與聲音狀態就緒後立刻蓋上開場畫面，使用者可在世界載入期間先看故事
+  introUI = createIntroUI({
+    onEnter: (choice) => enterFromIntro(choice),
+    onContinue: () => continueFromIntro(),
+    onSettingChange: (key, value) => {
+      if (key === 'quality') applyQualityChoice(value);
+      if (key === 'muted') SoundEngine.setSoundMuted(value);
+      userSettings.update({ [key]: value });
+    },
+    getStatus: () => getIntroStatus(),
+  });
+  introUI.showFirst();
+  elOverlay?.classList.add('hidden');
 
   const flyEuler = new THREE.Euler(0, 0, 0, 'YXZ');
   let flyDragging = false;
@@ -642,6 +684,11 @@ async function initApp() {
   }
 
   // 操控一隻精靈（Pilot Mode）鏡頭與操作狀態（預設第三人稱跟隨，V 鍵切換第一人稱；C 鍵僅於觀察模式進入操控）
+  // 精靈顯示高度約 0.8 m（10 cm × 8），5.7 m 處約佔畫面高度 15%
+  const PILOT_CAM_DIST = { initial: 5.7, min: 0.4, max: 12.0 };
+  // 手機直向時精靈中心在畫面上的位置（0 = 頂端，1 = 底端）
+  const PORTRAIT_FAIRY_SCREEN_Y = 0.66;
+
   const pilotState = {
     active: false,
     fairyId: null,
@@ -650,7 +697,10 @@ async function initApp() {
     proximityReaderDeskId: null,
     camYaw: 0,
     camPitch: -0.22,
-    camDist: 0.88,
+    camDist: PILOT_CAM_DIST.initial,
+    lastLookMs: -1e9, // 使用者上次手動轉視角的時間，之後短時間內不自動轉鏡頭
+    openYawTarget: null,
+    lastOpenYawCheckMs: 0,
     dragging: false,
     lastX: 0,
     lastY: 0,
@@ -664,7 +714,7 @@ async function initApp() {
     enterStartTarget: new THREE.Vector3(),
     enterElapsed: 0.6,
     enterDuration: 0.6,
-    lastEffectiveCamDist: 0.88,
+    lastEffectiveCamDist: PILOT_CAM_DIST.initial,
   };
 
   const touchMoveState = {
@@ -761,7 +811,11 @@ async function initApp() {
     pilotState.viewMode = 'third_person';
     pilotState.camYaw = rig ? rig.displayYaw : (detail?.facingYaw ?? 0);
     pilotState.camPitch = -0.22;
-    pilotState.camDist = 0.88;
+    pilotState.camDist = PILOT_CAM_DIST.initial;
+    pilotState.lastLookMs = -1e9;
+    pilotState.openYawTarget = null;
+    // 剛生成時背後常是桌機或牆，直接從最近的開闊方向取景
+    if (rig) pilotState.camYaw = findOpenCamYaw(rig.chestPos, pilotState.camYaw);
     pilotState.dragging = false;
     pilotState.hasTarget = false;
     pilotState.proximityReaderDeskId = null;
@@ -787,6 +841,76 @@ async function initApp() {
     }
     simOverlayUI?.render(performance.now(), true);
     return res;
+  }
+
+  function zoomPilotCamera(factor) {
+    if (!pilotState.active || pilotState.viewMode !== 'third_person' || isCameraLockedByModal()) return;
+    pilotState.camDist = THREE.MathUtils.clamp(
+      pilotState.camDist * factor,
+      PILOT_CAM_DIST.min,
+      PILOT_CAM_DIST.max
+    );
+  }
+
+  /** 計算第三人稱鏡頭在指定方位的理想位置，並回傳避開牆體後的結果 */
+  function resolvePilotCamera(target, yaw, out) {
+    const elev = THREE.MathUtils.clamp(-pilotState.camPitch, -0.35, 1.15);
+    const horizBack = pilotState.camDist * Math.cos(elev);
+    out.set(
+      target.x - Math.sin(yaw) * horizBack,
+      Math.max(0.14, target.y + pilotState.camDist * Math.sin(elev) + 0.12),
+      target.z - Math.cos(yaw) * horizBack
+    );
+    return sim?.resolveCameraPosition3D?.(target, out, { minCamDist: 0.24, camMarginM: 0.11 }) ?? null;
+  }
+
+  const _probeCamPos = new THREE.Vector3();
+  /** 由目前方位往兩側找第一個退得夠遠的方位；都不夠時取能退最遠的 */
+  function findOpenCamYaw(target, yaw) {
+    let bestYaw = yaw;
+    let bestDist = 0;
+    for (const deg of [0, 25, -25, 50, -50, 75, -75, 100, -100, 125, -125, 150, -150, 180]) {
+      const y = yaw + THREE.MathUtils.degToRad(deg);
+      const dist = resolvePilotCamera(target, y, _probeCamPos)?.distM ?? pilotState.camDist;
+      if (dist >= pilotState.camDist * 0.85) return y;
+      if (dist > bestDist + 0.25) {
+        bestDist = dist;
+        bestYaw = y;
+      }
+    }
+    return bestYaw;
+  }
+
+  /** 自動飛行時鏡頭跟在後方；停下且被牆擠近時緩慢轉到開闊方向。手動轉視角或手動飛行時不介入 */
+  function autoAdjustPilotYaw(dt, rig) {
+    const now = performance.now();
+    if (now - pilotState.lastLookMs < 2500) {
+      pilotState.openYawTarget = null;
+      return;
+    }
+    const autoMoving = sim.isControlledAutoFlyActive() || sim.isControlledAutoReturnActive();
+    const manualMoving =
+      touchMoveState.active || ['KeyW', 'KeyA', 'KeyS', 'KeyD'].some((k) => pressedKeys.has(k));
+    if (autoMoving) {
+      pilotState.openYawTarget = rig.displayYaw;
+    } else if (manualMoving) {
+      pilotState.openYawTarget = null;
+    } else if (now - pilotState.lastOpenYawCheckMs > 500) {
+      pilotState.lastOpenYawCheckMs = now;
+      if (pilotState.lastEffectiveCamDist < pilotState.camDist * 0.7) {
+        pilotState.openYawTarget = findOpenCamYaw(rig.chestPos, pilotState.openYawTarget ?? pilotState.camYaw);
+      }
+    }
+    if (pilotState.openYawTarget === null) return;
+    const diff = pilotState.openYawTarget - pilotState.camYaw;
+    pilotState.camYaw += Math.atan2(Math.sin(diff), Math.cos(diff)) * (1 - Math.exp(-dt * 2.6));
+  }
+
+  /** 手機直向：鏡頭略微上仰，讓精靈落在畫面下方三分之一 */
+  function applyPortraitFraming(weight = 1) {
+    if (camera.aspect >= 1) return;
+    const ndc = (PORTRAIT_FAIRY_SCREEN_Y - 0.5) * 2;
+    camera.rotateX(Math.atan(ndc * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * weight);
   }
 
   function togglePilotViewMode() {
@@ -996,6 +1120,7 @@ async function initApp() {
   function selectScalePresetAndReset(presetKey) {
     const p = SIM_SCALE_PRESETS[presetKey];
     if (!p) return;
+    userSettings.update({ worldSize: presetKey });
     simSettings.preset = presetKey;
     simSettings.initialFairyCount = p.initialFairyCount;
     simSettings.activeDeskCount = p.activeDeskCount;
@@ -1317,6 +1442,7 @@ async function initApp() {
       const dy = e.clientY - pilotState.lastY;
       pilotState.lastX = e.clientX;
       pilotState.lastY = e.clientY;
+      pilotState.lastLookMs = performance.now();
       pilotState.camYaw -= dx * 0.0045;
       pilotState.camPitch = THREE.MathUtils.clamp(
         pilotState.camPitch - dy * 0.0038,
@@ -1340,12 +1466,7 @@ async function initApp() {
       if (isCameraLockedByModal()) return;
       if (!pilotState.active || pilotState.viewMode !== 'third_person') return;
       e.preventDefault();
-      // 滾輪調整相機距離：0.4–3.0 m 範圍
-      pilotState.camDist = THREE.MathUtils.clamp(
-        pilotState.camDist + Math.sign(e.deltaY) * 0.14,
-        0.40,
-        3.00
-      );
+      zoomPilotCamera(e.deltaY > 0 ? 1.1 : 1 / 1.1);
     },
     { passive: false }
   );
@@ -1354,6 +1475,12 @@ async function initApp() {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+    // 開場畫面開啟時只處理 Esc，其餘按鍵交給畫面內的按鈕與選項
+    if (introUI?.isOpen()) {
+      if (e.code === 'Escape') introUI.handleEscape();
+      return;
+    }
 
     // ? 鍵呼叫／關閉鍵盤快捷鍵說明
     if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) {
@@ -1835,9 +1962,15 @@ async function initApp() {
   }
 
   async function performLocalSave({ silent = false } = {}) {
-    if (!sim || !simSettings.enabled) return null;
+    // 尚未從開場畫面進入世界前不寫檔，避免背景展示用的世界覆蓋上次的進度
+    if (!sim || !simSettings.enabled || !introState.worldEntered) return null;
     try {
-      const saved = await sim.saveToLocal(collectSaveExtraContext());
+      // 主選單開啟時的暫停只是暫時的，不寫進存檔（saveToLocal 會同步取得快照）
+      const menuPaused = introUI?.isOpen() && !introState.pausedBeforeMenu;
+      if (menuPaused) sim.setPaused(false);
+      const pendingSave = sim.saveToLocal(collectSaveExtraContext());
+      if (menuPaused) sim.setPaused(true);
+      const saved = await pendingSave;
       if (!silent) {
         simOverlayUI?.showPilotToast?.('已儲存本機世界進度');
       }
@@ -1873,10 +2006,12 @@ async function initApp() {
     simSettings.worldDistanceScale = st.config.worldDistanceScale;
 
     const s = restored.settings || {};
-    if (s.qualityPreset && QUALITY_PRESETS[s.qualityPreset]) {
+    // 畫質與聲音以 aerae.settings 為準；只有尚未儲存過時才沿用舊存檔內的值
+    const useSavedQuality = !userSettings.has('quality') && !userSettings.lite;
+    if (useSavedQuality && s.qualityPreset && QUALITY_PRESETS[s.qualityPreset]) {
       quality.applyPreset(s.qualityPreset, { source: s.autoQuality === false ? 'manual' : 'auto' });
     }
-    if (typeof s.autoQuality === 'boolean') {
+    if (useSavedQuality && typeof s.autoQuality === 'boolean') {
       quality.setAutoQuality(s.autoQuality);
     }
     if (Number.isFinite(Number(s.glassOpacity))) {
@@ -1899,10 +2034,10 @@ async function initApp() {
       Object.assign(fairySettings, fPatch);
       setFairyManagerVisualConfig(fPatch);
     }
-    if (Number.isFinite(Number(s.masterVolume))) {
+    if (!userSettings.has('volume') && Number.isFinite(Number(s.masterVolume))) {
       SoundEngine.setMasterSoundVolume?.(Number(s.masterVolume));
     }
-    if (typeof s.soundMuted === 'boolean' && SoundEngine.isSoundMuted?.() !== s.soundMuted) {
+    if (!userSettings.has('muted') && typeof s.soundMuted === 'boolean' && SoundEngine.isSoundMuted?.() !== s.soundMuted) {
       SoundEngine.toggleSoundMute?.();
     }
     if (typeof s.autoReturnAssist === 'boolean') {
@@ -1938,6 +2073,101 @@ async function initApp() {
     return restored;
   }
 
+  // ==================== 開場畫面／主選單 ====================
+  function getIntroStatus() {
+    const puzzle = introState.worldEntered && puzzleSettings.enabled;
+    return {
+      worldEntered: introState.worldEntered,
+      hasSave: Boolean(introState.pendingSave),
+      mode: !introState.worldEntered
+        ? // 桌面固定預選「附身探索」；觸控裝置預選「解謎」或上次的選擇
+          userSettings.lite ? userSettings.get('mode') : 'explore'
+        : !pilotState.active ? 'observe' : puzzle ? 'puzzle' : 'explore',
+      worldSize: simSettings.preset,
+      quality: quality.state.preset,
+      autoQuality: quality.state.autoQuality,
+      muted: SoundEngine.isSoundMuted(),
+    };
+  }
+
+  function openMainMenu({ settings = false } = {}) {
+    if (introUI.isOpen()) return;
+    if (storyReader?.isOpen?.()) storyReader.closeDesk();
+    simOverlayUI?.resetTouchInputs();
+    introState.pausedBeforeMenu = sim.isPaused();
+    introState.savedCamera = {
+      pos: camera.position.clone(),
+      quat: camera.quaternion.clone(),
+    };
+    sim.setPaused(true);
+    introUI.showMenu({ settings });
+    syncOrbitLockForModals();
+  }
+
+  /** 關閉開場畫面並還原鏡頭與暫停狀態 */
+  function leaveIntro() {
+    SoundEngine.unlockAudioSystem();
+    introUI.close();
+    camera.up.set(0, 1, 0);
+    if (introState.savedCamera) {
+      camera.position.copy(introState.savedCamera.pos);
+      camera.quaternion.copy(introState.savedCamera.quat);
+      introState.savedCamera = null;
+      sim.setPaused(introState.pausedBeforeMenu);
+    } else {
+      applyCameraView('lobe1_sim', { immediate: true });
+    }
+    // 開場期間固定 30 FPS，不列入自動畫質判斷
+    quality.notifyResumeGrace(4);
+    syncOrbitLockForModals();
+    introState.markEntered();
+  }
+
+  function enterFromIntro(choice) {
+    leaveIntro();
+    userSettings.update({ mode: choice.mode });
+    if (!introState.worldEntered && introState.pendingSave) {
+      introState.pendingSave = null;
+      sim.clearLocalSave();
+      pilotState.markedDeskId = null;
+    }
+    introState.worldEntered = true;
+    if (choice.worldSize && choice.worldSize !== simSettings.preset) {
+      selectScalePresetAndReset(choice.worldSize);
+    }
+    sim.setPaused(false);
+    applyPuzzleModeChange(choice.mode === 'puzzle');
+    if (choice.mode === 'observe') {
+      exitPlayerControl({ silent: true });
+    } else if (!pilotState.active) {
+      triggerSpawnAndPilot();
+    }
+    simOverlayUI.render(performance.now(), true);
+  }
+
+  function continueFromIntro() {
+    leaveIntro();
+    if (!introState.worldEntered) {
+      const record = introState.pendingSave;
+      try {
+        applyRestoredSaveRecord(record);
+      } catch (err) {
+        // 還原失敗時退回選單並保留原存檔，不讓新世界覆蓋它
+        console.warn('[save] 還原存檔失敗:', err);
+        introUI.showMenu();
+        introUI.showNotice('上次的進度無法讀取，存檔仍保留。');
+        syncOrbitLockForModals();
+        return;
+      }
+      introState.pendingSave = null;
+      introState.worldEntered = true;
+      simOverlayUI.showPilotToast(
+        `已繼續上次的世界（第 ${Number(record.simSnapshot.simClock.worldDays).toFixed(2)} 日）`
+      );
+    }
+    simOverlayUI.render(performance.now(), true);
+  }
+
   // 建立玩家調查追蹤器（獨立存於 IndexedDB "investigation" store，不隨精靈死亡或桌機損壞清除）
   investigation = createInvestigationTracker(storyCorpus, savedInvestigation, {
     onSave: (rec) => {
@@ -1946,7 +2176,7 @@ async function initApp() {
       }
     },
     onFactUnlocked: (factObj) => {
-      clueBoard?.showFactUnlockToast(factObj);
+      if (factObj?.title) showToast(`事實解鎖：${factObj.title}`, 3000);
       playFactUnlockHint();
     },
     onStateChanged: (snap) => {
@@ -2130,6 +2360,7 @@ async function initApp() {
     }
     const r = sim.startControlledAutoFlyToDesk(deskId);
     if (r?.ok) {
+      if (userSettings.lite) simOverlayUI?.setExpanded(false, { persist: false });
       simOverlayUI?.showPilotToast?.(`正在自動飛往桌機 #${deskId}（按任意移動鍵或 Esc 取消）`);
     }
     simOverlayUI?.render(performance.now(), true);
@@ -2270,10 +2501,12 @@ async function initApp() {
       seed: simSettings.seed,
     }),
     onUpdateQuality: (qKey) => {
-      quality.applyPreset(qKey, { source: 'manual' });
+      applyQualityChoice(qKey);
+      userSettings.update({ quality: qKey });
     },
     onToggleAutoQuality: (enabled) => {
       quality.setAutoQuality(Boolean(enabled));
+      userSettings.update({ quality: enabled ? 'auto' : quality.state.preset });
     },
     onUpdateFairyVisuals: (patch) => {
       Object.assign(fairySettings, patch);
@@ -2344,6 +2577,9 @@ async function initApp() {
         quality.state.globalShadow = patch.globalShadow;
       }
     },
+    onOpenMainMenu: (opts) => openMainMenu(opts),
+    isLiteDevice: userSettings.lite,
+    onPilotZoom: (factor) => zoomPilotCamera(factor),
     // 串接操控精靈回呼
     onEnterPilotMode: (fid) => enterPlayerControl(fid),
     onExitPilotMode: () => exitPlayerControl(),
@@ -2395,6 +2631,7 @@ async function initApp() {
     },
     onTouchLookDelta: ({ dx = 0, dy = 0 } = {}) => {
       if (!pilotState.active || isFullBlockingModalOpen()) return;
+      pilotState.lastLookMs = performance.now();
       pilotState.camYaw -= Number(dx) * 0.0052;
       pilotState.camPitch = THREE.MathUtils.clamp(
         pilotState.camPitch - Number(dy) * 0.0042,
@@ -2483,48 +2720,22 @@ async function initApp() {
     },
   });
 
+  for (const id of ['dwell-heatmap-hud', 'ng-diag-panel', 'snapshot-panel']) {
+    simOverlayUI.mountAdvanced(document.getElementById(id));
+  }
+
   syncSimStateToVisuals(0);
   syncShowcaseFairiesPresence();
   applyCameraView('lobe1_sim', { immediate: true });
   simOverlayUI.render(performance.now(), true);
 
-  // 偵測 IndexedDB 本機存檔：若有則顯示「繼續上次的世界」或「重新開始」提示（?nosave=1 時略過）
-  if (!disableAutoSaveByUrl && sim) {
-    const existingSave = await sim.checkLocalSave();
-    if (existingSave) {
-      sim.setPaused(true);
-      simOverlayUI.showSaveResumePrompt(existingSave, {
-        onContinue: () => {
-          applyRestoredSaveRecord(existingSave);
-          syncOrbitLockForModals();
-          simOverlayUI?.showPilotToast?.(
-            `已繼續上次的世界（第 ${Number(existingSave.simSnapshot.simClock.worldDays).toFixed(2)} 日）`
-          );
-        },
-        onStartFresh: async () => {
-          await sim.clearLocalSave();
-          pilotState.markedDeskId = null;
-          sim.setPaused(false);
-          syncOrbitLockForModals();
-          simOverlayUI?.render(performance.now(), true);
-        },
-      });
-      syncOrbitLockForModals();
-      simOverlayUI.render(performance.now(), true);
-    }
+  // 偵測 IndexedDB 本機存檔：若有，開場畫面會顯示「繼續上次的進度」（?nosave=1 時略過）
+  if (!disableAutoSaveByUrl) {
+    introState.pendingSave = await sim.checkLocalSave();
 
-    // 每 60 秒與離開頁面時自動寫入本機存檔
-    setInterval(() => {
-      if (!simOverlayUI?.isResumePromptVisible?.() && simSettings.enabled) {
-        performLocalSave({ silent: true });
-      }
-    }, 60000);
-
-    window.addEventListener('pagehide', () => {
-      if (!simOverlayUI?.isResumePromptVisible?.() && simSettings.enabled) {
-        performLocalSave({ silent: true });
-      }
-    });
+    // 每 60 秒與離開頁面時自動寫入本機存檔（進入世界前由 performLocalSave 擋下）
+    setInterval(() => performLocalSave({ silent: true }), 60000);
+    window.addEventListener('pagehide', () => performLocalSave({ silent: true }));
   }
 
   perf.setWorldLoadStats(worldData.loadStats);
@@ -2532,21 +2743,14 @@ async function initApp() {
     console.warn('[viewer] 載入期間捕捉到的警告:', worldData.warnings);
   }
 
-  if (elOverlay) {
-    elOverlay.classList.add('hidden');
-  }
+  introUI.setReady();
 
-  storageProbePromise.then((res) => {
+  // 儲存空間提示等進入世界後才顯示，避免被開場畫面蓋住
+  Promise.all([storageProbePromise, firstEntryPromise]).then(([res]) => {
     if (!res?.allAvailable) {
       console.warn('[storage] 儲存空間不可用：', res);
       showStorageUnavailableHint();
     }
-  });
-
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    quality.syncViewportSize();
   });
 
   const _audioPerfWindow = { sumMs: 0, maxMs: 0, frames: 0, lastAvgMs: 0, lastMaxMs: 0, lastDispOnlyMs: 0 };
@@ -2671,7 +2875,7 @@ async function initApp() {
       simSubTickAccumSec = 0;
       sim?.clearAccumulator?.();
       setSoundBackgroundSuspended(true);
-      if (!disableAutoSaveByUrl && !simOverlayUI?.isResumePromptVisible?.() && simSettings.enabled) {
+      if (!disableAutoSaveByUrl) {
         performLocalSave({ silent: true });
       }
     } else {
@@ -2698,7 +2902,26 @@ async function initApp() {
   const _pilotSafeCamVec = new THREE.Vector3();
   const _pilotEnterLookVec = new THREE.Vector3();
 
+  // 開場背景：沿鳥瞰視角繞穹頂緩慢旋轉（約 5 分鐘一圈）；直向螢幕拉遠以容納整座穹頂
+  function updateIntroCamera(dt) {
+    const { pos, tgt } = CAMERA_VIEWS.birdseye;
+    if (!introState.reducedMotion.matches) introState.camAngle += dt * 0.021;
+    const dist = Math.min(1.9, Math.max(1, 1.25 / camera.aspect));
+    const radius = Math.hypot(pos[0], pos[2]) * dist;
+    camera.up.set(0, 1, 0);
+    camera.position.set(
+      Math.sin(introState.camAngle) * radius,
+      pos[1] * dist,
+      Math.cos(introState.camAngle) * radius
+    );
+    camera.lookAt(tgt[0], tgt[1], tgt[2]);
+  }
+
   function updateCameraTrackingAndTween(dt) {
+    if (introUI.isOpen()) {
+      updateIntroCamera(dt);
+      return;
+    }
     // 全螢幕遮罩開啟時鎖定鏡頭；操控模式下開啟閱讀視窗時仍固定視角但允許移動遠離自動關閉
     if (isCameraLockedByModal()) {
       return;
@@ -2736,22 +2959,10 @@ async function initApp() {
         pilotState.smoothedTarget.lerp(rig.chestPos, tAlpha);
       }
 
-      const elev = THREE.MathUtils.clamp(-pilotState.camPitch, -0.35, 1.15);
-      const horizBack = pilotState.camDist * Math.cos(elev);
-      const vertOff = pilotState.camDist * Math.sin(elev) + 0.12;
-      _desiredCamPos.set(
-        pilotState.smoothedTarget.x - Math.sin(pilotState.camYaw) * horizBack,
-        Math.max(0.14, pilotState.smoothedTarget.y + vertOff),
-        pilotState.smoothedTarget.z - Math.cos(pilotState.camYaw) * horizBack
-      );
+      autoAdjustPilotYaw(dt, rig);
 
       // 相機防穿牆：以碰撞空間網格檢測胸腔至理想相機線段，遇牆體／桌機／樓板自動縮短距離
-      const safeCam = sim?.resolveCameraPosition3D
-        ? sim.resolveCameraPosition3D(pilotState.smoothedTarget, _desiredCamPos, {
-            minCamDist: 0.24,
-            camMarginM: 0.11,
-          })
-        : null;
+      const safeCam = resolvePilotCamera(pilotState.smoothedTarget, pilotState.camYaw, _desiredCamPos);
       if (safeCam) {
         _pilotSafeCamVec.set(safeCam.x, safeCam.y, safeCam.z);
         pilotState.lastEffectiveCamDist = safeCam.distM;
@@ -2769,6 +2980,7 @@ async function initApp() {
         _pilotEnterLookVec.lerpVectors(pilotState.enterStartTarget, pilotState.smoothedTarget, e);
         camera.up.set(0, 1, 0);
         camera.lookAt(_pilotEnterLookVec);
+        applyPortraitFraming(e);
         orbitControls.target.copy(_pilotEnterLookVec);
         return;
       }
@@ -2777,6 +2989,7 @@ async function initApp() {
       camera.position.lerp(_pilotSafeCamVec, cAlpha);
       camera.up.set(0, 1, 0);
       camera.lookAt(pilotState.smoothedTarget);
+      applyPortraitFraming();
       orbitControls.target.copy(pilotState.smoothedTarget);
       return;
     }
@@ -2868,8 +3081,11 @@ async function initApp() {
       prevTime = now;
       return;
     }
+    // 開場畫面開啟時限制約 30 FPS 以降低負擔（留 4 ms 容差配合螢幕更新節奏）
+    if (introUI.isOpen() && now - prevTime < 1000 / 30 - 4) return;
     const dt = Math.min((now - prevTime) / 1000, 0.1);
     prevTime = now;
+    syncViewport();
 
     // 飛行模式 WASD + QE 移動（螢幕視窗開啟鎖定鏡頭時停用）
     if (appState.controlMode === 'fly' && !isCameraLockedByModal()) {
@@ -3051,7 +3267,7 @@ async function initApp() {
       renderer.render(scene, camera);
     }
     perf.endFrame(now, simTickMs, dispUpdateMs + audioUpdateMs);
-    quality.tickAutoQuality(dt, perf.latest.fps);
+    if (!introUI.isOpen()) quality.tickAutoQuality(dt, perf.latest.fps);
   }
 
   requestAnimationFrame(animate);
@@ -3089,6 +3305,9 @@ async function initApp() {
     simOverlayUI,
     pilotState,
     puzzleSettings,
+    introUI,
+    introState,
+    openMainMenu,
     enterPlayerControl,
     exitPlayerControl,
     triggerSpawnAndPilot,

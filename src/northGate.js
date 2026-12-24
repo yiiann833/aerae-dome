@@ -344,7 +344,7 @@ export function createNorthGateSystem({
           <button type="button" class="ng-pad-btn dark" id="ng-btn-submit">確認</button>
         </div>
 
-        <button type="button" class="ng-pad-btn" id="ng-btn-cancel" style="width:100%;max-width:270px;font-size:12px;padding:6px 0;">拔出並返回 (Esc)</button>
+        <button type="button" class="ng-pad-btn" id="ng-btn-cancel" style="width:100%;max-width:270px;font-size:12px;padding:6px 0;">拔出並返回<span class="key-hint"> (Esc)</span></button>
       </div>
     </div>
   `;
