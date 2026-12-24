@@ -15,6 +15,7 @@ import {
   advanceClockPure,
   formatLogDayLabel,
   getHealthTierInfo,
+  getHealthBaseSpeedMultiplier,
   isFairyStopped,
   getEffectiveMoveSpeedMultiplier,
   getChargeDrainMultiplier,
@@ -64,6 +65,7 @@ import {
   createSimNavigationPlanner,
   estimateRouteCostForFairy,
 } from '../nav/simNav.js';
+import { createPlayerPhysicsEngine } from '../nav/playerPhysics.js';
 
 export const FIXED_SIM_STEP_SEC = 0.1; // 固定模擬時間步長 0.1 秒，與繪圖幀率完全分離
 const MAX_RECENT_EVENTS = 30;
@@ -390,6 +392,197 @@ export function createSimulationWorld({
   let deskFaultProb10x = false;
   let enableAcceleratedAging = CONFIG.enableAcceleratedAging;
 
+  // ==================== 玩家操控單隻精靈（Aera）狀態（預設關閉，對無操控批次測試零影響） ====================
+  let playerPhysics = null;
+  function ensurePlayerPhysics() {
+    if (!playerPhysics) {
+      playerPhysics = createPlayerPhysicsEngine(colliders, navData);
+    }
+    return playerPhysics;
+  }
+
+  let controlledFairyId = null;
+  let autoReturnActive = false;
+  let autoReturnAssistEnabled = true;
+  let puzzleModeEnabled = false;
+  let puzzleSpeedMultiplier = 3.0;
+  let controlledAutoFlyState = null;
+  let playerImpactPauseSec = 0;
+  let lastPlayerCollision = { worldDays: -1, colliderName: null };
+  let lastControlledDeathNotice = null;
+  const playerMoveInput = {
+    dx: 0,
+    dy: 0,
+    dz: 0,
+    hasInput: false,
+    firstPersonYaw: null,
+  };
+  const cachedHomeAssistEst = {
+    fairyId: null,
+    atTick: -999,
+    posX: NaN,
+    posY: NaN,
+    posZ: NaN,
+    drainPct: 2.5,
+    timeSec: 12.0,
+  };
+
+  function isExternallyControlledFairy(f) {
+    return Boolean(
+      f &&
+        !f.isDead &&
+        (f.controlledBy || (controlledFairyId !== null && f.id === controlledFairyId))
+    );
+  }
+
+  function computeControlledSpeedMultiplier(fairy, { forAutoFly = false } = {}) {
+    if (!fairy || fairy.isDead) return 0;
+    if (puzzleModeEnabled) {
+      // 解謎模式：手動與自動飛行共用同一 1×–6× 滑桿（預設 3×），且不受 0% 電量緩速影響
+      const baseMult = Math.max(0.7, getHealthBaseSpeedMultiplier(fairy, CONFIG));
+      return baseMult * puzzleSpeedMultiplier;
+    }
+    let mult;
+    if (fairy.charge <= CONFIG.minValue) {
+      // 第 2 項：被外部控制的精靈於電量 0% 時不死，水平與垂直移動速度皆降為正常的 15%
+      mult = getHealthBaseSpeedMultiplier(fairy, CONFIG) * 0.15;
+    } else {
+      mult = getEffectiveMoveSpeedMultiplier(fairy, CONFIG);
+    }
+    if (forAutoFly) {
+      mult *= puzzleSpeedMultiplier;
+    }
+    return mult;
+  }
+
+  /**
+   * 僅作用於外部控制中精靈的電池與老化步進（不修改 rules.js，不影響任何其他精靈與未啟用操控之模擬）：
+   * - 解謎模式開啟時：不耗電、不老化、不會因電量或老化死亡。
+   * - 一般操控模式時：電量 0% 不會觸發電量死亡（含 charge_exhausted）；老死（age >= 壽命、health <= 0）照常發生。
+   */
+  function stepControlledFairyBatteryAndAging(fairy, desk, simDtSec) {
+    if (!fairy) return { newlyDead: false, reason: '' };
+    if (fairy.isDead) {
+      fairy.charge = 0;
+      return { newlyDead: false, reason: '' };
+    }
+
+    if (puzzleModeEnabled) {
+      return { newlyDead: false, reason: '' };
+    }
+
+    const deltaDays = Math.max(0, Number(simDtSec) || 0) / CONFIG.gameDayRealSeconds;
+    fairy.gameDays += deltaDays;
+
+    let healthDrop = deltaDays * CONFIG.baseAgingPerGameDay;
+    if (enableAcceleratedAging && fairy.charge < CONFIG.acceleratedAgingChargeThreshold) {
+      healthDrop += simDtSec * CONFIG.acceleratedAgingPerSecond;
+    }
+
+    fairy.health = Math.max(CONFIG.minValue, fairy.health - healthDrop);
+    if (fairy.health < 1e-4) fairy.health = 0;
+    fairy.charge = Math.min(fairy.charge, fairy.health);
+
+    if (!fairy.isResting) {
+      const drainMult = getChargeDrainMultiplier(fairy, CONFIG);
+      const netRatePerSec =
+        simClock.isDaytime && fairy._isOutdoor
+          ? CONFIG.sunlightChargePerSecond
+          : fairy.charge > 0
+            ? -(CONFIG.idleDrainPerSecond * drainMult)
+            : 0;
+      fairy.charge = clamp(
+        fairy.charge + netRatePerSec * simDtSec,
+        CONFIG.minValue,
+        fairy.health
+      );
+      if (fairy.charge < 1e-4) fairy.charge = 0;
+    }
+
+    const lifespanDays =
+      CONFIG.baseAgingPerGameDay > 0
+        ? CONFIG.initialHealth / CONFIG.baseAgingPerGameDay
+        : 500;
+    if (fairy.health <= CONFIG.minValue || fairy.gameDays >= lifespanDays - 1e-9) {
+      fairy.health = 0;
+      return markFairyDeadPure(fairy, desk, simClock.worldDays, null, CONFIG);
+    }
+
+    return { newlyDead: false, reason: '' };
+  }
+
+  function buildCustomRouteEndingAt(baseRoute, stopPos, toKeyLabel) {
+    const rawPts =
+      baseRoute && Array.isArray(baseRoute.points3D) && baseRoute.points3D.length > 0
+        ? baseRoute.points3D.map((p) => ({ x: p.x, y: p.y, z: p.z }))
+        : [];
+    if (rawPts.length === 0) {
+      rawPts.push({ x: stopPos.x, y: stopPos.y, z: stopPos.z });
+    } else if (rawPts.length === 1) {
+      rawPts.push({ x: stopPos.x, y: stopPos.y, z: stopPos.z });
+    } else {
+      rawPts[rawPts.length - 1] = { x: stopPos.x, y: stopPos.y, z: stopPos.z };
+    }
+    const nSeg = Math.max(0, rawPts.length - 1);
+    const segLen = new Array(nSeg);
+    const segHoriz = new Array(nSeg);
+    const segVert = new Array(nSeg);
+    const segIsClimb = new Array(nSeg);
+    let totalM = 0;
+    let horizM = 0;
+    let vertM = 0;
+    for (let i = 0; i < nSeg; i++) {
+      const a = rawPts[i];
+      const b = rawPts[i + 1];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dz = b.z - a.z;
+      const l3 = Math.hypot(dx, dy, dz);
+      const lxz = Math.hypot(dx, dz);
+      const ly = Math.abs(dy);
+      segLen[i] = l3;
+      segHoriz[i] = lxz;
+      segVert[i] = ly;
+      segIsClimb[i] = ly > 0.35 * Math.max(1e-5, l3) && ly > 0.28 ? 1 : 0;
+      totalM += l3;
+      horizM += lxz;
+      vertM += ly;
+    }
+    return {
+      cacheKey: `autofly:${toKeyLabel}`,
+      fromKey: baseRoute?.fromKey || 'player_pos',
+      toKey: toKeyLabel,
+      variantId: 0,
+      points3D: rawPts,
+      segLen,
+      segHoriz,
+      segVert,
+      segIsClimb,
+      pathLengthM: Number(totalM.toFixed(3)),
+      horizontalLengthM: Number(horizM.toFixed(3)),
+      verticalLengthM: Number(vertM.toFixed(3)),
+    };
+  }
+
+  function findNearestLivingFairyId(refPos, excludeId = null) {
+    const rx = Number(refPos?.x) || 0;
+    const ry = Number(refPos?.y) || 0;
+    const rz = Number(refPos?.z) || 0;
+    let bestId = null;
+    let bestDistSq = Infinity;
+    for (let i = 0; i < simFairies.length; i++) {
+      const f = simFairies[i];
+      if (!f || f.isDead || f.id === excludeId) continue;
+      const d2 =
+        (f.pos.x - rx) ** 2 + (f.pos.y - ry) ** 2 + (f.pos.z - rz) ** 2;
+      if (d2 < bestDistSq) {
+        bestDistSq = d2;
+        bestId = f.id;
+      }
+    }
+    return bestId;
+  }
+
   let nextFairyId = 1;
   let nextEventSeq = 1;
   let simDesks = [];
@@ -561,6 +754,34 @@ export function createSimulationWorld({
         }
       }
     } else if (type === 'death') {
+      const deadEntity = fairiesById.get(Number(payload.fairyId));
+      const wasExternallyControlled =
+        Boolean(deadEntity?.controlledBy) ||
+        (controlledFairyId !== null && Number(payload.fairyId) === controlledFairyId);
+      if (deadEntity) {
+        deadEntity.controlledBy = null;
+      }
+      if (wasExternallyControlled) {
+        payload.wasPlayerControlled = true;
+        lastControlledDeathNotice = {
+          fairyId: Number(payload.fairyId),
+          deskId: payload.deskId,
+          cause: payload.cause,
+          rawCause: payload.rawCause,
+          day: Number(simClock.worldDays.toFixed(2)),
+          position: cloneVec3(payload.position),
+        };
+        if (controlledFairyId === Number(payload.fairyId)) {
+          controlledFairyId = null;
+          autoReturnActive = false;
+          controlledAutoFlyState = null;
+          playerImpactPauseSec = 0;
+          playerMoveInput.dx = 0;
+          playerMoveInput.dy = 0;
+          playerMoveInput.dz = 0;
+          playerMoveInput.hasInput = false;
+        }
+      }
       cumulativeCounters.deaths += 1;
       const deadDesk = desksById.get(payload.deskId);
       const dBucket = deadDesk ? navTelemetry.deathsByFloor[deadDesk.floor] : null;
@@ -820,7 +1041,10 @@ export function createSimulationWorld({
     isMutant = false,
     startInResting = false,
     personality = null,
+    rngOverride = null,
+    skipTraitTelemetry = false,
   }) {
+    const activeRng = rngOverride || rng;
     // 出生位置：桌機 USB 位置（對應 getUsbWorldPosition）
     const usb = desk.usbPosition;
     const floorY = desk.position.y;
@@ -841,7 +1065,7 @@ export function createSimulationWorld({
     const candidatePool = navPlanner ? navPlanner.getFavoriteCandidatePool() : [];
     const resolvedPersonality =
       personality ||
-      createFirstGenPersonalityPure(rng, {
+      createFirstGenPersonalityPure(activeRng, {
         lobe: desk.lobe,
         floor: desk.floor,
         candidatePool,
@@ -850,9 +1074,11 @@ export function createSimulationWorld({
       resolvedPersonality,
       cfgDiversityStrength,
       agedHealth,
-      rng
+      activeRng
     );
-    recordTraitGenerationSample(resolvedPersonality);
+    if (!skipTraitTelemetry) {
+      recordTraitGenerationSample(resolvedPersonality);
+    }
 
     const entity = {
       id,
@@ -873,6 +1099,7 @@ export function createSimulationWorld({
       isDead: false,
       isResting: Boolean(startInResting),
       isAmnesic: desk.deskState === 'FAULTY' || desk.deskState === 'DESTROYED',
+      controlledBy: null, // 多人預留欄位：playerId (本機為 'local') | null
       diedOnGameDay: null,
       deathCause: null,
       deathRawCause: null,
@@ -1595,6 +1822,7 @@ export function createSimulationWorld({
       fairy.navCurrentAnchor = route.toKey || null;
       fairy.navActiveRoute = null;
       fairy.navSegIndex = 0;
+      if (fairy._fromPlayerFreePos) fairy._fromPlayerFreePos = false;
       finalizeTripTracker(fairy);
       return { horizMovedM, climbMovedM, finished: true };
     }
@@ -1602,9 +1830,596 @@ export function createSimulationWorld({
     return { horizMovedM, climbMovedM, finished: false };
   }
 
+  /**
+   * 規劃並啟動外部控制精靈前往指定桌機或北側維修門的 A* 自動飛行路線（支援任意房間內出發與跨花瓣屋跨樓層 1F 中樞轉接）
+   */
+  function planPlayerRouteToGoalAnchor(fairy, goalAnchorKey, goalDeskId, goalLobe) {
+    navPlanner.beginFrame(32);
+
+    // 若精靈目前位於某間桌機房內（距某台桌機 <= 5.2m 且同樓層高度），先取該桌機錨點沿 0.10m 細網格出房門，避免粗網格隔牆
+    let nearRoomDesk = null;
+    let bestRoomDist = 5.2;
+    for (let i = 0; i < allDeskTemplates.length; i++) {
+      const dt = allDeskTemplates[i];
+      if (Math.abs(fairy.pos.y - (dt.position.y + 0.96)) > 1.45) continue;
+      const dHoriz = Math.hypot(fairy.pos.x - dt.position.x, fairy.pos.z - dt.position.z);
+      if (dHoriz < bestRoomDist) {
+        bestRoomDist = dHoriz;
+        nearRoomDesk = dt;
+      }
+    }
+
+    const planDirectFrom = (fromFairyOrAnchorKey, effDeskId) => {
+      navPlanner.beginFrame(32);
+      if (typeof fromFairyOrAnchorKey === 'string') {
+        return navPlanner.planAnchorToAnchor(fromFairyOrAnchorKey, goalAnchorKey, effDeskId, true, 0);
+      }
+      fromFairyOrAnchorKey._fromPlayerFreePos = true;
+      return navPlanner.planFromCurrentStateToAnchor(
+        fromFairyOrAnchorKey,
+        goalAnchorKey,
+        effDeskId,
+        0,
+        { fallbackToV0IfQueued: true }
+      );
+    };
+
+    // 1) 若在房間內，先嘗試由 `desk:${nearRoomDesk.id}` 出發
+    if (nearRoomDesk) {
+      if (`desk:${nearRoomDesk.id}` === goalAnchorKey) {
+        return { points3D: [cloneVec3(fairy.pos)], fromKey: `desk:${nearRoomDesk.id}` };
+      }
+      const directFromDesk = navPlanner.planAnchorToAnchor(
+        `desk:${nearRoomDesk.id}`,
+        goalAnchorKey,
+        nearRoomDesk.id,
+        true,
+        0
+      );
+      if (directFromDesk && Array.isArray(directFromDesk.points3D)) {
+        return {
+          points3D: [cloneVec3(fairy.pos), ...directFromDesk.points3D],
+          fromKey: `desk:${nearRoomDesk.id}`,
+        };
+      }
+      // 跨屋跨高樓層轉接：desk:A -> social:lobeA_1_0 (下井至 1F) -> social:goalLobe_1_0 (穿越大廳) -> goalAnchorKey (上井進房)
+      const sHubKey = `social:${nearRoomDesk.lobe}_1_0`;
+      const gHubKey = `social:${goalLobe || 1}_1_0`;
+      const leg1 = navPlanner.planAnchorToAnchor(`desk:${nearRoomDesk.id}`, sHubKey, nearRoomDesk.id, true, 0);
+      const leg2 =
+        sHubKey === gHubKey
+          ? { points3D: [] }
+          : navPlanner.planAnchorToAnchor(sHubKey, gHubKey, 0, true, 0);
+      const leg3 = navPlanner.planAnchorToAnchor(gHubKey, goalAnchorKey, goalDeskId || 0, true, 0);
+      if (leg1 && leg2 && leg3) {
+        return {
+          points3D: [
+            cloneVec3(fairy.pos),
+            ...leg1.points3D,
+            ...leg2.points3D,
+            ...leg3.points3D,
+          ],
+          fromKey: `desk:${nearRoomDesk.id}`,
+        };
+      }
+    }
+
+    // 2) 由任意自由世界座標直接規劃
+    const directFree = planDirectFrom(fairy, goalDeskId || fairy.homeDeskId || 0);
+    if (directFree) return directFree;
+
+    // 3) 自由座標位於某棟高樓層走廊／陽台時，經由該棟 1F 社交中樞轉接至目標屋
+    let startLobe = fairy.lobe || 1;
+    let bestLD = Infinity;
+    for (let lk = 1; lk <= 6; lk++) {
+      const lc = getLobeCenterXZ(lk);
+      const dL = Math.hypot(fairy.pos.x - lc.x, fairy.pos.z - lc.z);
+      if (dL < bestLD) {
+        bestLD = dL;
+        startLobe = lk;
+      }
+    }
+    const sHubKey = `social:${startLobe}_1_0`;
+    const gHubKey = `social:${goalLobe || 1}_1_0`;
+    fairy._fromPlayerFreePos = true;
+    navPlanner.beginFrame(32);
+    const freeToHub = navPlanner.planFromCurrentStateToAnchor(
+      fairy,
+      sHubKey,
+      fairy.homeDeskId || 0,
+      0,
+      { fallbackToV0IfQueued: true }
+    );
+    const hubToHub =
+      sHubKey === gHubKey
+        ? { points3D: [] }
+        : navPlanner.planAnchorToAnchor(sHubKey, gHubKey, 0, true, 0);
+    const hubToGoal = navPlanner.planAnchorToAnchor(gHubKey, goalAnchorKey, goalDeskId || 0, true, 0);
+    if (freeToHub && hubToHub && hubToGoal) {
+      return {
+        points3D: [
+          ...freeToHub.points3D,
+          ...hubToHub.points3D,
+          ...hubToGoal.points3D,
+        ],
+        fromKey: 'free_relay',
+      };
+    }
+    return null;
+  }
+
+  function activatePendingControlledAutoFlyRoute(fairy) {
+    if (!controlledAutoFlyState || !fairy || fairy.isDead) return false;
+    if (!navPlanner || !cfgUseNavigation) return false;
+
+    if (controlledAutoFlyState.type === 'desk') {
+      const targetDeskId = controlledAutoFlyState.targetDeskId;
+      const tpl = allDeskTemplates.find((t) => t.id === targetDeskId);
+      if (!tpl) {
+        controlledAutoFlyState = null;
+        return false;
+      }
+      const stopPos = controlledAutoFlyState.stopPos;
+      const distNow = Math.hypot(
+        stopPos.x - fairy.pos.x,
+        stopPos.y - fairy.pos.y,
+        stopPos.z - fairy.pos.z
+      );
+      let route;
+      if (distNow <= 1.25 && Math.abs(fairy.pos.y - stopPos.y) <= 1.2) {
+        route = buildCustomRouteEndingAt(
+          { points3D: [cloneVec3(fairy.pos), cloneVec3(stopPos)], fromKey: 'near' },
+          stopPos,
+          `desk:${targetDeskId}`
+        );
+      } else {
+        const baseR = planPlayerRouteToGoalAnchor(
+          fairy,
+          `desk:${targetDeskId}`,
+          targetDeskId,
+          tpl.lobe
+        );
+        if (!baseR) {
+          controlledAutoFlyState = null;
+          return false;
+        }
+        route = buildCustomRouteEndingAt(baseR, stopPos, `desk:${targetDeskId}`);
+      }
+      controlledAutoFlyState.route = route;
+      controlledAutoFlyState.pendingAfterUnplug = false;
+      fairy.navActiveRoute = route;
+      fairy.navSegIndex = 0;
+      return true;
+    }
+
+    if (controlledAutoFlyState.type === 'north_gate') {
+      const anc = navPlanner.getAnchor('north_gate:port');
+      if (!anc) {
+        controlledAutoFlyState = null;
+        return false;
+      }
+      const stopPos = controlledAutoFlyState.stopPos || cloneVec3(anc.pos);
+      const baseR = planPlayerRouteToGoalAnchor(
+        fairy,
+        'north_gate:port',
+        fairy.homeDeskId || 0,
+        6
+      );
+      if (!baseR) {
+        controlledAutoFlyState = null;
+        return false;
+      }
+      const route = buildCustomRouteEndingAt(baseR, stopPos, 'north_gate:port');
+      controlledAutoFlyState.route = route;
+      controlledAutoFlyState.pendingAfterUnplug = false;
+      fairy.navActiveRoute = route;
+      fairy.navSegIndex = 0;
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * 玩家操控中之精靈每步狀態機與碰撞物理更新（完全不消耗共用 rng，規則充放電與老化照常生效）
+   */
+  function stepControlledFairyMovementAndState(fairy, desk, simDtSec) {
+    if (!fairy || fairy.isDead) {
+      if (fairy) fairy.wingSpeed = 0;
+      return;
+    }
+
+    const navActive = Boolean(cfgUseNavigation && navPlanner);
+    const distScale = cfgWorldDistanceScale;
+    const isAutoFlyMoving = Boolean(
+      controlledAutoFlyState && !controlledAutoFlyState.pendingAfterUnplug && !playerMoveInput.hasInput
+    );
+    const speedMult = computeControlledSpeedMultiplier(fairy, { forAutoFly: isAutoFlyMoving });
+    if (speedMult <= 0) {
+      fairy.wingSpeed = 0;
+      return;
+    }
+    const walkSpeedMps = ((CONFIG.moveSpeed / CM_PER_METER) * speedMult) / distScale;
+    const climbSpeedMps = ((CONFIG.climbSpeed / CM_PER_METER) * speedMult) / distScale;
+    const hoverClearanceM = CONFIG.usbHoverClearanceCm / CM_PER_METER;
+    const usb = desk.usbPosition;
+    const homeFloorY = desk.position.y;
+    const handoffY = navActive ? homeFloorY + FLOOR_CRUISE_OFFSET_M : homeFloorY;
+    const usbFrontGround = {
+      x: desk.usbFrontGroundPos.x,
+      y: handoffY,
+      z: desk.usbFrontGroundPos.z,
+    };
+
+    const deductPlayerMoveCost = (horizM, climbM) => {
+      if (puzzleModeEnabled) return false;
+      if (fairy.isDead || fairy.isResting || fairy.charge <= CONFIG.minValue) {
+        return false;
+      }
+      const equivMeters = horizM + climbM * CONFIG.climbCostMultiplier;
+      if (equivMeters <= 0) return false;
+      syncFairyZoneFlags(fairy);
+      const drainMult = getChargeDrainMultiplier(fairy, CONFIG);
+      const cost = equivMeters * distScale * CM_PER_METER * CONFIG.walkCostPerUnit * drainMult;
+      fairy.charge = Math.max(CONFIG.minValue, fairy.charge - cost);
+      if (fairy.charge < 1e-4) fairy.charge = 0;
+      // 第 2 項：被外部控制的精靈於電量 0% 時不會因電量耗盡死亡
+      return false;
+    };
+
+    if (playerImpactPauseSec > 0) {
+      playerImpactPauseSec = Math.max(0, playerImpactPauseSec - simDtSec);
+    }
+
+    switch (fairy.usbState) {
+      case USB_STATES.OUTSIDE: {
+        // 若正在執行「快速前往」自動飛行，玩家按下任何移動鍵時立即取消自動飛行並交還手動操控
+        if (controlledAutoFlyState && playerMoveInput.hasInput) {
+          controlledAutoFlyState = null;
+          fairy.navActiveRoute = null;
+          fairy.navSegIndex = 0;
+          fairy._fromPlayerFreePos = true;
+        }
+
+        if (controlledAutoFlyState) {
+          if (!fairy.navActiveRoute) {
+            if (!activatePendingControlledAutoFlyRoute(fairy)) {
+              controlledAutoFlyState = null;
+            }
+          }
+          if (controlledAutoFlyState && fairy.navActiveRoute) {
+            const afRes = advanceFairyAlongNavRoute(fairy, simDtSec, walkSpeedMps, climbSpeedMps);
+            syncFairyZoneFlags(fairy);
+            let nearestLobe = fairy.lobe;
+            let bestLD = Infinity;
+            for (let lk = 1; lk <= 6; lk++) {
+              const lc = getLobeCenterXZ(lk);
+              const dL = Math.hypot(fairy.pos.x - lc.x, fairy.pos.z - lc.z);
+              if (dL < bestLD) {
+                bestLD = dL;
+                nearestLobe = lk;
+              }
+            }
+            if (bestLD < 34.0) fairy.lobe = nearestLobe;
+            fairy.floorY = clamp(Math.round(fairy.pos.y / 4.5), 0, 3) * 4.5;
+
+            if (afRes.horizMovedM + afRes.climbMovedM > 1e-5) {
+              appendFairyTodayTrailPoint(fairy, false);
+              if (simClock.isDaytime && fairy._isOutdoor) {
+                fairy.visitedOutdoorToday = true;
+              }
+              deductPlayerMoveCost(afRes.horizMovedM, afRes.climbMovedM);
+            }
+            fairy.wingSpeed = 1.30;
+
+            if (afRes.finished) {
+              const fin = controlledAutoFlyState;
+              controlledAutoFlyState = null;
+              if (fin?.stopPos) {
+                fairy.pos.x = fin.stopPos.x;
+                fairy.pos.y = fin.stopPos.y;
+                fairy.pos.z = fin.stopPos.z;
+              }
+              if (Number.isFinite(fin?.stopFacingYaw)) {
+                fairy.facingYaw = fin.stopFacingYaw;
+              }
+              fairy._fromPlayerFreePos = true;
+              fairy.navActiveRoute = null;
+              fairy.navSegIndex = 0;
+              syncFairyZoneFlags(fairy);
+              fairy.wingSpeed = 0.82;
+            }
+            break;
+          }
+        }
+
+        // 手動飛行操控（WASD 水平 + Space 上升 + Shift/Q 下降）
+        const inp = playerMoveInput;
+        let ix = inp.dx;
+        let iz = inp.dz;
+        const hLen = Math.hypot(ix, iz);
+        if (hLen > 1.0) {
+          ix /= hLen;
+          iz /= hLen;
+        }
+        const iy = clamp(inp.dy, -1, 1);
+
+        // 撞擊障礙後的輕微停頓衰減（0.14 秒內降速緩衝，不卡死）
+        const pauseScale = playerImpactPauseSec > 0 ? 0.18 : 1.0;
+        const stepDx = ix * walkSpeedMps * simDtSec * pauseScale;
+        const stepDy = iy * climbSpeedMps * simDtSec * pauseScale;
+        const stepDz = iz * walkSpeedMps * simDtSec * pauseScale;
+
+        let movedAny = false;
+        if (Math.abs(stepDx) > 1e-6 || Math.abs(stepDy) > 1e-6 || Math.abs(stepDz) > 1e-6) {
+          const phys = ensurePlayerPhysics();
+          const res = phys.resolvePlayerMove3D(fairy.pos, { x: stepDx, y: stepDy, z: stepDz });
+          const actualDx = res.pos.x - fairy.pos.x;
+          const actualDz = res.pos.z - fairy.pos.z;
+          fairy.pos.x = res.pos.x;
+          fairy.pos.y = res.pos.y;
+          fairy.pos.z = res.pos.z;
+          fairy.navCurrentAnchor = null;
+          fairy._fromPlayerFreePos = true;
+          syncFairyZoneFlags(fairy);
+
+          // 同步更新目前所在圓形屋與樓層高度，確保室內共處結伴判定準確
+          let nearestLobe = fairy.lobe;
+          let bestLD = Infinity;
+          for (let lk = 1; lk <= 6; lk++) {
+            const lc = getLobeCenterXZ(lk);
+            const dL = Math.hypot(fairy.pos.x - lc.x, fairy.pos.z - lc.z);
+            if (dL < bestLD) {
+              bestLD = dL;
+              nearestLobe = lk;
+            }
+          }
+          if (bestLD < 34.0) fairy.lobe = nearestLobe;
+          const flIndex = clamp(Math.round(fairy.pos.y / 4.5), 0, 3);
+          fairy.floorY = flIndex * 4.5;
+
+          const actualHoriz = Math.hypot(actualDx, actualDz);
+          if (actualHoriz > 1e-4) {
+            fairy.facingYaw = Math.atan2(actualDx, actualDz);
+          } else if (hLen > 0.1) {
+            fairy.facingYaw = Math.atan2(ix, iz);
+          }
+
+          if (res.hitObstacle && playerImpactPauseSec <= 0.01) {
+            // 若輸入方向顯著受阻，觸發輕微撞擊停頓
+            const wantedLen = Math.hypot(stepDx, stepDy, stepDz);
+            const gotLen = Math.hypot(res.horizMovedM, res.climbMovedM);
+            if (gotLen < wantedLen * 0.55) {
+              playerImpactPauseSec = 0.14;
+              lastPlayerCollision = {
+                worldDays: simClock.worldDays,
+                colliderName: res.hitColliderName,
+              };
+            }
+          }
+
+          movedAny = res.horizMovedM + res.climbMovedM > 1e-5;
+          if (movedAny) {
+            appendFairyTodayTrailPoint(fairy, false);
+            if (simClock.isDaytime && fairy._isOutdoor) {
+              fairy.visitedOutdoorToday = true;
+            }
+            if (deductPlayerMoveCost(res.horizMovedM, res.climbMovedM)) break;
+          }
+        } else if (Number.isFinite(inp.firstPersonYaw)) {
+          // 第一人稱懸停轉頭時同步精靈朝向
+          fairy.facingYaw = inp.firstPersonYaw;
+        }
+
+        fairy.wingSpeed = movedAny ? 1.05 + 0.30 * speedMult : 0.82;
+        break;
+      }
+
+      case USB_STATES.GOING_HOME: {
+        // 支援兩種進入途徑：(A) H 鍵自動返家導航 (HORIZONTAL -> CLIMB)；(B) 近距離按 E 直接對準插入 (_manualShortClimb)
+        const hoverY = usb.y + hoverClearanceM;
+        if (fairy.goingHomePhase === 'HORIZONTAL') {
+          if (navActive && fairy.navActiveRoute) {
+            const res = advanceFairyAlongNavRoute(fairy, simDtSec, walkSpeedMps, climbSpeedMps);
+            if (res.horizMovedM + res.climbMovedM > 1e-5) {
+              appendFairyTodayTrailPoint(fairy, false);
+            }
+            fairy.wingSpeed = 1.25;
+            if (deductPlayerMoveCost(res.horizMovedM, res.climbMovedM)) break;
+            if (!res.finished) break;
+          } else {
+            const dx = usbFrontGround.x - fairy.pos.x;
+            const dy = handoffY - fairy.pos.y;
+            const dz = usbFrontGround.z - fairy.pos.z;
+            const dist3 = Math.hypot(dx, dy, dz);
+            const maxStep = walkSpeedMps * simDtSec;
+            if (dist3 > maxStep && dist3 > 0.08) {
+              const r = maxStep / dist3;
+              const prevX = fairy.pos.x;
+              const prevY = fairy.pos.y;
+              const prevZ = fairy.pos.z;
+              fairy.pos.x += dx * r;
+              fairy.pos.y += dy * r;
+              fairy.pos.z += dz * r;
+              fairy.facingYaw = Math.atan2(dx, dz);
+              fairy.wingSpeed = 1.25;
+              const hm = Math.hypot(fairy.pos.x - prevX, fairy.pos.z - prevZ);
+              const cm = Math.abs(fairy.pos.y - prevY);
+              if (deductPlayerMoveCost(hm, cm)) break;
+              break;
+            }
+          }
+
+          fairy.pos.x = usbFrontGround.x;
+          fairy.pos.y = handoffY;
+          fairy.pos.z = usbFrontGround.z;
+          fairy.floorY = homeFloorY;
+          fairy.lobe = desk.lobe;
+          fairy.navCurrentAnchor = `desk:${desk.id}`;
+          fairy._fromPlayerFreePos = false;
+          syncFairyZoneFlags(fairy);
+          fairy.goingHomePhase = 'CLIMB';
+          fairy._manualShortClimb = false;
+          fairy.climbStartPos = cloneVec3(fairy.pos);
+          fairy.climbEndPos = { x: usb.x, y: hoverY, z: usb.z };
+          fairy.climbTotalDistM = Math.max(0.05, hoverY - handoffY) + USB_FRONT_HOVER_OFFSET_M;
+          fairy.climbProgress = 0;
+          break;
+        }
+
+        // CLIMB 階段
+        const prevX = fairy.pos.x;
+        const prevY = fairy.pos.y;
+        const prevZ = fairy.pos.z;
+        const deltaP = (climbSpeedMps * simDtSec) / Math.max(0.08, fairy.climbTotalDistM);
+        fairy.climbProgress = Math.min(1, fairy.climbProgress + deltaP);
+
+        if (fairy._manualShortClimb) {
+          const u = fairy.climbProgress * fairy.climbProgress * (3 - 2 * fairy.climbProgress);
+          fairy.pos.x = lerpNum(fairy.climbStartPos.x, usb.x, u);
+          fairy.pos.y = lerpNum(fairy.climbStartPos.y, hoverY, u);
+          fairy.pos.z = lerpNum(fairy.climbStartPos.z, usb.z, u);
+        } else {
+          const nextPt = evalUsbVerticalPathPos(desk, handoffY, hoverY, fairy.climbProgress);
+          fairy.pos.x = nextPt.x;
+          fairy.pos.y = nextPt.y;
+          fairy.pos.z = nextPt.z;
+        }
+        fairy.facingYaw = desk.facingYaw;
+        fairy.wingSpeed = 1.50;
+        syncFairyZoneFlags(fairy);
+
+        const climbDistM = Math.hypot(fairy.pos.x - prevX, fairy.pos.y - prevY, fairy.pos.z - prevZ);
+        if (climbDistM > 0 && deductPlayerMoveCost(0, climbDistM)) break;
+
+        if (fairy.climbProgress >= 1 - 1e-5) {
+          fairy.pos.x = usb.x;
+          fairy.pos.y = hoverY;
+          fairy.pos.z = usb.z;
+          fairy.floorY = homeFloorY;
+          fairy.lobe = desk.lobe;
+          fairy._manualShortClimb = false;
+          autoReturnActive = false;
+          syncFairyZoneFlags(fairy);
+          transitionFairyState(fairy, desk, USB_STATES.PLUGGING_IN);
+        }
+        break;
+      }
+
+      case USB_STATES.PLUGGING_IN: {
+        const startY = usb.y + hoverClearanceM;
+        const pluggedY = usb.y;
+        fairy.stateProgress = Math.min(
+          1,
+          fairy.stateProgress + simDtSec / Math.max(0.05, CONFIG.plugInDurationSec)
+        );
+        const ease = 1 - Math.pow(1 - fairy.stateProgress, 2);
+        fairy.pos.x = usb.x;
+        fairy.pos.z = usb.z;
+        fairy.pos.y = lerpNum(startY, pluggedY, ease);
+        fairy.facingYaw = desk.facingYaw;
+        fairy.wingSpeed = lerpNum(1.1, CONFIG.restWingSpeedRatio, ease);
+        syncFairyZoneFlags(fairy);
+
+        if (fairy.stateProgress >= 1 - 1e-5) {
+          fairy.pos.y = pluggedY;
+          fairy.floorY = homeFloorY;
+          fairy.lobe = desk.lobe;
+          autoReturnActive = false;
+          appendFairyTodayTrailPoint(fairy, true);
+          transitionFairyState(fairy, desk, USB_STATES.RESTING);
+        }
+        break;
+      }
+
+      case USB_STATES.RESTING: {
+        // 操控中休息時不自動於清晨拔出；待玩家按 E 或輸入移動方向鍵時拔出
+        fairy.pos.x = usb.x;
+        fairy.pos.y = usb.y;
+        fairy.pos.z = usb.z;
+        fairy.facingYaw = desk.facingYaw;
+        fairy.wingSpeed = CONFIG.restWingSpeedRatio;
+        syncFairyZoneFlags(fairy);
+        if (playerMoveInput.hasInput) {
+          transitionFairyState(fairy, desk, USB_STATES.UNPLUGGING);
+        }
+        break;
+      }
+
+      case USB_STATES.UNPLUGGING: {
+        const hoverY = usb.y + hoverClearanceM;
+        if (fairy.unplugPhase === 'PULL') {
+          const pluggedY = usb.y;
+          fairy.stateProgress = Math.min(
+            1,
+            fairy.stateProgress + simDtSec / Math.max(0.05, CONFIG.unplugDurationSec)
+          );
+          const ease = fairy.stateProgress * fairy.stateProgress * (3 - 2 * fairy.stateProgress);
+          fairy.pos.x = usb.x;
+          fairy.pos.z = usb.z;
+          fairy.pos.y = lerpNum(pluggedY, hoverY, ease);
+          fairy.facingYaw = desk.facingYaw;
+          fairy.wingSpeed = lerpNum(CONFIG.restWingSpeedRatio, 1.35, ease);
+          syncFairyZoneFlags(fairy);
+
+          if (fairy.stateProgress >= 1 - 1e-5) {
+            fairy.pos.y = hoverY;
+            fairy.unplugPhase = 'DESCEND';
+            fairy.climbStartPos = { x: usb.x, y: hoverY, z: usb.z };
+            fairy.climbEndPos = cloneVec3(usbFrontGround);
+            fairy.climbTotalDistM = Math.max(0.05, hoverY - handoffY) + USB_FRONT_HOVER_OFFSET_M;
+            fairy.climbProgress = 0;
+          }
+        } else {
+          const prevX = fairy.pos.x;
+          const prevY = fairy.pos.y;
+          const prevZ = fairy.pos.z;
+          const deltaP = (climbSpeedMps * simDtSec) / fairy.climbTotalDistM;
+          fairy.climbProgress = Math.min(1, fairy.climbProgress + deltaP);
+          const nextPt = evalUsbVerticalPathPos(desk, handoffY, hoverY, 1.0 - fairy.climbProgress);
+          fairy.pos.x = nextPt.x;
+          fairy.pos.y = nextPt.y;
+          fairy.pos.z = nextPt.z;
+          fairy.facingYaw = desk.facingYaw;
+          fairy.wingSpeed = 1.45;
+          syncFairyZoneFlags(fairy);
+
+          const climbDistM = Math.hypot(fairy.pos.x - prevX, fairy.pos.y - prevY, fairy.pos.z - prevZ);
+          if (climbDistM > 0 && deductPlayerMoveCost(0, climbDistM)) break;
+
+          if (fairy.climbProgress >= 1 - 1e-5) {
+            fairy.pos.x = usbFrontGround.x;
+            fairy.pos.y = handoffY;
+            fairy.pos.z = usbFrontGround.z;
+            fairy.floorY = homeFloorY;
+            fairy.lobe = desk.lobe;
+            fairy.navCurrentAnchor = `desk:${desk.id}`;
+            fairy.navActiveRoute = null;
+            fairy.navSegIndex = 0;
+            fairy._fromPlayerFreePos = false;
+            syncFairyZoneFlags(fairy);
+            transitionFairyState(fairy, desk, USB_STATES.OUTSIDE);
+            if (controlledAutoFlyState?.pendingAfterUnplug) {
+              activatePendingControlledAutoFlyRoute(fairy);
+            }
+          }
+        }
+        break;
+      }
+    }
+  }
+
   function stepSingleFairyMovementAndState(fairy, simDtSec) {
     const desk = desksById.get(fairy.homeDeskId);
     if (!desk) return;
+
+    if (fairy.controlledBy || (controlledFairyId !== null && fairy.id === controlledFairyId)) {
+      // 若為本機操控者則處理玩家輸入；若為未來其他外部 playerId stub 亦暫停 AI 路徑規劃與導航佇列
+      if (controlledFairyId !== null && fairy.id === controlledFairyId) {
+        stepControlledFairyMovementAndState(fairy, desk, simDtSec);
+      }
+      return;
+    }
 
     const stopped = isFairyStopped(fairy, CONFIG);
     if (stopped) {
@@ -2700,16 +3515,18 @@ export function createSimulationWorld({
       const f = simFairies[i];
       syncFairyZoneFlags(f);
       const d = desksById.get(f.homeDeskId);
-      const batRes = stepFairyBatteryPure(
-        f,
-        d,
-        stepSec,
-        simClock.worldDays,
-        simClock.isDaytime,
-        f._isOutdoor,
-        enableAcceleratedAging,
-        CONFIG
-      );
+      const batRes = isExternallyControlledFairy(f)
+        ? stepControlledFairyBatteryAndAging(f, d, stepSec)
+        : stepFairyBatteryPure(
+            f,
+            d,
+            stepSec,
+            simClock.worldDays,
+            simClock.isDaytime,
+            f._isOutdoor,
+            enableAcceleratedAging,
+            CONFIG
+          );
       if (batRes.newlyDead) {
         emitSimEvent('death', {
           fairyId: f.id,
@@ -2916,6 +3733,15 @@ export function createSimulationWorld({
     simAccumulatorSec = 0;
     nextFairyId = 1;
     nextEventSeq = 1;
+    controlledFairyId = null;
+    autoReturnActive = false;
+    controlledAutoFlyState = null;
+    playerImpactPauseSec = 0;
+    lastControlledDeathNotice = null;
+    playerMoveInput.dx = 0;
+    playerMoveInput.dy = 0;
+    playerMoveInput.dz = 0;
+    playerMoveInput.hasInput = false;
 
     // 依桌號 1..cfgActiveDeskCount 固定順序啟用桌機
     simDesks = allDeskTemplates.slice(0, cfgActiveDeskCount).map(buildSimDeskFromTemplate);
@@ -3267,6 +4093,9 @@ export function createSimulationWorld({
       cfgMaxFairies,
       cfgSpreadInitialAges,
       cfgWorldDistanceScale,
+      controlledFairyId,
+      autoReturnActive,
+      autoReturnAssistEnabled,
       nextFairyId,
       nextEventSeq,
       tickCounter: navTelemetry.tickCounter,
@@ -3360,6 +4189,7 @@ export function createSimulationWorld({
     for (const f of simFairies) {
       f._cachedX = NaN;
       f._cachedZ = NaN;
+      f.controlledBy = typeof f.controlledBy === 'string' && f.controlledBy ? f.controlledBy : null;
       f._todayTrail = f._todayTrail || [{ x: Number(f.pos.x.toFixed(3)), y: Number(f.pos.y.toFixed(3)), z: Number(f.pos.z.toFixed(3)) }];
       f._todayVisitedStops = f._todayVisitedStops || [];
       f._recentEvents = f._recentEvents || [];
@@ -3371,6 +4201,26 @@ export function createSimulationWorld({
       ? JSON.parse(JSON.stringify(snapshot.importantEvents))
       : recentEvents.filter((e) => IMPORTANT_EVENT_TYPES.has(e.type));
     pendingEvents = [];
+
+    autoReturnAssistEnabled =
+      snapshot.autoReturnAssistEnabled !== undefined ? Boolean(snapshot.autoReturnAssistEnabled) : true;
+    const restoredCtrlId =
+      snapshot.controlledFairyId !== null && snapshot.controlledFairyId !== undefined
+        ? Math.trunc(Number(snapshot.controlledFairyId))
+        : null;
+    if (restoredCtrlId !== null && fairiesById.has(restoredCtrlId) && !fairiesById.get(restoredCtrlId).isDead) {
+      ensurePlayerPhysics();
+      controlledFairyId = restoredCtrlId;
+      const cf = fairiesById.get(restoredCtrlId);
+      if (cf && !cf.controlledBy) cf.controlledBy = 'local';
+      autoReturnActive = Boolean(snapshot.autoReturnActive);
+    } else {
+      controlledFairyId = null;
+      autoReturnActive = false;
+    }
+    controlledAutoFlyState = null;
+    playerImpactPauseSec = 0;
+    lastControlledDeathNotice = null;
   }
 
   // ==================== 除錯與互動控制方法 ====================
@@ -3516,9 +4366,765 @@ export function createSimulationWorld({
     },
     getRecentEvents: () => [...recentEvents],
     setSpeedMultiplier(mult) {
-      speedMultiplier = clamp(Number(mult) || 1, 0.1, 200);
+      const m = Number(mult) || 1;
+      if (controlledFairyId !== null) {
+        speedMultiplier = clamp(m, 1, 5);
+      } else {
+        speedMultiplier = clamp(m, 0.1, 200);
+      }
     },
     getSpeedMultiplier: () => speedMultiplier,
+
+    // ==================== 玩家操控精靈（Pilot Mode）與多人預留介面 ====================
+    setController(fairyId, playerId = 'local') {
+      const pid = String(playerId || 'local').trim() || 'local';
+      const targetId = Math.trunc(Number(fairyId));
+      const f = fairiesById.get(targetId);
+      if (!f || f.isDead) {
+        return { ok: false, reason: 'not_found_or_dead' };
+      }
+
+      // 一次一個 playerId 只操控一隻：若原本該 playerId 已操控另一隻，先放開原本那隻
+      for (let i = 0; i < simFairies.length; i++) {
+        const other = simFairies[i];
+        if (other && other.id !== targetId && other.controlledBy === pid) {
+          this.releaseController(other.id);
+        }
+      }
+      if (pid === 'local' && controlledFairyId !== null && controlledFairyId !== targetId) {
+        this.releaseController(controlledFairyId);
+      }
+
+      ensurePlayerPhysics();
+      f.controlledBy = pid;
+
+      if (pid === 'local') {
+        controlledFairyId = targetId;
+        autoReturnActive = false;
+        controlledAutoFlyState = null;
+        playerImpactPauseSec = 0;
+        lastControlledDeathNotice = null;
+        playerMoveInput.dx = 0;
+        playerMoveInput.dy = 0;
+        playerMoveInput.dz = 0;
+        playerMoveInput.hasInput = false;
+      }
+
+      // 停止 AI 對該精靈的路徑規劃與行為決策（不進入 A* 導航請求佇列）
+      f.navActiveRoute = null;
+      f.navSegIndex = 0;
+      f.pendingGoalKey = null;
+      f.pendingGoalMode = null;
+      f.targetPos = null;
+      f.subBehavior = null;
+      f.companionPartnerId = null;
+      f._eveningAttempt = null;
+      f.aiWaitTimer = 0;
+      f._manualShortClimb = false;
+      if (f.usbState === USB_STATES.GOING_HOME && f.goingHomePhase === 'HORIZONTAL') {
+        f.usbState = USB_STATES.OUTSIDE;
+        f.isResting = false;
+      }
+
+      let speedClamped = false;
+      const previousSpeed = speedMultiplier;
+      if (pid === 'local') {
+        if (speedMultiplier > 5) {
+          speedMultiplier = 5;
+          speedClamped = true;
+        } else if (speedMultiplier < 1) {
+          speedMultiplier = 1;
+        }
+      }
+
+      return {
+        ok: true,
+        fairyId: targetId,
+        controlledBy: pid,
+        speedClamped,
+        previousSpeed,
+        newSpeed: speedMultiplier,
+      };
+    },
+    releaseController(fairyId = null) {
+      const targetId =
+        fairyId === null || fairyId === undefined ? controlledFairyId : Math.trunc(Number(fairyId));
+      if (targetId === null || !Number.isFinite(targetId)) {
+        return { ok: true, fairyId: null };
+      }
+
+      const pf = fairiesById.get(targetId);
+      if (pf) {
+        pf.controlledBy = null;
+        if (!pf.isDead) {
+          pf.navActiveRoute = null;
+          pf.navSegIndex = 0;
+          pf.pendingGoalKey = null;
+          pf.pendingGoalMode = null;
+          pf.targetPos = null;
+          pf.subBehavior = null;
+          pf.companionPartnerId = null;
+          pf.aiWaitTimer = 0;
+          pf._manualShortClimb = false;
+          pf._fromPlayerFreePos = true;
+          const d = desksById.get(pf.homeDeskId);
+          if (d) {
+            pf.floorY = clamp(Math.round(pf.pos.y / 4.5), 0, 3) * 4.5;
+            if (pf.usbState === USB_STATES.OUTSIDE && !simClock.isDaytime) {
+              pf.aiActivityMode = 'SOCIAL_INDOOR';
+            }
+          }
+        }
+      }
+
+      if (controlledFairyId === targetId) {
+        controlledFairyId = null;
+        autoReturnActive = false;
+        controlledAutoFlyState = null;
+        playerImpactPauseSec = 0;
+        playerMoveInput.dx = 0;
+        playerMoveInput.dy = 0;
+        playerMoveInput.dz = 0;
+        playerMoveInput.hasInput = false;
+      }
+      return { ok: true, fairyId: targetId };
+    },
+    /**
+     * 第 3 項：「生成並操控一隻」——於離 referencePos 最近的空置啟用中桌機前方建立新精靈並立即進入操控
+     * - 完全使用獨立局部亂數，絕不消耗共用模擬 rng，確保場上其他 AI 精靈行為 100% 不受影響。
+     * - 嚴格受 cfgMaxFairies 上限約束：已達上限或無空置桌機時不拋錯、不刪別隻，回傳最近存活精靈 ID 供備援切換。
+     */
+    spawnAndControlFairy(referencePos = null, playerId = 'local') {
+      const ref =
+        referencePos && Number.isFinite(Number(referencePos.x))
+          ? {
+              x: Number(referencePos.x),
+              y: Number(referencePos.y) || 0,
+              z: Number(referencePos.z) || 0,
+            }
+          : { x: 0, y: 1.6, z: 0 };
+
+      let livingCount = 0;
+      for (let i = 0; i < simFairies.length; i++) {
+        if (!simFairies[i].isDead) livingCount += 1;
+      }
+      const nearestFairyId = findNearestLivingFairyId(ref);
+
+      if (livingCount >= cfgMaxFairies) {
+        return {
+          ok: false,
+          reason: 'max_fairies_reached',
+          message: '目前精靈已達上限',
+          livingCount,
+          maxFairies: cfgMaxFairies,
+          nearestFairyId,
+        };
+      }
+
+      // 優先挑選非損毀且無主人的啟用中桌機（確保 memoryLog 可寫入出生事件），取離相機最近者
+      const emptyActiveDesks = simDesks.filter((d) => d.ownerId === null);
+      if (emptyActiveDesks.length === 0) {
+        return {
+          ok: false,
+          reason: 'no_empty_desk',
+          message: '目前沒有可用的空置桌機',
+          livingCount,
+          maxFairies: cfgMaxFairies,
+          nearestFairyId,
+        };
+      }
+      const nonDestroyedEmpty = emptyActiveDesks.filter((d) => d.deskState !== 'DESTROYED');
+      const deskPool = nonDestroyedEmpty.length > 0 ? nonDestroyedEmpty : emptyActiveDesks;
+      deskPool.sort((a, b) => {
+        const da =
+          (a.position.x - ref.x) ** 2 +
+          (a.position.y - ref.y) ** 2 +
+          (a.position.z - ref.z) ** 2;
+        const db =
+          (b.position.x - ref.x) ** 2 +
+          (b.position.y - ref.y) ** 2 +
+          (b.position.z - ref.z) ** 2;
+        return da - db || a.id - b.id;
+      });
+      const targetDesk = deskPool[0];
+
+      const spawnSeed =
+        ((currentSeed ^
+          Math.imul(nextFairyId + 1, 0x9e3779b1) ^
+          Math.imul(targetDesk.id, 0x85ebca6b)) >>>
+          0) || 1;
+      const spawnRng = createMulberry32(spawnSeed);
+      const randHue = Math.floor(spawnRng.range(0, 360)) % 360;
+
+      const fid = nextFairyId++;
+      targetDesk.ownerId = fid;
+
+      const child = createFairyEntity({
+        id: fid,
+        desk: targetDesk,
+        initialHue: randHue,
+        initialAgeDays: 0,
+        parentIds: [],
+        isMutant: false,
+        startInResting: false,
+        rngOverride: spawnRng,
+        skipTraitTelemetry: true,
+      });
+
+      // 不繼承前任記憶（將桌機既有紀錄轉標 isLegacy，自身無伴侶 bonds），出生位置在該桌機前方（0.72m 淨空處）
+      prepareDeskMemoryForNewOwnerPure(targetDesk, child, simFairies, simClock.worldDays, CONFIG);
+      const fx = targetDesk.forwardDirection.x;
+      const fz = targetDesk.forwardDirection.z;
+      const frontSpawnPos = {
+        x: targetDesk.position.x + fx * 0.72,
+        y: targetDesk.position.y + FLOOR_CRUISE_OFFSET_M,
+        z: targetDesk.position.z + fz * 0.72,
+      };
+      child.usbState = USB_STATES.OUTSIDE;
+      child.isResting = false;
+      child.pos = cloneVec3(frontSpawnPos);
+      child.facingYaw = Math.atan2(fx, fz);
+      child.wingSpeed = 0.85;
+      child.navCurrentAnchor = `desk:${targetDesk.id}`;
+      child._fromPlayerFreePos = false;
+      child._todayTrail = [
+        {
+          x: Number(frontSpawnPos.x.toFixed(3)),
+          y: Number(frontSpawnPos.y.toFixed(3)),
+          z: Number(frontSpawnPos.z.toFixed(3)),
+        },
+      ];
+      syncFairyZoneFlags(child);
+
+      simFairies.push(child);
+      fairiesById.set(child.id, child);
+
+      const dayN = formatLogDayLabel(simClock.worldDays);
+      appendDeskLogPure(
+        targetDesk,
+        simClock.worldDays,
+        'BIRTH',
+        `第 ${dayN} 日，在此誕生，新生成，色相 ${child.currentHue}°`,
+        CONFIG
+      );
+
+      emitSimEvent('birth', {
+        fairyId: child.id,
+        deskId: targetDesk.id,
+        parentIds: [],
+        hue: child.currentHue,
+        isMutant: false,
+        position: cloneVec3(frontSpawnPos),
+      });
+
+      const ctrlRes = this.setController(child.id, playerId);
+      return {
+        ok: true,
+        fairyId: child.id,
+        deskId: targetDesk.id,
+        lobe: targetDesk.lobe,
+        floor: targetDesk.floor,
+        room: targetDesk.room,
+        pos: cloneVec3(child.pos),
+        ctrlRes,
+      };
+    },
+    findNearestLivingFairyId(refPos, excludeId = null) {
+      return findNearestLivingFairyId(refPos, excludeId);
+    },
+    // ==================== 第 5 項：解謎模式規則簡化與「快速前往」A* 自動飛行 ====================
+    setPuzzleMode(enabled) {
+      const next = Boolean(enabled);
+      if (puzzleModeEnabled === next) return puzzleModeEnabled;
+      puzzleModeEnabled = next;
+      // 第 5g 點：關閉解謎模式時，被操控精靈立即恢復原規則，不補電、不瞬移
+      if (!puzzleModeEnabled && controlledAutoFlyState) {
+        this.cancelControlledAutoFly();
+      }
+      return puzzleModeEnabled;
+    },
+    isPuzzleModeEnabled: () => puzzleModeEnabled,
+    setPuzzleSpeedMultiplier(mult) {
+      const m = Number(mult);
+      if (Number.isFinite(m)) {
+        puzzleSpeedMultiplier = clamp(m, 1.0, 6.0);
+      }
+      return puzzleSpeedMultiplier;
+    },
+    getPuzzleSpeedMultiplier: () => puzzleSpeedMultiplier,
+    startControlledAutoFlyToDesk(deskId) {
+      if (controlledFairyId === null) return { ok: false, reason: 'not_controlling' };
+      const f = fairiesById.get(controlledFairyId);
+      const homeDesk = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !homeDesk) return { ok: false, reason: 'invalid_fairy' };
+      const dId = Math.trunc(Number(deskId));
+      const tpl = allDeskTemplates.find((t) => t.id === dId);
+      if (!tpl) return { ok: false, reason: 'desk_not_found' };
+      if (!navPlanner || !cfgUseNavigation) return { ok: false, reason: 'nav_disabled' };
+
+      if (autoReturnActive) {
+        this.cancelControlledAutoReturn();
+      }
+      playerImpactPauseSec = 0;
+
+      const fx = tpl.forwardDirection.x;
+      const fz = tpl.forwardDirection.z;
+      // 停在桌機螢幕正前方 0.72 m（距螢幕中心 0.721m <= 1.0m，且距碰撞盒外緣淨空、距 USB 0.82m > 0.55m 必顯示「按 E 閱讀」）
+      const stopPos = {
+        x: tpl.position.x + fx * 0.72,
+        y: tpl.position.y + 0.96,
+        z: tpl.position.z + fz * 0.72,
+      };
+      const stopFacingYaw = Math.atan2(-fx, -fz);
+
+      controlledAutoFlyState = {
+        type: 'desk',
+        targetDeskId: dId,
+        label: `桌機 #${dId}（屋 ${tpl.lobe} · ${tpl.floor}F）`,
+        stopPos,
+        stopFacingYaw,
+        route: null,
+        pendingAfterUnplug: false,
+      };
+
+      if (f.usbState === USB_STATES.RESTING) {
+        controlledAutoFlyState.pendingAfterUnplug = true;
+        transitionFairyState(f, homeDesk, USB_STATES.UNPLUGGING);
+        return { ok: true, deskId: dId, pendingUnplug: true, stopPos: cloneVec3(stopPos) };
+      }
+
+      if (f.usbState !== USB_STATES.OUTSIDE) {
+        controlledAutoFlyState.pendingAfterUnplug = true;
+        return { ok: true, deskId: dId, pendingUnplug: true, stopPos: cloneVec3(stopPos) };
+      }
+
+      const planned = activatePendingControlledAutoFlyRoute(f);
+      if (!planned) {
+        controlledAutoFlyState = null;
+        return { ok: false, reason: 'route_not_found' };
+      }
+      return {
+        ok: true,
+        deskId: dId,
+        pathLengthM: controlledAutoFlyState.route?.pathLengthM ?? 0,
+        stopPos: cloneVec3(stopPos),
+      };
+    },
+    startControlledAutoFlyToNorthGate() {
+      if (controlledFairyId === null) return { ok: false, reason: 'not_controlling' };
+      const f = fairiesById.get(controlledFairyId);
+      const homeDesk = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !homeDesk) return { ok: false, reason: 'invalid_fairy' };
+      if (!navPlanner || !cfgUseNavigation) return { ok: false, reason: 'nav_disabled' };
+      const anc = navPlanner.getAnchor('north_gate:port');
+      if (!anc) return { ok: false, reason: 'north_gate_not_revealed' };
+
+      if (autoReturnActive) {
+        this.cancelControlledAutoReturn();
+      }
+      playerImpactPauseSec = 0;
+
+      const stopPos = cloneVec3(anc.pos);
+      controlledAutoFlyState = {
+        type: 'north_gate',
+        targetDeskId: null,
+        label: '北側維修門',
+        stopPos,
+        stopFacingYaw: Math.PI,
+        route: null,
+        pendingAfterUnplug: false,
+      };
+
+      if (f.usbState === USB_STATES.RESTING) {
+        controlledAutoFlyState.pendingAfterUnplug = true;
+        transitionFairyState(f, homeDesk, USB_STATES.UNPLUGGING);
+        return { ok: true, pendingUnplug: true, stopPos };
+      }
+      if (f.usbState !== USB_STATES.OUTSIDE) {
+        controlledAutoFlyState.pendingAfterUnplug = true;
+        return { ok: true, pendingUnplug: true, stopPos };
+      }
+
+      const planned = activatePendingControlledAutoFlyRoute(f);
+      if (!planned) {
+        controlledAutoFlyState = null;
+        return { ok: false, reason: 'route_not_found' };
+      }
+      return {
+        ok: true,
+        pathLengthM: controlledAutoFlyState.route?.pathLengthM ?? 0,
+        stopPos,
+      };
+    },
+    cancelControlledAutoFly() {
+      if (!controlledAutoFlyState) return false;
+      controlledAutoFlyState = null;
+      if (controlledFairyId !== null) {
+        const f = fairiesById.get(controlledFairyId);
+        if (f && !f.isDead && f.usbState === USB_STATES.OUTSIDE) {
+          f.navActiveRoute = null;
+          f.navSegIndex = 0;
+          f._fromPlayerFreePos = true;
+        }
+      }
+      return true;
+    },
+    isControlledAutoFlyActive: () => Boolean(controlledAutoFlyState),
+    getControlledAutoFlyInfo: () =>
+      controlledAutoFlyState
+        ? {
+            type: controlledAutoFlyState.type,
+            targetDeskId: controlledAutoFlyState.targetDeskId,
+            label: controlledAutoFlyState.label,
+            pathLengthM: controlledAutoFlyState.route?.pathLengthM ?? 0,
+          }
+        : null,
+    getController(fairyId) {
+      const f = fairiesById.get(Math.trunc(Number(fairyId)));
+      return f ? f.controlledBy ?? null : null;
+    },
+    handOffControlledToAiGoingHome(fairyId = null) {
+      const targetId =
+        fairyId === null || fairyId === undefined ? controlledFairyId : Math.trunc(Number(fairyId));
+      if (targetId === null || !Number.isFinite(targetId)) {
+        return { ok: false, reason: 'not_controlling' };
+      }
+      const f = fairiesById.get(targetId);
+      const d = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !d) {
+        return { ok: false, reason: 'invalid_fairy' };
+      }
+      // 先放開外部控制，再以目前世界座標平滑交還給 AI 的 GOING_HOME 流程（絕不瞬移）
+      this.releaseController(targetId);
+      if (f.usbState === USB_STATES.OUTSIDE) {
+        f._fromPlayerFreePos = true;
+        f._manualShortClimb = false;
+        f.goingHomePhase = 'HORIZONTAL';
+        if (cfgUseNavigation && navPlanner) {
+          const homeRoute = navPlanner.planReturnHomeFromCurrentState(f, d.id, 0);
+          f.navActiveRoute = homeRoute || null;
+          f.navSegIndex = 0;
+        } else {
+          f.navActiveRoute = null;
+        }
+        transitionFairyState(f, d, USB_STATES.GOING_HOME);
+      }
+      return { ok: true, fairyId: targetId, deskId: d.id };
+    },
+    setControlledFairy(fairyId) {
+      if (fairyId === null || fairyId === undefined) {
+        const res = this.releaseController(controlledFairyId);
+        return { ok: res.ok, fairyId: null };
+      }
+      return this.setController(fairyId, 'local');
+    },
+    getControlledFairyId: () => controlledFairyId,
+    setNorthGateCollisionState(stateObj) {
+      ensurePlayerPhysics().setNorthGateState(stateObj);
+    },
+    resolveCameraPosition3D(targetPos, desiredCamPos, opts) {
+      return ensurePlayerPhysics().resolveCameraPosition3D(targetPos, desiredCamPos, opts);
+    },
+    setPlayerMoveInput({ dx = 0, dy = 0, dz = 0, firstPersonYaw = null } = {}) {
+      playerMoveInput.dx = Number(dx) || 0;
+      playerMoveInput.dy = Number(dy) || 0;
+      playerMoveInput.dz = Number(dz) || 0;
+      playerMoveInput.firstPersonYaw = Number.isFinite(firstPersonYaw) ? Number(firstPersonYaw) : null;
+      playerMoveInput.hasInput =
+        Math.hypot(playerMoveInput.dx, playerMoveInput.dy, playerMoveInput.dz) > 0.04;
+    },
+    triggerControlledUsbInteract() {
+      if (controlledFairyId === null) return { ok: false, reason: 'not_controlling' };
+      const f = fairiesById.get(controlledFairyId);
+      const d = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !d) return { ok: false, reason: 'invalid_fairy' };
+
+      if (f.usbState === USB_STATES.RESTING) {
+        transitionFairyState(f, d, USB_STATES.UNPLUGGING);
+        return { ok: true, action: 'unplug' };
+      }
+
+      if (f.usbState === USB_STATES.OUTSIDE && !autoReturnActive) {
+        const usb = d.usbPosition;
+        const dist3D = Math.hypot(f.pos.x - usb.x, f.pos.y - usb.y, f.pos.z - usb.z);
+        if (dist3D <= 0.55) {
+          const hoverClearanceM = CONFIG.usbHoverClearanceCm / CM_PER_METER;
+          const hoverY = usb.y + hoverClearanceM;
+          f.usbState = USB_STATES.GOING_HOME;
+          f.goingHomePhase = 'CLIMB';
+          f._manualShortClimb = true;
+          f.climbStartPos = cloneVec3(f.pos);
+          f.climbEndPos = { x: usb.x, y: hoverY, z: usb.z };
+          f.climbTotalDistM = Math.max(
+            0.12,
+            Math.hypot(usb.x - f.pos.x, hoverY - f.pos.y, usb.z - f.pos.z)
+          );
+          f.climbProgress = 0;
+          return { ok: true, action: 'plug_in' };
+        }
+        return { ok: false, reason: 'too_far', dist3D };
+      }
+
+      return { ok: false, reason: 'busy_state', state: f.usbState };
+    },
+    startControlledAutoReturn() {
+      if (controlledFairyId === null) return { ok: false, reason: 'not_controlling' };
+      const f = fairiesById.get(controlledFairyId);
+      const d = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !d) return { ok: false, reason: 'invalid_fairy' };
+      if (f.usbState !== USB_STATES.OUTSIDE) {
+        return { ok: false, reason: 'already_returning_or_docked' };
+      }
+
+      autoReturnActive = true;
+      playerImpactPauseSec = 0;
+      f._fromPlayerFreePos = true;
+      f._manualShortClimb = false;
+      f.goingHomePhase = 'HORIZONTAL';
+      if (cfgUseNavigation && navPlanner) {
+        const homeRoute = navPlanner.planReturnHomeFromCurrentState(f, d.id, 0);
+        f.navActiveRoute = homeRoute || null;
+        f.navSegIndex = 0;
+      } else {
+        f.navActiveRoute = null;
+      }
+      transitionFairyState(f, d, USB_STATES.GOING_HOME);
+      return { ok: true };
+    },
+    cancelControlledAutoReturn() {
+      if (!autoReturnActive || controlledFairyId === null) return false;
+      const f = fairiesById.get(controlledFairyId);
+      autoReturnActive = false;
+      if (f && !f.isDead && f.usbState === USB_STATES.GOING_HOME) {
+        f.navActiveRoute = null;
+        f.navSegIndex = 0;
+        f._manualShortClimb = false;
+        f._fromPlayerFreePos = true;
+        f.usbState = USB_STATES.OUTSIDE;
+        f.isResting = false;
+      }
+      return true;
+    },
+    isControlledAutoReturnActive: () => autoReturnActive,
+    setAutoReturnAssistEnabled(flag) {
+      autoReturnAssistEnabled = Boolean(flag);
+      return autoReturnAssistEnabled;
+    },
+    isAutoReturnAssistEnabled: () => autoReturnAssistEnabled,
+    acknowledgeControlledDeathNotice() {
+      lastControlledDeathNotice = null;
+    },
+    pickAnotherLivingFairyId(excludeId = null) {
+      let bestId = null;
+      let bestScore = -Infinity;
+      for (let i = 0; i < simFairies.length; i++) {
+        const f = simFairies[i];
+        if (!f || f.isDead || f.id === excludeId) continue;
+        // 優先挑選目前在戶外或高電量健康的 Aera
+        const score = (f.usbState === USB_STATES.OUTSIDE ? 120 : 0) + f.charge + f.health * 0.5;
+        if (score > bestScore) {
+          bestScore = score;
+          bestId = f.id;
+        }
+      }
+      return bestId;
+    },
+    getPlayerCollisionPerfStats() {
+      return playerPhysics
+        ? playerPhysics.getCollisionPerfStats()
+        : { lastCheckMs: 0, avgMs: 0, peakMs: 0, totalCollisions: 0 };
+    },
+    getPlayerControlStatus() {
+      if (controlledFairyId === null) {
+        return {
+          active: false,
+          fairyId: null,
+          controlledBy: null,
+          autoReturnAssistEnabled,
+          puzzleModeEnabled,
+          puzzleSpeedMultiplier,
+          deathNotice: lastControlledDeathNotice ? { ...lastControlledDeathNotice } : null,
+          collisionPerf: playerPhysics
+            ? playerPhysics.getCollisionPerfStats()
+            : { lastCheckMs: 0, avgMs: 0, peakMs: 0, totalCollisions: 0 },
+        };
+      }
+
+      const f = fairiesById.get(controlledFairyId);
+      const d = f ? desksById.get(f.homeDeskId) : null;
+      if (!f || f.isDead || !d) {
+        return {
+          active: false,
+          fairyId: null,
+          controlledBy: null,
+          autoReturnAssistEnabled,
+          deathNotice: lastControlledDeathNotice ? { ...lastControlledDeathNotice } : null,
+          collisionPerf: playerPhysics
+            ? playerPhysics.getCollisionPerfStats()
+            : { lastCheckMs: 0, avgMs: 0, peakMs: 0, totalCollisions: 0 },
+        };
+      }
+
+      const usb = d.usbPosition;
+      const dxUsb = usb.x - f.pos.x;
+      const dyUsb = usb.y - f.pos.y;
+      const dzUsb = usb.z - f.pos.z;
+      const distToUsb3DM = Math.hypot(dxUsb, dyUsb, dzUsb);
+      const distToUsbHorizM = Math.hypot(dxUsb, dzUsb);
+
+      const secOfDay = simClock.phase * CONFIG.gameDayRealSeconds;
+      const duskSec = CONFIG.dayFraction * CONFIG.gameDayRealSeconds; // 360s
+      const isDaytime = simClock.isDaytime;
+      const secUntilDusk = isDaytime ? Math.max(0, duskSec - secOfDay) : 0;
+      const secUntilDawn = !isDaytime ? Math.max(0, CONFIG.gameDayRealSeconds - secOfDay) : 0;
+
+      // 自己桌機 USB 插槽互動半徑 <= 0.55 m（所有桌機不穿牆最小可達距離為 0.075 m）
+      const canPlugInUsb =
+        f.usbState === USB_STATES.OUTSIDE &&
+        !autoReturnActive &&
+        distToUsb3DM <= 0.55;
+      const canUnplugUsb = f.usbState === USB_STATES.RESTING;
+
+      // 每 3 ticks 或位移 > 1.5m 更新一次返家耗電與時間估算
+      const movedFromCache = Math.hypot(
+        f.pos.x - (cachedHomeAssistEst.posX || 0),
+        f.pos.y - (cachedHomeAssistEst.posY || 0),
+        f.pos.z - (cachedHomeAssistEst.posZ || 0)
+      );
+      if (
+        cachedHomeAssistEst.fairyId !== f.id ||
+        navTelemetry.tickCounter - cachedHomeAssistEst.atTick >= 3 ||
+        movedFromCache > 1.5 ||
+        !Number.isFinite(cachedHomeAssistEst.posX)
+      ) {
+        const est = estimateSafeHomeReturnFromCurrent(f, d, cfgWorldDistanceScale);
+        cachedHomeAssistEst.fairyId = f.id;
+        cachedHomeAssistEst.atTick = navTelemetry.tickCounter;
+        cachedHomeAssistEst.posX = f.pos.x;
+        cachedHomeAssistEst.posY = f.pos.y;
+        cachedHomeAssistEst.posZ = f.pos.z;
+        cachedHomeAssistEst.drainPct = est.drainPct;
+        cachedHomeAssistEst.timeSec = est.timeSec;
+      }
+
+      const safetyReservePct = Math.max(5.5, f.health * 0.14);
+      const safeReturnThresholdPct = Math.min(
+        f.health * 0.92,
+        cachedHomeAssistEst.drainPct * 1.18 + safetyReservePct
+      );
+      const duskWarnLeadSec = Math.max(30.0, cachedHomeAssistEst.timeSec * 1.45 + 10.0);
+
+      // 規格第 4 點：低於 25% 提示「該回桌機充電了」；低於 10% 提供「自動回桌機」按鈕（交還 AI GOING_HOME）
+      const lowBatteryWarn25 =
+        f.charge < 25.0 &&
+        f.usbState !== USB_STATES.RESTING &&
+        f.usbState !== USB_STATES.PLUGGING_IN;
+      const criticalBattery10 = f.charge < 10.0 && f.usbState === USB_STATES.OUTSIDE;
+
+      let assistReason = null;
+      if (autoReturnAssistEnabled && f.usbState === USB_STATES.OUTSIDE && !autoReturnActive && !canPlugInUsb) {
+        if (f.charge < 25.0 || f.charge <= safeReturnThresholdPct) {
+          assistReason = 'low_battery';
+        } else if (!isDaytime) {
+          assistReason = 'night';
+        } else if (secUntilDusk <= duskWarnLeadSec) {
+          assistReason = 'dusk_soon';
+        }
+      }
+
+      const isSunCharging =
+        f.usbState === USB_STATES.OUTSIDE &&
+        isDaytime &&
+        f._isOutdoor &&
+        f.charge < f.health - 1e-4;
+      // 嚴格遵守 rules.js：RESTING 僅暫停基礎耗電，不進行充電
+      const isUsbCharging = false;
+
+      // 搜尋距離螢幕中心 (desk.x, desk.y + 1.00, desk.z) <= 1.00 m 內最近的桌機（涵蓋全部 192 台）
+      let nearbyScreenDesk = null;
+      let bestScreenDist = 1.0;
+      for (let i = 0; i < allDeskTemplates.length; i++) {
+        const dt = allDeskTemplates[i];
+        const scrX = dt.position.x;
+        const scrY = dt.position.y + 1.0;
+        const scrZ = dt.position.z;
+        const d3Screen = Math.hypot(scrX - f.pos.x, scrY - f.pos.y, scrZ - f.pos.z);
+        if (d3Screen <= bestScreenDist) {
+          bestScreenDist = d3Screen;
+          nearbyScreenDesk = {
+            deskId: dt.id,
+            lobe: dt.lobe,
+            floor: dt.floor,
+            room: dt.room,
+            distM: Number(d3Screen.toFixed(2)),
+          };
+        }
+      }
+
+      const isAutoFlyNow = Boolean(controlledAutoFlyState);
+      const speedMult = computeControlledSpeedMultiplier(f, { forAutoFly: isAutoFlyNow });
+      const currentFlySpeedMps = ((CONFIG.moveSpeed / CM_PER_METER) * speedMult) / cfgWorldDistanceScale;
+      const currentClimbSpeedMps = ((CONFIG.climbSpeed / CM_PER_METER) * speedMult) / cfgWorldDistanceScale;
+      const zeroBatterySlow =
+        !puzzleModeEnabled &&
+        f.charge <= CONFIG.minValue &&
+        f.usbState !== USB_STATES.RESTING &&
+        f.usbState !== USB_STATES.PLUGGING_IN;
+
+      return {
+        active: true,
+        fairyId: f.id,
+        controlledBy: f.controlledBy || 'local',
+        deskId: d.id,
+        deskLobe: d.lobe,
+        deskFloor: d.floor,
+        deskRoom: d.room,
+        deskState: d.deskState,
+        charge: f.charge,
+        health: f.health,
+        ageDays: f.gameDays,
+        usbState: f.usbState,
+        isOutdoor: f._isOutdoor,
+        isSunCharging,
+        isUsbCharging,
+        zeroBatterySlow,
+        puzzleModeEnabled,
+        puzzleSpeedMultiplier,
+        autoFlyActive: isAutoFlyNow,
+        autoFlyLabel: controlledAutoFlyState?.label || null,
+        autoFlyTargetDeskId: controlledAutoFlyState?.targetDeskId ?? null,
+        currentFlySpeedMps: Number(currentFlySpeedMps.toFixed(2)),
+        currentClimbSpeedMps: Number(currentClimbSpeedMps.toFixed(2)),
+        pos: cloneVec3(f.pos),
+        usbPos: cloneVec3(usb),
+        distToUsb3DM: Number(distToUsb3DM.toFixed(2)),
+        distToUsbHorizM: Number(distToUsbHorizM.toFixed(2)),
+        dyToUsbM: Number(dyUsb.toFixed(2)),
+        bearingToUsbRad: Math.atan2(dxUsb, dzUsb),
+        isDaytime,
+        secUntilDusk: Number(secUntilDusk.toFixed(1)),
+        secUntilDawn: Number(secUntilDawn.toFixed(1)),
+        canPlugInUsb,
+        canUnplugUsb,
+        lowBatteryWarn25,
+        criticalBattery10,
+        autoReturnActive,
+        autoReturnAssistEnabled,
+        assistWarning: {
+          shouldWarn: assistReason !== null,
+          reason: assistReason,
+          estimatedDrainPct: Number(cachedHomeAssistEst.drainPct.toFixed(1)),
+          estimatedTimeSec: Number(cachedHomeAssistEst.timeSec.toFixed(1)),
+          safeReturnThresholdPct: Number(safeReturnThresholdPct.toFixed(1)),
+        },
+        impactPauseActive: playerImpactPauseSec > 0.01,
+        nearbyScreenDesk,
+        deathNotice: lastControlledDeathNotice ? { ...lastControlledDeathNotice } : null,
+        collisionPerf: playerPhysics
+          ? playerPhysics.getCollisionPerfStats()
+          : { lastCheckMs: 0, avgMs: 0, peakMs: 0, totalCollisions: 0 },
+      };
+    },
     setPaused(flag) {
       paused = Boolean(flag);
     },

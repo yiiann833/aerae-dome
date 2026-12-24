@@ -1,0 +1,620 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "4F2",
+    "lobe": 4,
+    "floor": 2,
+    "deskRange": [
+      105,
+      112
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 105,
+      "owner": {
+        "name": "薛博士",
+        "role": "內科"
+      },
+      "files": [
+        {
+          "id": "d105-001",
+          "name": "體檢報告.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "體檢報告",
+          "body": "近 26 年，穹頂內居民的維生素 D 平均值持續偏低。\n\n報告建議：增加日照。議會批示：已有日光燈。我寫下：那不是日照。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d105-002",
+          "name": "出行評估.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "出行評估",
+          "body": "天氣日出行者的體能評估：96% 合格，4% 建議陪同。\n\n我問陪同的人在哪裡，答案是：全部都是陪同。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d105-003",
+          "name": "口罩.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "口罩",
+          "body": "備了口罩，也備了一句話：「如果你覺得喘不過氣，那不是空氣不好，是太久沒有呼吸。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d105-004",
+          "name": "聽診器.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "聽診器",
+          "body": "聽診器的冰涼，是醫生與病人之間最短的距離。\n\n我曾把聽診器放在一隻 Aera 的胸口，聽見一種很細很細的震動。我說：「你在唱歌嗎？」它沒有回答。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 106,
+      "owner": {
+        "name": "Yuna Park",
+        "role": "兒科"
+      },
+      "files": [
+        {
+          "id": "d106-001",
+          "name": "小病人.txt",
+          "type": "note",
+          "date": "第 9,866 天・週日",
+          "title": "小病人",
+          "body": "一位小病人問我：「醫生，外面的風是什麼味道？」\n\n我說：「我也不知道，可是，我們一起去聞聞看。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "wind"
+            ]
+          }
+        },
+        {
+          "id": "d106-002",
+          "name": "請假條.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "請假條",
+          "body": "天氣日當天，兒科所有門診暫停。\n\n門上貼了一張小紙條：「我們去看天了，馬上回來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d106-003",
+          "name": "貼紙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "貼紙",
+          "body": "兒科貼紙的最愛是一朵雲。我進貨時，特地多訂了很多朵雲。\n\n有一個孩子說：「雲是不是一種很軟的糖？」我說：「是，只是你不能吃。」他說：「那我就看。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d106-004",
+          "name": "哭聲.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "哭聲",
+          "body": "孩子的哭聲，是醫院裡最需要被聽見的聲音。\n\n我愛聽，因為只要有哭聲，就代表有人還在表達需要。比起沉默，我更怕沉默。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 107,
+      "owner": {
+        "name": "Sven Andersson",
+        "role": "外科"
+      },
+      "files": [
+        {
+          "id": "d107-001",
+          "name": "手術室.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:05",
+          "title": "手術室",
+          "body": "全部手術室於 17:00 完成清潔、鎖定。燈沒有關。\n\n我最後走出去的時候，看了一眼那盞無影燈，它亮得像一個小太陽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d107-002",
+          "name": "外傷包.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "外傷包",
+          "body": "天氣日我帶了外傷包，預計用不到。\n\n它在我手裡有很重的份量，我才知道，原來我很緊張。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d107-003",
+          "name": "縫合.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "縫合",
+          "body": "縫合最難的不是技術，是不要把傷口縫得太緊。\n\n我曾經縫合過一個孩子的膝蓋，他一邊哭，一邊問：「醫生，我的傷口，會不會留下一條路？」我說：「會，一條回家的路。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d107-004",
+          "name": "手套.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "手套",
+          "body": "每一雙手套都只用一次。我習慣了不留痕跡。\n\n每次脫下手套，我都會想：下一雙，會不會是為了一個我認識的人？",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 108,
+      "owner": {
+        "name": "盧欣怡",
+        "role": "護理"
+      },
+      "files": [
+        {
+          "id": "d108-001",
+          "name": "夜班.txt",
+          "type": "note",
+          "date": "第 9,867 天・週一",
+          "title": "夜班",
+          "body": "半夜巡房，聽見北側窗邊有人輕輕地哼歌。我走過去，窗邊空無一人，只有一隻 Aera 站在窗台上。\n\n它也在聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "aera_behavior",
+              "north_door",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d108-002",
+          "name": "交班.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "交班",
+          "body": "交班本上寫：「週五晚上，所有病人由家屬陪同外出，請把病房留好。」\n\n我把每一張床都鋪好了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d108-003",
+          "name": "病人的話.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "病人的話",
+          "body": "最老的病人說：「我年輕的時候，下雨天會哭。現在，我想看著它下。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "rain",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d108-004",
+          "name": "體溫.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "體溫",
+          "body": "體溫是 36.5 度，與穹頂的 26 度之間，隔著一件外套的距離。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 109,
+      "owner": {
+        "name": "傅明德",
+        "role": "藥庫"
+      },
+      "files": [
+        {
+          "id": "d109-001",
+          "name": "外來物.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "外來物",
+          "body": "N-07 寄來的包裹中，有一小瓶藥草萃取液，標籤為手寫：「給你們的孩子」。\n\n成分分析：薄荷、金盞花、蜂蜜。無毒。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_warmth"
+            ]
+          }
+        },
+        {
+          "id": "d109-002",
+          "name": "回禮.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "回禮",
+          "body": "議會禁止我們回覆。我偷偷把一瓶我們自製的維他命放進退件箱。\n\n它被拿走了。沒有人知道誰拿的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d109-003",
+          "name": "標籤.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "標籤",
+          "body": "標籤上我最喜歡的一個詞：「保存期限」。穹頂裡的東西，都有保存期限，只有「等待」沒有。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d109-004",
+          "name": "瓶子.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "瓶子",
+          "body": "藥瓶的玻璃很薄，光穿過去，會變成很小很小的彩虹。\n\n我在窗邊放了一排空瓶，讓陽光穿過它們。每一個瓶子，都像是一個小小的天空。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 110,
+      "owner": {
+        "name": "Anita Sharma",
+        "role": "營養"
+      },
+      "files": [
+        {
+          "id": "d110-001",
+          "name": "週五菜單.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五菜單",
+          "body": "週五晚餐菜單：番茄湯、麵包、水煮蛋、蘋果。\n\n議會要求「簡單，容易打包，熱的」。我猜，他們預期要走很遠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d110-002",
+          "name": "外面的食物.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "外面的食物",
+          "body": "如果外面真的有人，他們吃什麼？我寫了一份「歡迎餐」的菜單，放進抽屜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d110-003",
+          "name": "味覺.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "味覺",
+          "body": "味覺會隨著年齡改變。我 26 年沒吃過一個沒有被計算過的蘋果。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d110-004",
+          "name": "餐桌.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "餐桌",
+          "body": "餐桌最大的功能，是讓人坐下來，而不是吃東西。\n\n我們每天坐在同一張餐桌旁，說的話不多，但每一個人都在。這就是最好的營養。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 111,
+      "owner": {
+        "name": "曾文彥",
+        "role": "急診"
+      },
+      "files": [
+        {
+          "id": "d111-001",
+          "name": "急診室.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:55",
+          "title": "急診室",
+          "body": "本日急診來診：0。\n\n我在日誌裡寫下：「今天沒有人受傷，因為所有人都去看雨了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d111-002",
+          "name": "待命.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "待命",
+          "body": "天氣日待命名單：全體急診人員。\n\n我問為什麼不留人守急診。回覆：沒有人願意留下。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d111-003",
+          "name": "夜.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "夜",
+          "body": "急診的夜，是醫院裡最長的一段。我習慣了數秒。\n\n夜裡的急診室最安靜，安靜到你可以聽見自己的呼吸，也可以聽見別人的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d111-004",
+          "name": "警報.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "警報",
+          "body": "警報的聲音，我們聽了二十六年，一次都沒有真正響起。\n\n我總是在想，如果有一天它真的響了，我們會不會，反而因為太久沒聽，而不知道該怎麼反應。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 112,
+      "owner": {
+        "name": "Elif Demir",
+        "role": "護理助理"
+      },
+      "files": [
+        {
+          "id": "d112-001",
+          "name": "助理日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "助理日記",
+          "body": "今天幫忙清點急救包，發現每個包的最底層，都有一張小紙條：「請記得回來。」\n\n沒有人承認是自己寫的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d112-002",
+          "name": "鞋.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "鞋",
+          "body": "護理長要求我們換上輕便的鞋，鞋底要防滑。\n\n我問：「為什麼要防滑？」她說：「因為外面會有泥巴。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "shoes",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d112-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我要去看雨。\n\n（護理長批：「我也是。」）\n\n我在請假單的角落，畫了一朵很小的雲，護理長看見，沒有說話，只是又畫了一朵，放在旁邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d112-004",
+          "name": "棉花.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "棉花",
+          "body": "棉花的軟，是整座醫院最溫柔的東西。\n\n我用棉花擦過許多傷口，也擦過許多眼淚。它們都不會抱怨，只是默默地吸收。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

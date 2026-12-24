@@ -1,0 +1,645 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "2F2",
+    "lobe": 2,
+    "floor": 2,
+    "deskRange": [
+      41,
+      48
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 41,
+      "owner": {
+        "name": "黎文雄",
+        "role": "電網調度"
+      },
+      "files": [
+        {
+          "id": "d41-001",
+          "name": "負載曲線.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 19:00",
+          "title": "負載曲線",
+          "body": "17:30 全穹頂用電下降 62%。18:00 再下降 31%。19:00 達到史上最低。\n\n我盯著那條線看了一個小時，它像一個人屏住了呼吸。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d41-002",
+          "name": "異常.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:05",
+          "title": "異常",
+          "body": "20:01 北側外門電流歸零。20:02 北側走廊溫度下降 0.4 度。20:05 某個 Aera 在配電室插上了維修埠，指示燈由橘轉綠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11",
+              "F14"
+            ],
+            "topics": [
+              "k9",
+              "usb_port",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d41-003",
+          "name": "調度員守則.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "調度員守則",
+          "body": "守則第一條：不要讓整座穹頂的燈同時熄滅。\n\n我們為此訓練了 20 年，從來沒有用上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d41-004",
+          "name": "咖啡.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "咖啡",
+          "body": "配電室的咖啡永遠是最難喝的。因為它放在最冷的角落。\n\n但我還是每天喝。因為它的苦，讓我記得自己在做什麼：讓所有人，都能在晚上，亮著燈回家。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 42,
+      "owner": {
+        "name": "Fatima Zahra",
+        "role": "備援系統"
+      },
+      "files": [
+        {
+          "id": "d42-001",
+          "name": "備援演練.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "備援演練",
+          "body": "每年我們演練一次「全部斷電」。穹頂在 4 分鐘內重新亮起。\n\n只有一個條件它做不到：北側外門的電路，必須由人手動重啟。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d42-002",
+          "name": "自動關閉.log",
+          "type": "log",
+          "date": "第 9,840 天・週二",
+          "title": "自動關閉",
+          "body": "K-9 的觸發條件之一：換氣口關閉、全員回到門內。\n\n沒有人想過，「全員」這兩個字，如果有人還在門外，程序會怎麼判斷。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "vents"
+            ]
+          }
+        },
+        {
+          "id": "d42-003",
+          "name": "待辦.txt",
+          "type": "mail",
+          "date": "第 9,866 天・週日",
+          "title": "待辦",
+          "body": "天氣日當晚，請於 20:15 前把北門預備好，讓最後一批返回。\n\n署名：議會。\n\n我回：好。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F11"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d42-004",
+          "name": "電池.txt",
+          "type": "note",
+          "date": "第 9,300 天・週一",
+          "title": "電池",
+          "body": "電池的壽命是 12 年。我已經換過 3 輪。我常想，下一輪，換給誰。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 43,
+      "owner": {
+        "name": "Henrik Lindqvist",
+        "role": "水循環"
+      },
+      "files": [
+        {
+          "id": "d43-001",
+          "name": "循環水.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "循環水",
+          "body": "穹頂的水循環了 26 年，每一滴都喝過很多次。\n\n去年，有人說，水開始有一種「記憶」，嚐起來有點陌生。我說，那是疲倦。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d43-002",
+          "name": "北側取樣.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "北側取樣",
+          "body": "北側排水口取樣：硝酸鹽、鈣、矽。這是雨水沖過土壤才有的組成。\n\n我們的循環水沒有這個。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "outside_water",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d43-003",
+          "name": "預報.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "預報",
+          "body": "念慈說預報七成會下雨。我說，七成就是會下。\n\n她說，七成就是有三成不會。我說，那三成我也想看。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3",
+              "F4"
+            ],
+            "topics": [
+              "weather_day",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d43-004",
+          "name": "水龍頭.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "水龍頭",
+          "body": "全穹頂有 4,120 個水龍頭，每個月我都會隨機開一個，聽它流。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 44,
+      "owner": {
+        "name": "張雅婷",
+        "role": "能源會計"
+      },
+      "files": [
+        {
+          "id": "d44-001",
+          "name": "最後一筆.log",
+          "type": "log",
+          "date": "第 9,871 天・週五",
+          "title": "最後一筆",
+          "body": "本日電力支出：1,284 MWh。備註：議會要求桌面燈全開。\n\n這是我記過最不省電的一天，也是最浪漫的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d44-002",
+          "name": "預算.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "預算",
+          "body": "去年預算中，有一項叫「待定維修」，金額每年固定，用途不明。我追查了三天，最後發現是北側外門的年度維護費。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d44-003",
+          "name": "問建築部門.txt",
+          "type": "mail",
+          "date": "第 9,800 天・週四",
+          "title": "問建築部門",
+          "body": "我：「待定維修」是什麼？\n建築部門：是一筆不能刪的預算。\n我：為什麼？\n建築部門：因為那是約定。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8"
+            ],
+            "topics": [
+              "architect",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d44-004",
+          "name": "報表.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "報表",
+          "body": "年底報表的最後一行，永遠是「其他」。我最愛這一行。\n\n「其他」的意思，是我們沒辦法歸類的所有東西：一朵多出來的花、一份沒有收據的便當、一個沒人認領的雨傘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 45,
+      "owner": {
+        "name": "Kofi Mensah",
+        "role": "風機"
+      },
+      "files": [
+        {
+          "id": "d45-001",
+          "name": "風速.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:02",
+          "title": "風速",
+          "body": "18:00 換氣口開啟。18:02 室內出現穩定氣流，速度 0.8 m/s。\n\n這是我們這一代人，第一次在穹頂裡測到風。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F6"
+            ],
+            "topics": [
+              "vents",
+              "wind",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d45-002",
+          "name": "關閉.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:01",
+          "title": "關閉",
+          "body": "19:58 風速降到 0.3。20:00 換氣口關閉。20:01 風速為 0。\n\n我們把一座穹頂的呼吸，關上了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11"
+            ],
+            "topics": [
+              "vents",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d45-003",
+          "name": "風扇.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "風扇",
+          "body": "風扇的聲音是穹頂的白噪音，我們聽了二十六年，以至於哪天沒有，我反而睡不著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d45-004",
+          "name": "風鈴.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "風鈴",
+          "body": "我在窗邊掛了一串風鈴，從來沒有響過。我想，等有風的那天，它會自己說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "wind"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 46,
+      "owner": {
+        "name": "簡宜庭",
+        "role": "電力實習"
+      },
+      "files": [
+        {
+          "id": "d46-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天跟前輩去北側走廊量電。前輩說：「這條線是活的。」我問什麼意思，他說：「有人會用它。」\n\n我以為他說的是我們。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F14"
+            ],
+            "topics": [
+              "north_door",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d46-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "問題",
+          "body": "我問前輩：如果有一天，大家都不在了，這條線還會有電嗎？\n\n前輩看著我，沒有回答。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d46-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，去看雨。\n\n（主管批准後補了一句：「記得回來。」）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d46-004",
+          "name": "螺絲.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "螺絲",
+          "body": "我學到的第一件事：所有螺絲都是順時針鎖緊。第二件事：有些螺絲，是用來被打開的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 47,
+      "owner": {
+        "name": "Pedro Alvarez",
+        "role": "變電"
+      },
+      "files": [
+        {
+          "id": "d47-001",
+          "name": "簽名.txt",
+          "type": "note",
+          "date": "第 9,100 天・週四",
+          "title": "簽名",
+          "body": "北側的獨立電路，是由建築師親自簽的圖。他在備註欄寫了一句話：「請永遠不要拆掉它。」\n\n我們從來沒拆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d47-002",
+          "name": "最後一次檢查.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 17:00",
+          "title": "最後一次檢查",
+          "body": "17:00 我檢查了所有變壓器。一切正常。然後我順手把北側外門的電路也看了一遍，指示燈是綠色。\n\n它在等什麼？",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d47-003",
+          "name": "變壓器.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "變壓器",
+          "body": "變壓器的嗡嗡聲，我每天聽。有時候我覺得它在說話，只是我們不懂。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d47-004",
+          "name": "貓.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "貓",
+          "body": "我養了一隻貓，叫它「安培」。它不愛 Aera，但每次 Aera 經過，它都會跟著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 48,
+      "owner": {
+        "name": "Anh Tran",
+        "role": "能源行政"
+      },
+      "files": [
+        {
+          "id": "d48-001",
+          "name": "轉寄.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "轉寄",
+          "body": "（議會轉寄）「活動當日，請各部門指派一名人員，於 20:15 前到北側門區引導最後一批返回。」\n\n沒有人願意被指派，最後我自己報名。因為我想，第一個看見外面的人，應該有人在門邊等著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F11"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d48-002",
+          "name": "值班單.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 17:40",
+          "title": "值班單",
+          "body": "17:40 值班人員請注意：\n20:00 K-9 啟動前，務必離開北側門區。\n20:15 北門預定再開一次，讓最後一批返回。\n\n（我在最後一行手寫：「如果門沒有開，請不要慌，這是設計。」我現在寫這句，是要讓自己相信。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "north_door",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d48-003",
+          "name": "桌上的小盆栽.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "桌上的小盆栽",
+          "body": "我自己養了一盆仙人掌，它從不抱怨。小綠比較像在說話。\n\n我告訴小綠這件事，它的葉子朝北動了一下。我想，它是在笑。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d48-004",
+          "name": "鬧鐘.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "鬧鐘",
+          "body": "我的鬧鐘定在 6:00，而穹頂的燈 6:00 才亮。我們共同假裝天亮。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

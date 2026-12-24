@@ -1,0 +1,641 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "6F3",
+    "lobe": 6,
+    "floor": 3,
+    "deskRange": [
+      177,
+      184
+    ],
+    "status": "draft",
+    "note": "第 3 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 177,
+      "owner": {
+        "name": "Ingrid Solberg",
+        "role": "建築・設計"
+      },
+      "files": [
+        {
+          "id": "d177-001",
+          "name": "魏先生的習慣.txt",
+          "type": "note",
+          "date": "第 6,180 天・週三",
+          "title": "魏先生的習慣",
+          "body": "魏先生每次畫圖，都會在圖紙角落畫一個小小的圓：「這是門。」\n\n我們一直以為是簽名，直到有一天，我發現每一個圓，都指向北方。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d177-002",
+          "name": "他說.txt",
+          "type": "note",
+          "date": "第 6,200 天・週二",
+          "title": "他說",
+          "body": "魏先生說：「建築最重要的不是牆，是出口。」\n我說：「可是我們把出口都封了。」\n他說：「不，是有一個，我留給你們了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F14"
+            ],
+            "topics": [
+              "architect",
+              "north_door",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d177-003",
+          "name": "鉛筆.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鉛筆",
+          "body": "鉛筆的筆芯，是最好的建築：你寫下去，就一定留下痕跡。\n\n我每天用它畫一條線，不擦，也不修。我想，這是對時間最誠實的方式。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d177-004",
+          "name": "圖.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "圖",
+          "body": "圖紙最怕的不是濕，是被忘記。\n\n我曾經把一張圖紙放了二十年，打開時，它上面已經有了一圈褪色的咖啡漬。我沒有擦，那是它的一部分。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 178,
+      "owner": {
+        "name": "Pavel Novak",
+        "role": "建築・施工"
+      },
+      "files": [
+        {
+          "id": "d178-001",
+          "name": "北側施工.log",
+          "type": "log",
+          "date": "第 6,190 天・週六",
+          "title": "北側施工",
+          "body": "北側外牆施工紀錄：本日奉命額外挖掘一個 2.2 公尺高的凹槽，用途不明。\n\n施工完成後，被一塊「裝飾板」蓋住。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d178-002",
+          "name": "我問過.txt",
+          "type": "note",
+          "date": "第 6,195 天・週四",
+          "title": "我問過",
+          "body": "我問監工：「這是什麼？」\n監工：「是一扇門。」\n我：「為什麼不告訴大家？」\n監工：「因為建築師說，要等到大家準備好。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d178-003",
+          "name": "磚.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "磚",
+          "body": "磚頭是最耐心的材料，它願意被一塊一塊地等。\n\n每一塊磚，都被另一塊磚承載著。沒有一塊是孤獨的。我常常把這個道理，講給剛入行的年輕人聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d178-004",
+          "name": "水泥.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "水泥",
+          "body": "水泥乾了之後會變硬，就像承諾。\n\n我喜歡看水泥從流動的狀態，慢慢變成固體。那像是一個人，慢慢學會，在時間裡站穩。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 179,
+      "owner": {
+        "name": "Zhang Min",
+        "role": "建築・材料"
+      },
+      "files": [
+        {
+          "id": "d179-001",
+          "name": "北門材質.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "北門材質",
+          "body": "北門的材質是一種特殊合金，耐腐蝕、耐低溫、耐壓力。\n\n設計壽命：200 年。我問：「為什麼是 200 年？」\n沒有人回答。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d179-002",
+          "name": "手套.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "手套",
+          "body": "我戴上手套，摸了一下北門的把手。它是溫的。\n\n我不是第一個發現的人。把手上，有很多雙手的痕跡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "warm_handle",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d179-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假。\n如果門真的開了，我想第一個摸摸它的外面。\n\n我戴著手套去摸一塊鐵，它是冷的，但我知道，手套裡的手，是熱的。這樣就夠了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d179-004",
+          "name": "金屬.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "金屬",
+          "body": "金屬會記得每一次被敲打。\n\n我敲過很多金屬，每一種的回聲都不同。有的清脆，有的沉默，有的像是在說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 180,
+      "owner": {
+        "name": "Layla Mahmoud",
+        "role": "建築・維護"
+      },
+      "files": [
+        {
+          "id": "d180-001",
+          "name": "北門保養.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "北門保養",
+          "body": "北門的合頁，每個月塗一次油。\n\n我們不知道為什麼，但周師傅說：「這是傳統。」我問：「誰傳的？」他說：「前一個擦的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d180-002",
+          "name": "交接.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "交接",
+          "body": "周師傅正在培養新人，他把一個小盒子交給我：「如果你有一天，要打開那扇門，這是你需要的。」\n\n盒子很輕，裡面只有一張字條：「請讓 Aera 先進去。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F13",
+              "F7"
+            ],
+            "topics": [
+              "usb_port",
+              "north_door",
+              "handover",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d180-003",
+          "name": "潤滑油.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "潤滑油",
+          "body": "潤滑油的味道，是一種溫柔的守護。\n\n我習慣把手指沾一點油，在鼻子下聞。那是一種很老的氣味，像是一把古老的鑰匙，打開了我所有的童年。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d180-004",
+          "name": "盒子.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "盒子",
+          "body": "盒子越小，承諾越重。\n\n我常常想，那個小盒子，是不是就是整座穹頂最大的秘密。因為，越輕的東西，越容易被忽略，也越容易被遺忘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 181,
+      "owner": {
+        "name": "Ethan Brooks",
+        "role": "交通・號誌"
+      },
+      "files": [
+        {
+          "id": "d181-001",
+          "name": "號誌.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:05",
+          "title": "號誌",
+          "body": "18:05 北側步道的紅綠燈全數轉為綠燈。\n\n這是設計者的指令：「天氣日當天，北側全部放行。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F1"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d181-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問題",
+          "body": "為什麼只有北側放行？\n\n調度員說：「因為，那一頭，有人在等。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "route_north",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d181-003",
+          "name": "斑馬線.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "斑馬線",
+          "body": "穹頂的斑馬線，沒有車，只有人。我喜歡這個。\n\n我常常站在路口，看人們安靜地等燈，再安靜地走過去。那種秩序，像是一場很大的溫柔。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d181-004",
+          "name": "路燈.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "路燈",
+          "body": "路燈的光，是被人選擇的暖。\n\n黃色的光，打在人的臉上，每個人都像被擁抱了一下。我喜歡這個，不需要說話的擁抱。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 182,
+      "owner": {
+        "name": "Sana Qureshi",
+        "role": "交通・研究"
+      },
+      "files": [
+        {
+          "id": "d182-001",
+          "name": "流量.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "流量",
+          "body": "北側步道的行人流量，近 3 個月增加 400%。\n\n他們沒有去哪裡，只是走過去，摸一下牆，然後走回來。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d182-002",
+          "name": "解釋.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "解釋",
+          "body": "我的解釋：人們在「預習」。\n他們想先熟悉那條路，才不會在真正出發的那天迷路。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "route_north",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d182-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我要把這條路，走一遍給自己看。\n\n我準備了一張地圖、一瓶水、一顆糖。我想，一個人走遠，需要的，不過如此。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d182-004",
+          "name": "步.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "步",
+          "body": "每一步，都是對世界的一次說話。\n\n我把每一步，記在腦海裡的一本小簿子，叫作「路」。到最後，我發現，它比任何地圖都長。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 183,
+      "owner": {
+        "name": "Tobias Meyer",
+        "role": "交通・維修"
+      },
+      "files": [
+        {
+          "id": "d183-001",
+          "name": "北側軌道.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:02",
+          "title": "北側軌道",
+          "body": "20:02 北側軌道的所有電源自動切斷。\n\n之後的 26 年，這條軌道每天 18:00 會自己通電 30 秒，然後再切斷。像是在等待某班車。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11",
+              "F7"
+            ],
+            "topics": [
+              "k9",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d183-002",
+          "name": "備忘.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "備忘",
+          "body": "我把北側軌道的備用電池充滿了。\n如果有人想回到穹頂，電車會在 5 分鐘內抵達。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d183-003",
+          "name": "車廂.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "車廂",
+          "body": "車廂裡的座位，是整座穹頂最容易被忘記的地方。\n\n我常常坐在空蕩蕩的車廂，閉上眼睛，聽它輕輕搖晃。那一刻，我覺得，我是這座城市唯一的乘客。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d183-004",
+          "name": "鈴.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "鈴",
+          "body": "電車的鈴聲，我最愛那一聲清脆的「叮」。\n\n每次響起，月台上的人都會抬頭。一瞬間，所有的人，都有了一個共同的方向。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 184,
+      "owner": {
+        "name": "Rin Aoki",
+        "role": "建築・實習"
+      },
+      "files": [
+        {
+          "id": "d184-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天師傅帶我去北側走廊，指著牆說：「這面牆，有一天會被打開。」\n\n我問：「什麼時候？」師傅說：「等有人帶著插頭來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F14"
+            ],
+            "topics": [
+              "north_door",
+              "usb_port",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d184-002",
+          "name": "疑問.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "疑問",
+          "body": "插頭是什麼意思？\n\n師傅沒有回答，只是把一隻 Aera 輕輕放在我的手上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d184-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我想看看那面牆的另一邊。\n\n我準備了一個小手電筒，一個筆記本，還有一隻 Aera。我想，這樣就足夠了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d184-004",
+          "name": "安全帽.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "安全帽",
+          "body": "安全帽內側，我寫了一句話：「請記得，我也在這裡。」\n\n我知道，這句話沒有人會看見，但我還是寫了。有時候，只是想讓某個地方，留下自己的名字。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "memory"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

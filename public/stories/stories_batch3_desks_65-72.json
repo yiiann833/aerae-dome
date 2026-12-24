@@ -1,0 +1,647 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": 3,
+    "lobe": 3,
+    "floor": 1,
+    "deskRange": [
+      65,
+      72
+    ],
+    "status": "draft",
+    "note": "第 9,871 天為週五。clue 欄位定義同批次 1；codeFragment 為授權碼段。desk.lock 表示需先輸入密碼才能閱讀。"
+  },
+  "desks": [
+    {
+      "deskId": 65,
+      "owner": {
+        "name": "邱書華",
+        "role": "館長"
+      },
+      "files": [
+        {
+          "id": "d65-001",
+          "name": "每日短碼.txt",
+          "type": "note",
+          "date": "第 9,843 天・週五",
+          "title": "每日短碼",
+          "body": "外部訊號夾帶的短碼，每天不同。我們用舊編碼翻出第一天的字：「收到嗎」。我沒告訴議會，因為議會早就知道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F4"
+            ],
+            "topics": [
+              "daily_code",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d65-002",
+          "name": "館藏.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "館藏",
+          "body": "館藏 41 萬冊，借閱最多的一本：《如何種植一盆植物》。\n\n借閱第二名的是《雨天的一百種玩法》，歸還的人很少，因為大家都留著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d65-003",
+          "name": "提早閉館.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "提早閉館",
+          "body": "週五提早閉館。我把「還書箱」留著開，萬一有人在晚上回來。\n\n我還寫了一張紙條貼在還書箱上：「晚歸者請放心，我們在隔天一樣會登記。」我知道這很傻。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d65-004",
+          "name": "檔案的規則.txt",
+          "type": "note",
+          "date": "第 9,100 天・週四",
+          "title": "檔案的規則",
+          "body": "檔案室原則：不刪除、不覆寫、不外借。「檔案不是用來打開的，是用來等的。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 66,
+      "owner": {
+        "name": "田中悠紀",
+        "role": "資料分析"
+      },
+      "files": [
+        {
+          "id": "d66-001",
+          "name": "短碼分析.log",
+          "type": "log",
+          "date": "第 9,850 天・週五",
+          "title": "短碼分析",
+          "body": "每日短碼 = 日期＋一個字，用封頂前的舊編碼。外面的人知道我們的編碼，他們是同一群人的後代。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "daily_code",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d66-002",
+          "name": "氣象站狀態.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "氣象站狀態",
+          "body": "N-07 的鏡頭被擦乾淨了。是人擦的，紋路是手。\n\n鏡頭外殼上有一小片被擦得特別乾淨的圓，直徑剛好是一隻手的寬度。我把畫面放大到不能再大。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_warmth"
+            ]
+          }
+        },
+        {
+          "id": "d66-003",
+          "name": "外面的空氣.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "外面的空氣",
+          "body": "N-07 回報的懸浮微粒濃度，比穹頂內還低。我重算了三遍。\n\n我先懷疑是感測器壞了，換了三個，結果一樣。外面的空氣比我們呼吸的更乾淨，這件事沒有人想聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d66-004",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，順便把筆電留給 Aera 當暖氣。\n\nAera 們會自己找熱源，筆電一開，它們就排成一圈。我不確定它們是在取暖，還是在聽風扇。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 67,
+      "owner": {
+        "name": "Priya Nair",
+        "role": "檔案修復"
+      },
+      "files": [
+        {
+          "id": "d67-001",
+          "name": "舊地圖.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "舊地圖",
+          "body": "修復一張封頂前的地圖：穹頂北側有一條小路，通往一座小站。我問主管，主管說那是裝飾。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d67-002",
+          "name": "小站.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "小站",
+          "body": "地圖上的小站標示 N-07。後來它離線，後來它又回來。\n\n它離線的那年，修復室的牆上有人貼了一張紙：「請不要忘記它。」我們沒有忘記，只是沒有人再去看。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F4"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d67-003",
+          "name": "週四演練.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "週四演練",
+          "body": "走了一次從大廳到北側步道的路，計時 43 分鐘。大家都沒說為什麼要練。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "route_north",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d67-004",
+          "name": "膠水.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "膠水",
+          "body": "修復師的膠水味，是我最喜歡的味道。\n\n做修復久了，鼻子比眼睛更可靠。我只聞一次就知道這張地圖，是被很多人摸過的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 68,
+      "owner": {
+        "name": "郭柏廷",
+        "role": "網路管理"
+      },
+      "files": [
+        {
+          "id": "d68-001",
+          "name": "外部連線.log",
+          "type": "log",
+          "date": "第 9,857 天・週五",
+          "title": "外部連線",
+          "body": "第 9,857 天 06:00 N-07 的短碼新增一行：「我們在等你們」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "daily_code",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d68-002",
+          "name": "回覆埠.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "回覆埠",
+          "body": "穹頂有一個單向上行埠，已封存。議會說不要回覆。\n\n我試過在無人時按下送出，埠沒有反應，只有一盞很小的燈閃了一下。後來我就不再試了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d68-003",
+          "name": "週五.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五",
+          "body": "週五我想帶一台手機出去，看有沒有訊號。\n\n我知道手機沒有訊號，但我想看它在外面的樣子。人在空氣裡，東西也在空氣裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d68-004",
+          "name": "防火牆.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "防火牆",
+          "body": "防火牆擋了 26 年外部來信，因為預設值就是這樣。\n\n防火牆寫著一個規則：「拒絕一切不明來源。」我們把外面，當成了不明來源。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 69,
+      "owner": {
+        "name": "阮氏蘭",
+        "role": "編目"
+      },
+      "files": [
+        {
+          "id": "d69-001",
+          "name": "藏書分類.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "藏書分類",
+          "body": "把「天氣」放在科學，把「天氣日」放在歷史，把「雨」放在詩。\n\n館長說我分得太詩意，但讀者們都找得到。我想這就是分類的意義：讓人找到，而不是讓書安靜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d69-002",
+          "name": "一本借不出去的書.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "一本借不出去的書",
+          "body": "有人借了一本《北方的門》，借期 26 年，歸還日空白。\n\n借書人欄位只有一個縮寫：W.H.Y.。我不確定是誰，但這本書從來沒被還過，也沒有人催。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d69-003",
+          "name": "提醒.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "提醒",
+          "body": "借書證不要帶出去，下雨會濕。\n\n我說得很認真，同事笑了。但我還是把自己的借書證放進了抽屜，以免被雨淋到。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d69-004",
+          "name": "索書號.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "索書號",
+          "body": "索書號 550.1，是整座圖書館我最喜歡的號碼。\n\n550 是地球科學，而 .1 是「氣象」。我每天走過它，從來沒想過要去翻開一本。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 70,
+      "owner": {
+        "name": "Samuel Adeyemi",
+        "role": "資訊安全"
+      },
+      "files": [
+        {
+          "id": "d70-001",
+          "name": "訊號驗證.log",
+          "type": "log",
+          "date": "第 9,857 天・週五",
+          "title": "訊號驗證",
+          "body": "簽章驗證通過一半。簽章由舊根憑證簽發，但憑證已過期 12 年。簽發人：建築部門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F8"
+            ],
+            "topics": [
+              "n07_signal",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d70-002",
+          "name": "授權碼.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "授權碼",
+          "body": "授權碼六段分管，我是第三道保險。不要問我是哪一段。\n\n六道保險，沒有一道知道自己是第幾道，這是資安上最美的設計，也是最荒謬的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d70-003",
+          "name": "週五.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五",
+          "body": "我把筆電鎖了。希望回來的時候密碼還記得。\n\n我想像它在我的桌上被打開，輸入，通過，然後一切都回到原來的樣子。想像總是比現實簡單。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d70-004",
+          "name": "密碼.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "密碼",
+          "body": "密碼不要用生日。我用了「Aerae」。\n\n這是我一個月前改的，因為我看著那些小東西，覺得它們比我更需要被記住。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 71,
+      "owner": {
+        "name": "方子瑜",
+        "role": "密碼管理"
+      },
+      "files": [
+        {
+          "id": "d71-001",
+          "name": "短碼全文.log",
+          "type": "log",
+          "date": "第 9,857 天・週五",
+          "title": "短碼全文",
+          "body": "9,843：「收到嗎」。9,850：「我們很好」。9,857：「我們在等你們」。9,864：「門口有燈」。",
+          "clue": {
+            "unlocks": [
+              "F5"
+            ],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "daily_code",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d71-002",
+          "name": "回覆草稿.txt",
+          "type": "note",
+          "date": "第 9,865 天・週六",
+          "title": "回覆草稿",
+          "body": "我寫了回覆：「收到，我們週五過去。」議會說先不要發，要當面說。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "daily_code"
+            ]
+          }
+        },
+        {
+          "id": "d71-003",
+          "name": "保險箱.txt",
+          "type": "mail",
+          "date": "第 9,700 天・週二",
+          "title": "保險箱",
+          "body": "資料室保險箱 0614。保險箱裡的第 3 段授權碼：7。\n\n我把這張紙條折成很小很小，塞進了保險箱最深的一角。希望有一天，有人願意花時間去找。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ],
+            "codeFragment": {
+              "segment": 3,
+              "value": "7"
+            }
+          },
+          "links": [
+            {
+              "deskId": 103,
+              "fileId": "d103-001"
+            }
+          ]
+        },
+        {
+          "id": "d71-004",
+          "name": "字典.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "字典",
+          "body": "我用字典猜了 26 年的密碼。字典說：等。\n\n字典裡沒有答案，但有一個詞很適合：期盼。我把它寫在便條上，貼在螢幕邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ],
+      "lock": {
+        "code": "0731",
+        "hint": "備用電池櫃的密碼（能源與水）"
+      }
+    },
+    {
+      "deskId": 72,
+      "owner": {
+        "name": "杜依婷",
+        "role": "圖書實習"
+      },
+      "files": [
+        {
+          "id": "d72-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,866 天・週日",
+          "title": "實習日記",
+          "body": "我整理了一個抽屜，裡面全是外面的明信片，全都寫著：「回來」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F12"
+            ],
+            "topics": [
+              "n07_signal",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d72-002",
+          "name": "週五的書.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "週五的書",
+          "body": "我要把《如何種植一盆植物》帶出去，種在外面。\n\n我不知道外面有沒有土，也不知道這本書能不能種活。但我想，書先去，總比什麼都沒有好。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "plant",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d72-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，去看雨。\n\n我把請假單寫了兩次，因為第一次寫太多字了。主管說：「簡單一點。」我就簡單了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d72-004",
+          "name": "安靜.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "安靜",
+          "body": "圖書館太安靜，我能聽見自己的心跳。\n\n每次想說話，就會被自己嚇到。於是我學會在安靜裡找東西：翻書的聲音、空調的聲音、小綠的呼吸。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

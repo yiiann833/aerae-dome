@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate story data
+        run: npm run stories:check
+
       - name: Build production bundle
         env:
           VITE_BASE_PATH: "/${{ github.event.repository.name }}/"

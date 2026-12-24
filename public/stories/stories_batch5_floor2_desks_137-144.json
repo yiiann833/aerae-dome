@@ -1,0 +1,635 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "5F2",
+    "lobe": 5,
+    "floor": 2,
+    "deskRange": [
+      137,
+      144
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 137,
+      "owner": {
+        "name": "胡瑞",
+        "role": "國中導師"
+      },
+      "files": [
+        {
+          "id": "d137-001",
+          "name": "班會.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "班會",
+          "body": "班會主題：「如果明天可以去外面，你想做的第一件事」。\n\n最多人寫：站在沒有牆的地方。第二多：抬頭看很久。第三多：找一個人，說謝謝。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d137-002",
+          "name": "家庭聯絡.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "家庭聯絡",
+          "body": "有一位家長打電話來問：「外面是不是真的安全？」\n\n我說：「議會說，可以去看看。」他說：「那就好。」然後沉默了很久才掛電話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d137-003",
+          "name": "黑板.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "黑板",
+          "body": "我擦掉黑板的時候，總會留下一小塊沒擦。像是給明天的人。\n\n孩子們說：「老師，你是不是忘了擦？」我說：「不是，是留給你們的。」他們笑了，卻沒有人動手去擦。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d137-004",
+          "name": "考試.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "考試",
+          "body": "最近的月考，每個班的平均分都下降。學生說：「我們心不在這裡。」我說：「我也是。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "weather_day"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 138,
+      "owner": {
+        "name": "Mei-Ling Ho",
+        "role": "高中國文"
+      },
+      "files": [
+        {
+          "id": "d138-001",
+          "name": "作文.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "作文",
+          "body": "高三作文題：「給外面的一封信」。\n\n有一位學生只寫了一句：「我們在這裡，你們在哪裡？」我給了滿分。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d138-002",
+          "name": "課文.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "課文",
+          "body": "今天教的是一篇古文：「歸去來兮，田園將蕪胡不歸。」\n\n全班靜靜地聽完，沒有人問這句話是什麼意思。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d138-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，帶全班去外面上課。\n\n（議會批：請注意安全。我加：請注意雨。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d138-004",
+          "name": "詩.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "詩",
+          "body": "我最喜歡的一首詩只有兩行：「窗外有一棵樹／我替它取了名字」。學生問，是什麼樹。我說，我也不知道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "outside_light"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 139,
+      "owner": {
+        "name": "Rashid Qureshi",
+        "role": "自然科學"
+      },
+      "files": [
+        {
+          "id": "d139-001",
+          "name": "實驗.txt",
+          "type": "note",
+          "date": "第 9,866 天・週日",
+          "title": "實驗",
+          "body": "今天做「水的循環」實驗，孩子們用玻璃罩做了一個小小的穹頂，把水加熱，水珠凝結、落下。\n\n他們說：「這就是下雨。」我說：「對，這就是我們的世界。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "rain",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d139-002",
+          "name": "種子.txt",
+          "type": "note",
+          "date": "第 9,867 天・週一",
+          "title": "種子",
+          "body": "小綠的種子發芽了三顆。孩子們為它們取名：「北」「風」「光」。\n\n三顆都朝向北邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "plant",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d139-003",
+          "name": "顯微.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "顯微",
+          "body": "顯微鏡下，一片葉子的細胞在呼吸。孩子們問：「老師，它在說話嗎？」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d139-004",
+          "name": "量筒.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "量筒",
+          "body": "最不好看的玻璃器皿，是最誠實的：它只回答你要的。\n\n我曾經用它量過一滴雨水，那一小滴，在量筒的底部，像一顆小小的星星。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 140,
+      "owner": {
+        "name": "潘雅雯",
+        "role": "音樂"
+      },
+      "files": [
+        {
+          "id": "d140-001",
+          "name": "合唱.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "合唱",
+          "body": "天氣日的合唱曲目：只有一首，歌名是〈回來吧〉。\n\n旋律是孩子們自己哼出來的，沒有人教過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "drawing",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d140-002",
+          "name": "樂譜.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "樂譜",
+          "body": "我把〈回來吧〉的譜抄了三份：一份給孩子，一份給我，一份放在北側窗邊的音樂盒裡。\n\n不知道為什麼，我覺得它會被聽見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d140-003",
+          "name": "鋼琴.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鋼琴",
+          "body": "鋼琴的 A 鍵永遠是壞的。我不修，因為那是整間教室最誠實的一個音。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d140-004",
+          "name": "節拍器.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "節拍器",
+          "body": "節拍器的滴答，讓我想起穹頂的心跳。\n\n它每一次的滴答，都像是在問：「還在嗎？」我每一次，都在心裡回答：「還在。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 141,
+      "owner": {
+        "name": "Jorge Castillo",
+        "role": "手工"
+      },
+      "files": [
+        {
+          "id": "d141-001",
+          "name": "折紙.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "折紙",
+          "body": "孩子們折了一千隻紙鶴，每隻翅膀上都寫了一個願望。\n\n我偷看了幾張：「讓門打開」「讓他們進來」「讓雨下」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "north_door",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d141-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "問題",
+          "body": "我問孩子，為什麼要寫「讓他們進來」。\n\n孩子說：「因為我們夢到，門外有很多人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "drawing",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d141-003",
+          "name": "剪刀.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "剪刀",
+          "body": "幼兒園的剪刀都是圓頭的。長大之後，每個人都想要一把尖的。\n\n我給孩子剪刀的時候，總會多說一句：「用它來創造，不要用它來告別。」他們都點頭，但我知道，他們還不懂。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d141-004",
+          "name": "膠水.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "膠水",
+          "body": "膠水乾了之後，會變得透明，就像原本什麼都沒有。\n\n乾透的膠水，把兩張紙牢牢地黏在一起，看不見縫。我想，人與人的連結，大概也是這樣。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 142,
+      "owner": {
+        "name": "鄧淑貞",
+        "role": "保育"
+      },
+      "files": [
+        {
+          "id": "d142-001",
+          "name": "午睡室.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "午睡室",
+          "body": "午睡室的窗簾是遮光的，但孩子們總是偷偷拉開一條縫，看北邊。\n\n有一個孩子說：「那邊有光。」我拉上簾子，那條光卻沒有消失。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "outside_light",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d142-002",
+          "name": "家長.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "家長",
+          "body": "一位母親在接孩子時對我說：「如果我晚一點回來，請你告訴他，媽媽只是去看一下。」\n\n我點頭，沒有回答。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d142-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，全班同進同出，由家長陪同。\n\n請在午睡室的門上，留一盞燈。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d142-004",
+          "name": "搖籃曲.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "搖籃曲",
+          "body": "我最愛唱的搖籃曲，是一首沒有歌詞的曲子。孩子們不需要字，他們只需要有人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 143,
+      "owner": {
+        "name": "Hiroshi Mori",
+        "role": "資訊"
+      },
+      "files": [
+        {
+          "id": "d143-001",
+          "name": "教室電腦.log",
+          "type": "log",
+          "date": "第 9,867 天・週一",
+          "title": "教室電腦",
+          "body": "全校 214 台教室電腦，近三個月，搜尋最多的詞：天空、雨、北門、朋友。\n\n「朋友」這一個，從來沒有出現在歷史紀錄裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d143-002",
+          "name": "程式課.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "程式課",
+          "body": "程式課的題目：「寫一個程式，讓小機器人走出迷宮」。\n\n三十個學生，三十種做法，但終點都在北邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d143-003",
+          "name": "Aera 教學.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "Aera 教學",
+          "body": "今天讓 Aera 們幫忙示範「USB 插拔」的概念。孩子們問：「它們為什麼這麼熟練？」\n\n我說：「因為它們被設計得很小，因為有人需要它們。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d143-004",
+          "name": "鍵盤.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鍵盤",
+          "body": "孩子們打字的聲音，是整棟樓最歡樂的雨。\n\n他們不是在打字，是在敲一首歌。我常常站在教室後面，聽著聽著，就笑了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 144,
+      "owner": {
+        "name": "Beatrice Okoro",
+        "role": "教務"
+      },
+      "files": [
+        {
+          "id": "d144-001",
+          "name": "公告.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "公告",
+          "body": "週五全校停課，由各班導帶領，傍晚走北側路線。\n\n教務備註：請孩子們穿著顏色鮮豔的外套，方便辨認。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d144-002",
+          "name": "點名簿.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:02",
+          "title": "點名簿",
+          "body": "17:30 全校 1,182 人集合完畢。18:02 最後一批學生通過北側走廊。\n\n簽名欄：全體。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d144-003",
+          "name": "校旗.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "校旗",
+          "body": "校旗掛在大廳，是一朵很小的雲。孩子們問：「為什麼不是太陽？」\n\n我說：「因為雲，會帶雨來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d144-004",
+          "name": "鐘聲.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "鐘聲",
+          "body": "學校的鐘聲是 8 響，不知道為什麼，我覺得少了一響。\n\n最後那一響，每次都被風吃掉了。也許，那是留給外面的人，聽的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

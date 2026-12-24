@@ -1,0 +1,647 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "2F3",
+    "lobe": 2,
+    "floor": 3,
+    "deskRange": [
+      49,
+      56
+    ],
+    "status": "draft",
+    "note": "第 3 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 49,
+      "owner": {
+        "name": "Birgit Haugen",
+        "role": "能源・規劃"
+      },
+      "files": [
+        {
+          "id": "d49-001",
+          "name": "百年計畫.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "百年計畫",
+          "body": "能源規劃書的最後一章叫「百年運轉」。\n\n結論：穹頂能源可自給 100 年。第 101 年起，需要外部補給。\n\n我問為什麼寫 100 年，上司說：「因為那是我們願意相信的最長的時間。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F14"
+            ],
+            "topics": [
+              "council",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d49-002",
+          "name": "外部補給.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "外部補給",
+          "body": "N-07 傳來的訊號裡，夾著一張清單：電池、膜、種子、藥草。\n\n標題是：「我們能給你們的」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "daily_code",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d49-003",
+          "name": "回覆.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "回覆",
+          "body": "我寫了一份回覆：「謝謝，我們需要時間。」\n議會沒有批，我就把它放在抽屜裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d49-004",
+          "name": "電池.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "電池",
+          "body": "最小的電池，只有一粒米大，可以讓一隻 Aera 撐半小時。\n\n我把那一粒電池放在手心，輕輕地說：「別讓牠走太遠。」然後我才意識到，我是在跟電池說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 50,
+      "owner": {
+        "name": "Tomasz Nowak",
+        "role": "能源・維護"
+      },
+      "files": [
+        {
+          "id": "d50-001",
+          "name": "配電室巡檢.log",
+          "type": "log",
+          "date": "第 9,862 天・週三",
+          "title": "配電室巡檢",
+          "body": "配電室裡有一個舊木箱，上面刻著：「給後來的人」。\n\n箱子從來沒有被打開，因為鎖是用維修埠的規格做的。我試過用 Type-A 插入，它沒有反應。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F13"
+            ],
+            "topics": [
+              "usb_port",
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d50-002",
+          "name": "想法.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "想法",
+          "body": "也許要「活的」東西才能打開它。\n\n我把這個想法告訴了同事，他說：「你是說 Aera？」我說：「我沒說。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d50-003",
+          "name": "扳手.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "扳手",
+          "body": "扳手有三種大小：大的、小的、不見的。\n\n不見的那一把，永遠是現在需要的那一把。這是我們這一行，最古老的笑話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d50-004",
+          "name": "機油.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "機油",
+          "body": "機油的味道，我很喜歡，像是被人記得的味道。\n\n我父親也是技師，他的手套上永遠有這個味道。每次聞到，我都覺得他還在旁邊，說：「慢慢來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 51,
+      "owner": {
+        "name": "何佩儀",
+        "role": "水・實驗室"
+      },
+      "files": [
+        {
+          "id": "d51-001",
+          "name": "水樣比對.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "水樣比對",
+          "body": "N-07 寄來的水樣，與三號水槽的百年前雨水做比對。\n\n結論：離子組成高度相似。也就是說，外面的天空，一直在下同一種雨。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "outside_water",
+              "rain",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d51-002",
+          "name": "沒告訴議會.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "沒告訴議會",
+          "body": "我沒有把這份報告交給議會。因為我想，如果他們需要，早就會問。\n\n我只把它放在 Aera 的桌上，讓它們自己決定。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_water",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d51-003",
+          "name": "週五.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "週五",
+          "body": "我帶了一個小玻璃瓶，準備裝一點外面的雨。\n\n如果成功，我會把它放在三號水槽旁邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d51-004",
+          "name": "水.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "水",
+          "body": "水沒有顏色、沒有味道，但它記得一切。\n\n實驗室的水龍頭，滴下來的每一滴，我都用顯微鏡看過。它們都不一樣，但都很安靜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 52,
+      "owner": {
+        "name": "Luca Moretti",
+        "role": "能源・安全"
+      },
+      "files": [
+        {
+          "id": "d52-001",
+          "name": "K-9 附則.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "K-9 附則",
+          "body": "K-9 附則第 12 條：「解除密封須在 Aera 協助下完成。」\n\n我問為什麼，沒有人能回答。只有一個老工程師說：「因為小的東西，才不會被忽略。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13",
+              "F14"
+            ],
+            "topics": [
+              "k9",
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d52-002",
+          "name": "演練.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "演練",
+          "body": "天氣日前夕，K-9 的演練腳本被議會要求刪掉了最後一步：「若密封未解除，啟動手動解除程序。」\n\n理由欄寫：避免誤觸發。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11",
+              "F13"
+            ],
+            "topics": [
+              "k9",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d52-003",
+          "name": "鑰匙.txt",
+          "type": "mail",
+          "date": "第 9,500 天・週五",
+          "title": "鑰匙",
+          "body": "六段授權碼，我只有一段，而我不知道是哪一段。\n\n這是設計，不是疏忽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13"
+            ],
+            "topics": [
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d52-004",
+          "name": "警示燈.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "警示燈",
+          "body": "警示燈的紅色，是整座穹頂最少亮起的顏色。\n\n我巡檢的時候，會把每一個紅燈都檢查一遍。它們靜靜地待機著，像一群不想被叫醒的孩子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 53,
+      "owner": {
+        "name": "Aiko Sato",
+        "role": "能源・實習"
+      },
+      "files": [
+        {
+          "id": "d53-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天我看到一隻 Aera 插在配電室裡的維修埠，燈由橘色變成綠色。\n\n前輩說：「牠們很喜歡那個埠，因為那是牠們的『家』。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d53-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問題",
+          "body": "為什麼 Aera 的插頭，剛好跟維修埠一樣？\n\n前輩笑了：「因為有人早就想好了。」\n我問誰。他說：「一個你沒見過的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F8"
+            ],
+            "topics": [
+              "usb_port",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d53-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，去看雨。\n\n主管看了一眼請假單，笑著說：「你終於也想去了。」我才知道，原來大家都在等別人先說。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d53-004",
+          "name": "零食.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "零食",
+          "body": "零食櫃的最後一包餅乾，我們都沒吃，因為留給了小綠。\n\n那一包餅乾，包裝紙都皺了。我把它放在窗台上，讓它看起來像是一個擺設，也像是一個承諾。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 54,
+      "owner": {
+        "name": "Giorgos Papadakis",
+        "role": "水・運維"
+      },
+      "files": [
+        {
+          "id": "d54-001",
+          "name": "北側水箱.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "北側水箱",
+          "body": "北側有一個小水箱，水位每個月會自動下降 1 公分，然後被補回來。\n\n圖紙上沒有這個水箱，但它運轉得比任何水箱都準時。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d54-002",
+          "name": "周師傅說.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "周師傅說",
+          "body": "周師傅說：「那是給門外的人喝的。」\n我笑了。他沒有。\n\n他轉身離開前，把手放在水箱邊，輕輕拍了兩下，像是在跟一個老朋友說再見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d54-003",
+          "name": "水位.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "水位",
+          "body": "水位計的指針，是我每天第一個看的東西。\n\n那根指針總是停在同一個位置，一格都不曾偏離。我對它說：「謝謝你的穩定。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d54-004",
+          "name": "滴水.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "滴水",
+          "body": "滴水聲是水箱房唯一的音樂。\n\n每當我心煩，就坐在水箱旁邊，閉上眼睛，聽那一滴一滴的聲音。它像一個很有耐心的人在數日子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 55,
+      "owner": {
+        "name": "Ngozi Eze",
+        "role": "能源・資料"
+      },
+      "files": [
+        {
+          "id": "d55-001",
+          "name": "最後一筆.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:00",
+          "title": "最後一筆",
+          "body": "本日 20:00 負載歸零，北側外門電路維持 3.3V。\n\n之後的每一天，這個數字都是 3.3V。從未改變。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F11"
+            ],
+            "topics": [
+              "north_door",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d55-002",
+          "name": "備註.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "備註",
+          "body": "我在資料表的最後一欄寫了一行：「如果有人讀到這個，請相信電還在。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "north_door",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d55-003",
+          "name": "表格.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "表格",
+          "body": "表格的格子裡，有的藏著故事，有的藏著人。\n\n我看過上萬個表格，最喜歡的，是那些寫了一半就被放下的。它們看起來，最像人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d55-004",
+          "name": "曲線.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "曲線",
+          "body": "曲線是為了讓人看見時間，我愛它們。\n\n最漂亮的曲線，是一條水平的線。它代表穩定，也代表停滯，也代表某個人的耐心。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 56,
+      "owner": {
+        "name": "Hana Kobayashi",
+        "role": "能源・行政"
+      },
+      "files": [
+        {
+          "id": "d56-001",
+          "name": "議會轉達.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "議會轉達",
+          "body": "議會要求：天氣日當天，所有部門的授權碼保管人，請於 18:00 前把碼存放於各自的保險箱，並在 20:30 返回後取出。\n\n沒有人說為什麼是 20:30。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F13"
+            ],
+            "topics": [
+              "auth_code",
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d56-002",
+          "name": "保險箱.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "保險箱",
+          "body": "我的保險箱，我放了一張紙條：「如果我沒有回來，請交給下一個接任的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F13"
+            ],
+            "topics": [
+              "auth_code",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d56-003",
+          "name": "便當.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "便當",
+          "body": "便當盒是我們全部人的共同語言。\n\n便當盒打開的瞬間，每個人都露出一樣的表情：期待。我想，那是穹頂裡最真實的表情。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d56-004",
+          "name": "咖啡.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "咖啡",
+          "body": "咖啡機裡的水，我們都叫它「回憶」。\n\n有人說，它喝起來像鐵，有人說像時間。我說，它喝起來像一個很久很久以前的下午。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

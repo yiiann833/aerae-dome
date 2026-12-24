@@ -1,0 +1,636 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "5F3",
+    "lobe": 5,
+    "floor": 3,
+    "deskRange": [
+      145,
+      152
+    ],
+    "status": "draft",
+    "note": "第 3 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 145,
+      "owner": {
+        "name": "Josefina Ruiz",
+        "role": "幼教・班導"
+      },
+      "files": [
+        {
+          "id": "d145-001",
+          "name": "小朋友的畫.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "小朋友的畫",
+          "body": "今天的畫畫主題是「我想對門外的人說什麼」。\n\n所有的孩子都畫了同一個東西：一隻很小的手，握著一個很大的插頭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F5"
+            ],
+            "topics": [
+              "drawing",
+              "usb_port",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d145-002",
+          "name": "我問他們.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "我問他們",
+          "body": "我問：「你們怎麼知道這個圖？」\n孩子：「是 Aera 教的。」\n我：「牠們不會說話呀。」\n孩子：「牠們會畫。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "aera_behavior",
+              "drawing",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d145-003",
+          "name": "家長信.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "家長信",
+          "body": "明天請讓孩子穿紅色外套，方便老師辨認。\n\n（我自己也買了一件。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d145-004",
+          "name": "蠟筆.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "蠟筆",
+          "body": "蠟筆的盒子，是整間教室最亮的地方。\n\n孩子們總是把最漂亮的顏色用光，只剩一些灰色和棕色。我說：「沒關係，雨天，就需要這些。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 146,
+      "owner": {
+        "name": "Kwame Asante",
+        "role": "幼教・音樂"
+      },
+      "files": [
+        {
+          "id": "d146-001",
+          "name": "歌.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "歌",
+          "body": "孩子們唱的〈回來吧〉，有一句我沒教過：「燈亮著，門開著，我們在這裡等」。\n\n我問是誰教的，所有的孩子，都指向窗外的北邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F2"
+            ],
+            "topics": [
+              "drawing",
+              "north_door",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d146-002",
+          "name": "錄音.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "錄音",
+          "body": "我把孩子們的歌錄下來，放在窗邊的音響裡，循環播放。\n\n如果有人在牆的另一邊，也許能聽見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d146-003",
+          "name": "鈴鼓.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鈴鼓",
+          "body": "鈴鼓是班上最受歡迎的樂器，因為它永遠比人更大聲。\n\n小朋友敲鈴鼓的時候，整間教室都會跟著晃。我覺得，那才是節奏真正的樣子：大家一起。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d146-004",
+          "name": "口琴.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "口琴",
+          "body": "口琴的聲音，是小時候的雨。\n\n每次吹口琴，總有一個孩子會閉上眼睛，輕輕地說：「好像有人在下雨。」我便繼續吹。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 147,
+      "owner": {
+        "name": "黃子軒",
+        "role": "國小・體育"
+      },
+      "files": [
+        {
+          "id": "d147-001",
+          "name": "賽跑.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "賽跑",
+          "body": "全校賽跑，跑道的終點是北邊的牆。\n\n每個孩子衝過終點線，都會用手摸一下那面牆，然後說：「我到了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d147-002",
+          "name": "哨子.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "哨子",
+          "body": "我把哨子留在桌上了。\n如果有人想吹，請輕輕地，不要把牆吹倒。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d147-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我要跑出去看看，牆的另一邊有多遠。\n\n我穿了最舊的跑鞋，鞋底磨得薄薄的。我想，這雙鞋，一定想知道，沒有牆的地面，是什麼感覺。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d147-004",
+          "name": "鞋.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鞋",
+          "body": "鞋子最重要的是合腳，其次是願意走遠。\n\n我常告訴孩子：「路是用腳量的，不是用眼睛。」他們便低頭看自己的腳，笑得很開心。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "shoes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 148,
+      "owner": {
+        "name": "Annika Berg",
+        "role": "國小・自然"
+      },
+      "files": [
+        {
+          "id": "d148-001",
+          "name": "觀察日記.txt",
+          "type": "note",
+          "date": "第 9,866 天・週日",
+          "title": "觀察日記",
+          "body": "學生的觀察日記：「小綠今天又朝北了。」「小綠昨天也是。」「小綠一直都是。」\n\n我想，小綠有一個我們都不知道的朋友。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "plant",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d148-002",
+          "name": "實驗.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "實驗",
+          "body": "我讓學生把小綠轉成朝南，並用一個小盒子蓋住。\n\n三天後，小綠長出了一片新的葉子，朝北。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "plant",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d148-003",
+          "name": "葉子.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "葉子",
+          "body": "葉子的脈絡，是樹的地圖。\n\n我讓孩子把葉子放在紙下，用鉛筆塗過去，脈絡就一條一條浮現。他們說：「這是樹的手。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d148-004",
+          "name": "種子.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "種子",
+          "body": "種子是最好的承諾：我會長大，請等我。\n\n每次我把種子放進孩子手心，都會說：「等我，我會回來看你。」他們總是一臉認真地點頭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "return_promise"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 149,
+      "owner": {
+        "name": "楊家豪",
+        "role": "國中・數學"
+      },
+      "files": [
+        {
+          "id": "d149-001",
+          "name": "題目.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "題目",
+          "body": "出給學生的題目：「如果一扇門每天被敲三下，持續 26 年，共敲幾下？」\n\n答案：28,470。有一個學生說：「老師，這不是數學題，這是等待。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "knock",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d149-002",
+          "name": "黑板.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "黑板",
+          "body": "我在黑板的角落寫了一個很小的數字：3。\n學生問什麼意思，我說：「是一個暗號。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "knock",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d149-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假。\n我想用腳量一次，從大廳到北門，到底有多遠。\n\n我準備了一個計步器，掛在褲袋裡。我想知道，這 3.2 公里，是不是真的像數字那麼長。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d149-004",
+          "name": "算盤.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "算盤",
+          "body": "算盤的聲音，像是一場很小的雨。\n\n我已經很久沒有用過真正的算盤了，但我留著它。因為每次撥一顆珠，都像是在數：「還有多少天。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 150,
+      "owner": {
+        "name": "Marguerite Laurent",
+        "role": "高中・歷史"
+      },
+      "files": [
+        {
+          "id": "d150-001",
+          "name": "課本.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "課本",
+          "body": "歷史課本最後一章只有一頁，標題是：「未完成」。\n\n學生問：「老師，這頁寫什麼？」我說：「等你們寫。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d150-002",
+          "name": "討論.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "討論",
+          "body": "班上的討論題：「如果有一天，我們可以出去了，第一件事做什麼？」\n\n最多人寫的是：「找一個人，說我們還在。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d150-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，今天的歷史，是我們自己寫的。\n\n我把那份寫了一半的歷史講義留在桌上，最後一行寫著：「請繼續。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F3"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d150-004",
+          "name": "年表.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "年表",
+          "body": "年表的最後一格，我用鉛筆寫了一個日期：第 9,871 天。\n\n我用鉛筆寫，因為我怕太確定。如果日期錯了，可以擦掉，重寫。歷史，本來就不該是不能改的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 151,
+      "owner": {
+        "name": "Vivian Chow",
+        "role": "教育・輔導"
+      },
+      "files": [
+        {
+          "id": "d151-001",
+          "name": "學生說.txt",
+          "type": "note",
+          "date": "第 9,867 天・週一",
+          "title": "學生說",
+          "body": "一位學生說：「我不怕出去，我怕出去之後，沒有人認得我。」\n\n我說：「會有人認得你。因為你每天都在被等。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d151-002",
+          "name": "家長.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "家長",
+          "body": "一位家長說：「我小時候在外面生活過，我記得的不多，但我記得風。」\n\n她說完就笑了，眼睛亮亮的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "wind",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d151-003",
+          "name": "諮商室.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "諮商室",
+          "body": "諮商室的沙發，是整間學校最安靜的座位。\n\n很多人說，坐在那張沙發上，會不自覺地說真話。我想，那是因為它很軟，也很會聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d151-004",
+          "name": "傾聽.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "傾聽",
+          "body": "傾聽的難處在於：不要回答。\n\n我學會的最重要一件事是：眼睛看著對方，不要急著填滿沉默。有時候，沉默本身，就是答案。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 152,
+      "owner": {
+        "name": "Samir Khoury",
+        "role": "教育・行政"
+      },
+      "files": [
+        {
+          "id": "d152-001",
+          "name": "議會公文.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "議會公文",
+          "body": "「天氣日期間，各校不得公開說明活動目的，以免造成不必要的期待。」\n\n我回：「孩子們比我們更懂期待。」\n議會沒有回。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d152-002",
+          "name": "名單.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "名單",
+          "body": "全校名單：1,182 人。外出名單：1,182 人。留守名單：0。\n\n我把這張表放在最上面，讓它一眼就能被看見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d152-003",
+          "name": "鈴.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鈴",
+          "body": "學校的鐘，每天敲 8 聲，我喜歡第 8 聲，因為它最輕。\n\n每一次敲第 8 聲，我都會停一下，看它慢慢消失在走廊裡。那時，整所學校，都安靜了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d152-004",
+          "name": "公文.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "公文",
+          "body": "公文最後一行總是：「請查照。」我希望有人真的去看了。\n\n我寫過上千份公文，最難寫的一份，是這份：「請准予全員出遊。」我寫得很慢，因為我想讓它，聽起來像是一個願望。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

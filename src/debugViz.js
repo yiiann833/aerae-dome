@@ -407,13 +407,13 @@ export function createDebugVisualizations(scene, { onJumpTopDown, onClearHeatmap
     {
       selectedDeskRecord = null,
       showHeatmap = false,
-      showSelectedPath = true,
+      showSelectedPath = false,
       displayScale = 8.0,
       getFairyDisplayPos = null,
     } = {}
   ) {
-    // 0. 選取桌機高亮框更新
-    if (selectedDeskRecord && selectedDeskRecord.position) {
+    // 0. 選取桌機高亮框更新（納入「顯示除錯線」開關，預設關閉）
+    if (showSelectedPath && selectedDeskRecord && selectedDeskRecord.position) {
       deskSelGroup.visible = true;
       deskSelGroup.position.set(
         selectedDeskRecord.position.x,

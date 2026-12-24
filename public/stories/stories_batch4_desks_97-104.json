@@ -1,0 +1,641 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": 4,
+    "lobe": 4,
+    "floor": 1,
+    "deskRange": [
+      97,
+      104
+    ],
+    "status": "draft",
+    "note": "第 9,871 天為週五。clue 欄位定義同批次 1；codeFragment 為授權碼段。desk.lock 表示需先輸入密碼才能閱讀。"
+  },
+  "desks": [
+    {
+      "deskId": 97,
+      "owner": {
+        "name": "沈雅筑",
+        "role": "護理長"
+      },
+      "files": [
+        {
+          "id": "d97-001",
+          "name": "出行名單.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "出行名單",
+          "body": "週五全員出發。老人、孕婦、有小孩的，都排在最前面。我們帶了輕便的毯子、水和繃帶。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d97-002",
+          "name": "衛教.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "衛教",
+          "body": "外面的空氣若有不適，立刻回到門內。我們已經準備好兩百個口罩，沒有人想用。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d97-003",
+          "name": "留給值班的人.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 14:50",
+          "title": "留給值班的人",
+          "body": "請照顧好桌上的燈與植物。如果有人在晚上敲門，請告訴他們：我們也在等。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d97-004",
+          "name": "夜班.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "夜班",
+          "body": "夜班護理師的口頭禪：「夜晚還很長。」\n\n她說這句話的時候，通常是凌晨三點，手上端著冷掉的茶。我們就繼續站著，等天亮。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 98,
+      "owner": {
+        "name": "Marco Bianchi",
+        "role": "營養師"
+      },
+      "files": [
+        {
+          "id": "d98-001",
+          "name": "週五餐點.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "週五餐點",
+          "body": "週五晚餐訂了三百份便當，預計 21:00 送達。送餐單上寫「請放在大廳」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d98-002",
+          "name": "蔬菜.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "蔬菜",
+          "body": "穹頂裡的蔬菜都是水耕。我想知道，真正的土壤是什麼味道。\n\n我們有最精準的營養配方，但沒有人知道真正的泥土會給蔬菜什麼味道。我猜，比較不乾淨，比較好吃。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d98-003",
+          "name": "過敏登記.log",
+          "type": "log",
+          "date": "第 9,868 天・週二",
+          "title": "過敏登記",
+          "body": "週五登記：外出者有三人對花粉過敏，已備藥。我們也不知道外面有沒有花。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d98-004",
+          "name": "糖.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "糖",
+          "body": "糖在水箱裡，不在咖啡裡。\n\n周師傅堅持他沒有加，我堅持我沒有加。最後我們決定，一定是小綠做的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 99,
+      "owner": {
+        "name": "吳大偉",
+        "role": "廚師"
+      },
+      "files": [
+        {
+          "id": "d99-001",
+          "name": "最後一鍋.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 15:20",
+          "title": "最後一鍋",
+          "body": "最後一鍋湯燉在爐上，小火。我會在回來時把它端出來。\n\n爐上的火我調到最小，像在跟它說悄悄話。我想，等大家回來的時候，湯應該剛好入味。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d99-002",
+          "name": "外面的味道.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "外面的味道",
+          "body": "聽說下雨前會有一種味道。我想知道它像什麼菜。\n\n有人說是泥土的味道，有人說像金屬，我都想試試。也許第一道新菜，就叫「下雨前」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "rain",
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d99-003",
+          "name": "請 Aera 看火.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "請 Aera 看火",
+          "body": "如果你是 Aera：不要靠近爐子。請不要。\n\nAera 太小，被熱氣一吹就飄起來。我把這張紙貼在爐子邊，但我知道它們看不懂字，只看得懂我的臉色。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d99-004",
+          "name": "鹽.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "鹽",
+          "body": "鹽是整座穹頂最誠實的調味。\n\n糖會騙人，辣會騙人，只有鹽不會。你放多少，它就是多少，這點我很欽佩。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 100,
+      "owner": {
+        "name": "李宥真",
+        "role": "藥師"
+      },
+      "files": [
+        {
+          "id": "d100-001",
+          "name": "藥品清點.log",
+          "type": "log",
+          "date": "第 9,868 天・週二",
+          "title": "藥品清點",
+          "body": "為週五備藥：止痛、退燒、抗過敏。庫存都不夠，因為我們不知道需要什麼。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d100-002",
+          "name": "北側藥櫃.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "北側藥櫃",
+          "body": "北側走廊的藥櫃，一直被人有規律地補貨，補貨人不明。\n\n每次經過，櫃子都剛補好，上面還有一點點溫度。我問過所有同事，沒有人承認。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d100-003",
+          "name": "外面的藥草.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "外面的藥草",
+          "body": "N-07 的包裹裡夾帶一小袋乾燥草葉，包裝是手寫的。我放在抽屜裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_warmth"
+            ]
+          }
+        },
+        {
+          "id": "d100-004",
+          "name": "說明書.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "說明書",
+          "body": "所有說明書都寫「請遵醫囑」。醫囑如果不見了呢？\n\n我們都習慣了依賴別人的判斷。如果沒有醫囑，我們還能相信自己的手嗎？",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 101,
+      "owner": {
+        "name": "Ahmad Karimi",
+        "role": "檢驗"
+      },
+      "files": [
+        {
+          "id": "d101-001",
+          "name": "空氣樣本.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "空氣樣本",
+          "body": "N-07 寄來的空氣樣本由真空管封裝，成分：氧 21%，氮 78%，其他微量。人可以呼吸。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d101-002",
+          "name": "土壤樣本.log",
+          "type": "log",
+          "date": "第 9,861 天・週二",
+          "title": "土壤樣本",
+          "body": "土壤含菌群、真菌、細小根系。這是活的。\n\n我把土壤放在顯微鏡下看了很久，上面有一條細細的絲，像是在伸懶腰。它是活著的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "outside_light",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d101-003",
+          "name": "報告.txt",
+          "type": "note",
+          "date": "第 9,864 天・週五",
+          "title": "報告",
+          "body": "報告已送交議會，回覆：謝謝，暫時不公開。\n\n回覆是用印章蓋的，紅色的。我對著那個印章看了很久，那顏色像乾掉的血，也像剛開的花。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d101-004",
+          "name": "顯微鏡.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "顯微鏡",
+          "body": "顯微鏡下的世界比窗外大。\n\n如果你把目鏡調到最大，會看見一個沒有人知道的世界。我常常這樣，直到眼睛酸。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 102,
+      "owner": {
+        "name": "陳靜",
+        "role": "心理諮商"
+      },
+      "files": [
+        {
+          "id": "d102-001",
+          "name": "關於穹頂.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "關於穹頂",
+          "body": "許多人說，穹頂是安全，其實是等待。我們都在等一個理由。\n\n我曾經勸一位病人：安全是好事。他回我：「可是我們已經安全太久了。」我沒有再說下去。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d102-002",
+          "name": "議會之前.txt",
+          "type": "note",
+          "date": "第 9,866 天・週日",
+          "title": "議會之前",
+          "body": "聽說議會開了三個月的會，決定要說真話。最難的一句是：「我們可以出去了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d102-003",
+          "name": "給自己.txt",
+          "type": "diary",
+          "date": "第 9,870 天・週四",
+          "title": "給自己",
+          "body": "明天不諮商，明天我要走路。\n\n我把今天的所有預約都取消了，包括我自己。明天的我，只想用走路回答所有問題。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d102-004",
+          "name": "桌上的 Aera.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "桌上的 Aera",
+          "body": "一隻 Aera 站在鍵盤上看我寫。它不評論，這是它最好的地方。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "aera_behavior",
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 103,
+      "owner": {
+        "name": "沈若水",
+        "role": "院長"
+      },
+      "files": [
+        {
+          "id": "d103-001",
+          "name": "北牆感測器（自動）.log",
+          "type": "log",
+          "date": "第 9,872 天・週六",
+          "title": "北牆感測器（自動）",
+          "body": "第 9,872 天 18:05　北牆振動：3 次。\n第 9,873 天 18:05　北牆振動：3 次。\n……（逐日記錄，共 36,499 筆）……\n第 46,370 天 18:05　北牆振動：3 次。",
+          "clue": {
+            "unlocks": [
+              "F12"
+            ],
+            "supports": [],
+            "topics": [
+              "knock",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d103-002",
+          "name": "感測器安裝.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "感測器安裝",
+          "body": "為了監測北側牆體裂縫，在牆內安裝了振動感測器，自動紀錄，不需要人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F12"
+            ],
+            "topics": [
+              "north_door",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d103-003",
+          "name": "藥櫃.txt",
+          "type": "mail",
+          "date": "第 9,700 天・週二",
+          "title": "藥櫃",
+          "body": "藥櫃密碼 0525。藥櫃夾層裡的第 4 段授權碼：2。\n\n我把這張字條夾在藥櫃的標籤後面，只有很用力地撕開才找得到。我希望撕開它的人，是需要它的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ],
+            "codeFragment": {
+              "segment": 4,
+              "value": "2"
+            }
+          },
+          "links": [
+            {
+              "deskId": 132,
+              "fileId": "d132-001"
+            }
+          ]
+        },
+        {
+          "id": "d103-004",
+          "name": "院長的話.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "院長的話",
+          "body": "醫院最重要的規矩：有人敲門，就開門。\n\n這條規矩寫在我第一天上班的牆上。我後來才明白，它不是在說醫院，是在說人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "knock"
+            ]
+          }
+        }
+      ],
+      "lock": {
+        "code": "0614",
+        "hint": "資料室保險箱的密碼（資料與圖書）"
+      }
+    },
+    {
+      "deskId": 104,
+      "owner": {
+        "name": "簡志豪",
+        "role": "護理實習"
+      },
+      "files": [
+        {
+          "id": "d104-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天值北側走廊的班，聽見像有人在牆的另一邊走路，很慢。護理長說：「聽到就算了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F12"
+            ],
+            "topics": [
+              "north_door",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d104-002",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假。我想看雨，也想看護理長的鞋會不會濕。\n\n護理長說，我可以去，只要鞋子乾淨地回來。我說，我盡量不要做不可能的承諾。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d104-003",
+          "name": "帶什麼.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "帶什麼",
+          "body": "手電筒、乾毛巾、一張自己的照片。為什麼是照片？護理長說：「萬一要認人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d104-004",
+          "name": "餅乾.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "餅乾",
+          "body": "餅乾的最後一塊永遠是小綠的。\n\n我們每個人都會偷偷留一塊給小綠，雖然它從來不吃。這大概就是所謂的儀式。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

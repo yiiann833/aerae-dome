@@ -1,0 +1,644 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "5F4",
+    "lobe": 5,
+    "floor": 4,
+    "deskRange": [
+      153,
+      160
+    ],
+    "status": "draft",
+    "note": "第 4 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 153,
+      "owner": {
+        "name": "陳老校長",
+        "role": "教育處・總校長"
+      },
+      "files": [
+        {
+          "id": "d153-001",
+          "name": "我的演講.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "我的演講",
+          "body": "天氣日前夕，我對全體師生說了一段話：\n\n「世界很大，我們只看過它的一小部分。今天，我們要看另一部分。如果你害怕，請牽著旁邊的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d153-002",
+          "name": "我沒說的.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我沒說的",
+          "body": "我沒有說的是：我自己，也很害怕。\n\n但我是校長，我不能害怕。所以我把這份害怕，寫在了這裡，放進抽屜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d153-003",
+          "name": "給孩子們.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "給孩子們",
+          "body": "親愛的孩子們：\n\n外面的天空，比你們畫的更大。\n外面的風，比你們想像的更輕。\n外面的人，一定會喜歡你們。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_light",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d153-004",
+          "name": "黑板.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "黑板",
+          "body": "黑板擦得越乾淨，下一句話越重要。\n\n所以我每天都會留一句話在黑板上，等明天的人，用自己的字，把它擦掉，或者續寫。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 154,
+      "owner": {
+        "name": "Lakshmi Iyer",
+        "role": "教育處・課程總監"
+      },
+      "files": [
+        {
+          "id": "d154-001",
+          "name": "課程設計.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "課程設計",
+          "body": "穹頂課程設計的第一原則：教孩子，如何在有限的空間裡，想像無限。\n\n最後一章，是我加的：「如何走出去」。\n\n沒有課文，只有一張空白頁。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "drawing",
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d154-002",
+          "name": "空白頁.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "空白頁",
+          "body": "空白頁上，有人寫了一句：「老師，我不知道怎麼寫，但我知道，我想去。」\n\n我沒有擦掉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "drawing",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d154-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，所有課程暫停。\n本週作業：回來之後，寫一篇作文，題目是「外面」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F9"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d154-004",
+          "name": "課本.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "課本",
+          "body": "課本最舊的一頁，是被翻最多次的。\n\n那一頁印著一張很舊的世界地圖，被孩子們用鉛筆圈了好多個點。我問為什麼，他們說：「我們想去的地方。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 155,
+      "owner": {
+        "name": "Oluwaseun Adebayo",
+        "role": "教育處・學務長"
+      },
+      "files": [
+        {
+          "id": "d155-001",
+          "name": "全校人數.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:55",
+          "title": "全校人數",
+          "body": "17:30 全校 1,182 人，全部到齊。\n17:55 隊伍整理完畢。\n18:00 出發。\n\n我在最後一排，看著 1,182 個背影，慢慢往北走。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d155-002",
+          "name": "我回頭.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 18:03",
+          "title": "我回頭",
+          "body": "走到轉角的時候，我回頭看了一眼學校。\n\n所有的燈都亮著，像一個很大的燈籠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F1"
+            ],
+            "topics": [
+              "lights_left",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d155-003",
+          "name": "點名.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "點名",
+          "body": "點名是一種儀式：我們一個一個，確認彼此還在。\n\n我每天都會念名字，念到最後一個，總會多停一秒。像是在說：「我知道，你也在。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d155-004",
+          "name": "隊伍.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "隊伍",
+          "body": "隊伍的最後一個人，永遠是最需要被等的。\n\n所以我總是站在隊伍最後。不是因為我想最後，是因為我想讓最後的人，知道：有人在等你。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 156,
+      "owner": {
+        "name": "Jing Wei",
+        "role": "教育處・兒童心理"
+      },
+      "files": [
+        {
+          "id": "d156-001",
+          "name": "孩子們的夢.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "孩子們的夢",
+          "body": "最近一個月，有 37 位孩子描述了同一個夢：\n\n一扇很高的門，門的另一邊，有人在笑，在敲，在說：「你們來了嗎？」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "drawing",
+              "north_door",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d156-002",
+          "name": "我的解釋.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我的解釋",
+          "body": "我的解釋是：孩子們感覺到了。\n\n也許不是夢，而是一種更古老的、屬於人的直覺。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d156-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我想當一次，被孩子們帶路的人。\n\n我準備了一條很長的彩帶，一頭綁在我手上，一頭交給一個孩子。我說：「你帶我走，我不會放手。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d156-004",
+          "name": "玩具.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "玩具",
+          "body": "玩具最誠實，它不假裝長大。\n\n我最愛的玩具，是一個缺了一隻眼睛的小熊。孩子們說：「它只是看世界的方式，跟我們不一樣。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 157,
+      "owner": {
+        "name": "Ricardo Silva",
+        "role": "教育處・美術總監"
+      },
+      "files": [
+        {
+          "id": "d157-001",
+          "name": "全校壁畫.jpg",
+          "type": "photo",
+          "date": "第 9,868 天・週二",
+          "title": "全校壁畫",
+          "body": "（照片說明）大廳的壁畫完成了：一座半圓的穹頂，北邊有一扇小小的門，門外站著無數個人，每個人都舉著一盞小燈。\n\n壁畫沒有簽名。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "drawing",
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d157-002",
+          "name": "我畫了很久.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "我畫了很久",
+          "body": "我畫這幅畫畫了三個月。\n\n每次畫到門，手就會自己停下來。我想，它是在等我真正看見那扇門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "drawing",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d157-003",
+          "name": "顏料.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "顏料",
+          "body": "顏料最美的時刻，是它還沒乾的時候。\n\n我習慣在顏料還濕的時候，用手指輕輕碰一下。留下一個指紋，像是在畫上簽名，又像是在說：「我來過。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d157-004",
+          "name": "畫筆.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "畫筆",
+          "body": "畫筆是我最老的朋友，它的毛，我都叫得出名字。\n\n畫筆有一支，毛已經禿了，但我捨不得換。它畫出來的線，帶著一點抖，卻特別有生命。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 158,
+      "owner": {
+        "name": "Yasmin Al-Amin",
+        "role": "教育處・圖書主任"
+      },
+      "files": [
+        {
+          "id": "d158-001",
+          "name": "孩子的信.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "孩子的信",
+          "body": "孩子們寫給外面的信，我收了 1,182 封。\n\n每一封都不一樣，但最後一句，都是：「謝謝你們一直在。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d158-002",
+          "name": "我把它們.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我把它們",
+          "body": "我把它們放在一個小木箱裡，用綠色的緞帶綁起來。\n\n計畫是：天氣日當晚，一起帶去北門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "weather_day",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d158-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我要親手把這些信，交給外面的人。\n\n我把孩子們的信，一封一封疊好，用手帕包住。我說：「你們要乖，你們要去見很重要的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d158-004",
+          "name": "緞帶.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "緞帶",
+          "body": "緞帶是一種很輕的承諾。\n\n我常常拿一條緞帶，繫在孩子的手腕上，再說：「這是我們的暗號。」他們總是笑得很開心。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 159,
+      "owner": {
+        "name": "Tobias Lindqvist",
+        "role": "教育處・體育總監"
+      },
+      "files": [
+        {
+          "id": "d159-001",
+          "name": "最後的運動會.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "最後的運動會",
+          "body": "最後一次運動會的主題，是「走遠一點」。\n\n每個班級，必須在 40 分鐘內，走到北側步道的盡頭，再走回來。\n\n全校 100% 完成。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "route_north",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d159-002",
+          "name": "我發現.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我發現",
+          "body": "我發現，孩子們每一次都會多走一步，在北門前停一下。\n\n像是在說：「我先來看看。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F9"
+            ],
+            "topics": [
+              "north_door",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d159-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我會和孩子們一起，走過那一步。\n\n我把哨子掛在脖子上，卻不打算吹。我想，這一次，讓孩子們自己決定，什麼時候停，什麼時候走。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d159-004",
+          "name": "終點線.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "終點線",
+          "body": "終點線畫在地上，但它真正的位置，是在每個孩子心裡。\n\n每個孩子到達終點時，都會回頭看一眼起點。我想，這才是他們真正學到的事：走遠了，還能回頭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 160,
+      "owner": {
+        "name": "Margit Szabo",
+        "role": "教育處・秘書"
+      },
+      "files": [
+        {
+          "id": "d160-001",
+          "name": "給 Aera.txt",
+          "type": "mail",
+          "date": "第 9,871 天・週五 17:20",
+          "title": "給 Aera",
+          "body": "親愛的 Aera：\n\n今天，我們全校都去看雨了。\n如果你在教室裡看到這封信，請替我們看好小綠，澆水請不要太多。\n\n我們很快回來。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F14"
+            ],
+            "topics": [
+              "aera_behavior",
+              "return_promise",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d160-002",
+          "name": "信紙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "信紙",
+          "body": "信紙最怕的是被折得太小，那樣，字會沒有地方呼吸。\n\n我習慣把信紙折成三折，剛好放進信封。但今天，我把它攤開，讓每一行字，都有足夠的空間。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d160-003",
+          "name": "印泥.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "印泥",
+          "body": "印泥是紅色的，是最溫暖的承諾。\n\n我蓋章的時候，總會停一下，看紅色一點一點滲進紙裡，像是一個承諾，正在慢慢生根。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d160-004",
+          "name": "窗.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "窗",
+          "body": "窗最美的時候，是外面有光。\n\n我辦公室的窗，朝北。每天傍晚，我都會看它一眼，彷彿在等待某個光，慢慢浮現。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "outside_light"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

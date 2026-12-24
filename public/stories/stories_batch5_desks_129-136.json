@@ -1,0 +1,658 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": 5,
+    "lobe": 5,
+    "floor": 1,
+    "deskRange": [
+      129,
+      136
+    ],
+    "status": "draft",
+    "note": "第 9,871 天為週五。clue 欄位定義同批次 1；codeFragment 為授權碼段。desk.lock 表示需先輸入密碼才能閱讀。"
+  },
+  "desks": [
+    {
+      "deskId": 129,
+      "owner": {
+        "name": "鍾國榮",
+        "role": "班導"
+      },
+      "files": [
+        {
+          "id": "d129-001",
+          "name": "聯絡簿.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "聯絡簿",
+          "body": "請家長簽名：週五學生在傍晚與家人一起行動，請穿好走的鞋。請不要帶雨傘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "id": "d129-002",
+          "name": "作文題目.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "作文題目",
+          "body": "明天作文題目：「我想在雨裡做什麼」。有一個孩子寫：「張開嘴。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "rain",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d129-003",
+          "name": "午睡.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "午睡",
+          "body": "孩子們午睡時，Aera 會排成一排站在窗邊。老師也想睡。\n\n牠們不吵，也不亂飛，只是站著，面向北邊。我曾經問孩子，它們在看什麼，孩子說：「在等。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d129-004",
+          "name": "小綠.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "小綠",
+          "body": "小綠今天被借去教室。孩子說它在轉頭看北邊。\n\n我把它搬回原位，過了一節課它又轉過去。孩子們覺得很好笑，我覺得有點冷。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "plant",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 130,
+      "owner": {
+        "name": "Lucia Fernandez",
+        "role": "幼兒教師"
+      },
+      "files": [
+        {
+          "id": "d130-001",
+          "name": "畫畫課.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "畫畫課",
+          "body": "畫畫課主題是「外面」。三十個孩子畫的都是：藍的天、很多顏色的地、人走路。沒有人看過，為什麼都一樣？",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "outside_light",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d130-002",
+          "name": "歌.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "歌",
+          "body": "孩子們學了一首新歌，歌詞是：「門外有人，門外有人，等我們進去。」我不知道是誰教的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F12",
+              "F5"
+            ],
+            "topics": [
+              "knock",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d130-003",
+          "name": "家長信.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "家長信",
+          "body": "請讓孩子今晚早點睡，明天要走很多路。\n\n我知道孩子們根本睡不著，但還是這樣寫了。這大概是大人最後的習慣。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d130-004",
+          "name": "午餐.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "午餐",
+          "body": "午餐的蘋果是整座穹頂最甜的。\n\n我們偷偷把最甜的留給小朋友，其他人都在假裝不知道。這是穹頂裡最溫柔的謊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 131,
+      "owner": {
+        "name": "范思齊",
+        "role": "美術"
+      },
+      "files": [
+        {
+          "id": "d131-001",
+          "name": "孩子的畫（一）.jpg",
+          "type": "photo",
+          "date": "第 9,868 天・週二",
+          "title": "孩子的畫（一）",
+          "body": "（照片說明）一張蠟筆畫：一座半圓形的房子，旁邊有一扇小門，門外站著一個很大的人，揮著手。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F12"
+            ],
+            "topics": [
+              "drawing",
+              "north_door",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d131-002",
+          "name": "孩子的畫（二）.jpg",
+          "type": "photo",
+          "date": "第 9,868 天・週二",
+          "title": "孩子的畫（二）",
+          "body": "（照片說明）一張畫：一隻小小的 Aera，插著一個很大的插頭，旁邊寫「開門」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "drawing",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d131-003",
+          "name": "老師的話.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "老師的話",
+          "body": "這些畫我不能解釋。孩子們只說：「我們在夢裡見過。」\n\n我只能把畫貼在牆上，讓它們自己說話。偶爾有家長站在牆前面很久，眼眶紅紅的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d131-004",
+          "name": "顏料.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "顏料",
+          "body": "孩子們最愛的顏色是黃色，因為太陽是黃的。他們沒看過太陽。\n\n我給了他們一支橘色的蠟筆，他們把它畫成了太陽。我什麼都沒說。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 132,
+      "owner": {
+        "name": "柯曉梅",
+        "role": "校長"
+      },
+      "files": [
+        {
+          "id": "d132-001",
+          "name": "議會決議第 41 號（密件）.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "議會決議第 41 號（密件）",
+          "body": "天氣日為「全員出門看看」，由北側維修門通行，晚間 20:30 前返回。通行完畢，由第一屋營運處負責確認門狀態。",
+          "clue": {
+            "unlocks": [
+              "F9"
+            ],
+            "supports": [
+              "F8",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d132-002",
+          "name": "關門時間.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "關門時間",
+          "body": "門預定 20:15 前再開一次，讓最後一批人返回。如果換氣口關閉在 20:00，那我們要走快一點。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "vents",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d132-003",
+          "name": "校長室的鑰匙.txt",
+          "type": "mail",
+          "date": "第 9,700 天・週二",
+          "title": "校長室的鑰匙",
+          "body": "授權碼第 5 段：9。請放在校長室，不要放在桌面。\n\n我把這張紙放在校長室的抽屜最深處，上面壓著一本字典。字典的第一頁寫著：等待。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ],
+            "codeFragment": {
+              "segment": 5,
+              "value": "9"
+            }
+          }
+        },
+        {
+          "id": "d132-004",
+          "name": "校歌.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "校歌",
+          "body": "學校的校歌只有一句：「我們會再見面。」\n\n小朋友們每天早上唱，下午唱，睡前還唱。他們不懂這句話的重量，但每個大人聽了都想哭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "return_promise"
+            ]
+          }
+        }
+      ],
+      "lock": {
+        "code": "0525",
+        "hint": "藥櫃的密碼（醫療與食物）"
+      }
+    },
+    {
+      "deskId": 133,
+      "owner": {
+        "name": "Tom Whitfield",
+        "role": "體育"
+      },
+      "files": [
+        {
+          "id": "d133-001",
+          "name": "跑步.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "跑步",
+          "body": "週五我要跑一次真正的戶外。學生問：「要跑多遠？」我說：「到沒有牆為止。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d133-002",
+          "name": "鞋.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "鞋",
+          "body": "全校鞋子都洗過了。有一個孩子說：「要留一點泥巴。」\n\n洗得太乾淨的鞋，走起路來沒有聲音。我們需要讓它有一點聲音，才像是真的在走。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "shoes",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d133-003",
+          "name": "路線測試.log",
+          "type": "log",
+          "date": "第 9,870 天・週四",
+          "title": "路線測試",
+          "body": "用計時器測量：從大廳到北側步道 43 分鐘，北側維修門前 47 分鐘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F7"
+            ],
+            "topics": [
+              "route_north",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d133-004",
+          "name": "球.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "球",
+          "body": "籃球框在北邊，球總是滾向北邊。\n\n我試過把球放在中場，它還是慢慢滾向北邊。我沒有告訴學生，我已經跟它說了好幾次抱歉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 134,
+      "owner": {
+        "name": "賴宛君",
+        "role": "學校圖書"
+      },
+      "files": [
+        {
+          "id": "d134-001",
+          "name": "故事時間.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "故事時間",
+          "body": "故事時間選了《北方的門》，孩子們都聽懂了，只有我沒有。\n\n孩子們笑著說：「老師，那是我們的門。」我聽得很清楚，但我不知道他們是怎麼知道的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d134-002",
+          "name": "信.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "信",
+          "body": "孩子們寫給外面的信，內容都一樣：「我們在這裡。」\n\n每個孩子都自己寫，沒有互相看。我問他們為什麼，他們說：「因為這是實話。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d134-003",
+          "name": "請維修.txt",
+          "type": "mail",
+          "date": "第 9,500 天・週五",
+          "title": "請維修",
+          "body": "圖書室的北窗有一點冷風，其實不該有。\n\n冷風是從牆縫裡吹出來的，帶著一點植物的味道。我記得穹頂裡沒有任何植物會有那種味道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "wind"
+            ]
+          }
+        },
+        {
+          "id": "d134-004",
+          "name": "書籤.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "書籤",
+          "body": "書籤是葉子做的，葉子是小綠的。（小綠不介意。）\n\n葉子乾掉之後會變成淡淡的黃色，孩子們說像小太陽。我把它夾進書裡，就是一頁新的太陽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 135,
+      "owner": {
+        "name": "孫兆廷",
+        "role": "輔導老師"
+      },
+      "files": [
+        {
+          "id": "d135-001",
+          "name": "孩子的問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "孩子的問題",
+          "body": "孩子問：「外面的人，為什麼不來找我們？」我答不出來。\n\n我說：「可能他們也在等我們。」孩子點點頭，好像聽懂了，又好像更不懂了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F12"
+            ],
+            "topics": [
+              "knock",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d135-002",
+          "name": "孩子的回答.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "孩子的回答",
+          "body": "孩子又說：「也許他們來過，只是我們沒聽見。」我把這句話寫在黑板上，擦了三次沒擦掉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F12"
+            ],
+            "topics": [
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d135-003",
+          "name": "給家長.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "給家長",
+          "body": "明天不是考試。是看世界。\n\n我知道這句話寫在家長聯絡簿上很怪，但我想不到別的說法。看世界，本來就不是考試。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d135-004",
+          "name": "手工.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "手工",
+          "body": "手工課做了一千隻紙鶴，放在北側窗邊。\n\n一千隻紙鶴，每隻都面朝北窗。我沒有叫他們這樣放，他們自己選的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 136,
+      "owner": {
+        "name": "潘玉琳",
+        "role": "小學班導"
+      },
+      "files": [
+        {
+          "id": "d136-001",
+          "name": "點名.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "點名",
+          "body": "週五點名：全員到齊。我把名單貼在門上，萬一有人晚回，才知道誰沒回。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d136-002",
+          "name": "歌詞.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "歌詞",
+          "body": "孩子們每天放學哼的歌，旋律我認得，是「回來吧」的變奏。誰教的？沒有人承認。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F12"
+            ],
+            "topics": [
+              "knock",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d136-003",
+          "name": "班級小物.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "班級小物",
+          "body": "班級的角落有一盆小小的「小綠二號」，是小綠的分株。\n\n孩子們輪流幫它澆水，每次都說謝謝。我不知道植物會不會聽，但我想它會。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d136-004",
+          "name": "老 Aera.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "老 Aera",
+          "body": "班上的 Aera 老了，翅膀變得很慢。孩子們輪流幫它擦。\n\n孩子們把擦布分成很多小塊，一人一小塊，輕輕的，像在摸一個很小很小的老人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

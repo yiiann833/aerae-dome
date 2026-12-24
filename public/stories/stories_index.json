@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "facts": "stories/facts.json",
+  "batches": [
+    "stories/stories_batch1_desks_1-8.json",
+    "stories/stories_batch1_floor2_desks_9-16.json",
+    "stories/stories_batch1_floor3_desks_17-24.json",
+    "stories/stories_batch1_floor4_desks_25-32.json",
+    "stories/stories_batch2_desks_33-40.json",
+    "stories/stories_batch2_floor2_desks_41-48.json",
+    "stories/stories_batch2_floor3_desks_49-56.json",
+    "stories/stories_batch2_floor4_desks_57-64.json",
+    "stories/stories_batch3_desks_65-72.json",
+    "stories/stories_batch3_floor2_desks_73-80.json",
+    "stories/stories_batch3_floor3_desks_81-88.json",
+    "stories/stories_batch3_floor4_desks_89-96.json",
+    "stories/stories_batch4_desks_97-104.json",
+    "stories/stories_batch4_floor2_desks_105-112.json",
+    "stories/stories_batch4_floor3_desks_113-120.json",
+    "stories/stories_batch4_floor4_desks_121-128.json",
+    "stories/stories_batch5_desks_129-136.json",
+    "stories/stories_batch5_floor2_desks_137-144.json",
+    "stories/stories_batch5_floor3_desks_145-152.json",
+    "stories/stories_batch5_floor4_desks_153-160.json",
+    "stories/stories_batch6_desks_161-168.json",
+    "stories/stories_batch6_floor2_desks_169-176.json",
+    "stories/stories_batch6_floor3_desks_177-184.json",
+    "stories/stories_batch6_floor4_desks_185-192.json"
+  ]
+}

@@ -87,6 +87,7 @@ const _tierCounts = {
 let _buffersDirty = true;
 let _simTime = 0.0;
 let _firstPersonHiddenId = null;
+let _forcedNearFairyId = null;
 
 export function setFirstPersonHiddenFairyId(id = null) {
   const next = id === null || id === undefined ? null : Math.trunc(Number(id));
@@ -94,6 +95,21 @@ export function setFirstPersonHiddenFairyId(id = null) {
     _firstPersonHiddenId = next;
     _buffersDirty = true;
   }
+}
+
+/**
+ * 強制指定一隻精靈（如目前被玩家操控的精靈）永遠使用 near 級完整模型（不受相機拉遠影響）
+ */
+export function setForcedNearFairyId(id = null) {
+  const next = id === null || id === undefined ? null : Math.trunc(Number(id));
+  if (_forcedNearFairyId !== next) {
+    _forcedNearFairyId = next;
+    _buffersDirty = true;
+  }
+}
+
+export function getForcedNearFairyId() {
+  return _forcedNearFairyId;
 }
 
 // ==================== 工具與中／遠級共用幾何建構 ====================
@@ -1105,13 +1121,15 @@ const _nearAudioResult = [];
 /**
  * 回傳目前相機附近的近級精靈清單（最多 8 隻，含第一人稱自身精靈），附帶胸腔揚聲器 3D 座標與拍翅動態，供聲音引擎使用（零每幀記憶體配置）
  */
-export function getNearTierAudioEntries() {
+export function getNearTierAudioEntries(focusFairyId = null) {
   _nearAudioResult.length = 0;
   const s = _config.displayScale;
   let outIdx = 0;
+  const addedIds = new Set();
 
   const pushRec = (rec) => {
-    if (!rec || !rec.motion || outIdx >= MAX_NEAR_POOL) return;
+    if (!rec || !rec.motion || outIdx >= MAX_NEAR_POOL || addedIds.has(rec.id)) return;
+    addedIds.add(rec.id);
     const m = rec.motion;
     // 胸腔揚聲器位於領口 (78*U) 下方 22*U = 56*U、袍面正前方 +13.9*U
     _speakerLocalVec.set(0, 56.0 * U * s, 13.9 * U * s).applyQuaternion(m.displayQuat).add(m.displayPos);
@@ -1128,6 +1146,14 @@ export function getNearTierAudioEntries() {
     _nearAudioResult.push(entry);
   };
 
+  if (focusFairyId !== null && focusFairyId !== undefined) {
+    const focusRec = _fairies.get(focusFairyId);
+    if (focusRec) {
+      focusRec.distToCam = 0;
+      pushRec(focusRec);
+    }
+  }
+
   if (_firstPersonHiddenId !== null) {
     const fpRec = _fairies.get(_firstPersonHiddenId);
     if (fpRec) {
@@ -1138,7 +1164,6 @@ export function getNearTierAudioEntries() {
 
   for (let i = 0; i < _nearCandidates.length && outIdx < MAX_NEAR_POOL; i++) {
     const rec = _nearCandidates[i];
-    if (rec.id === _firstPersonHiddenId) continue;
     pushRec(rec);
   }
 
@@ -1216,7 +1241,9 @@ export function tickFairies(dt, camera, motionFrameCtx = {}) {
     rec.distToCam = dist;
 
     let wantTier;
-    if (rec.tier === null) {
+    if (_forcedNearFairyId !== null && rec.id === _forcedNearFairyId) {
+      wantTier = 'near';
+    } else if (rec.tier === null) {
       wantTier = dist <= dNear ? 'near' : dist <= dMid ? 'mid' : 'far';
     } else if (rec.tier === 'near') {
       wantTier = dist <= nearLeave ? 'near' : dist <= midLeave ? 'mid' : 'far';
@@ -1239,10 +1266,14 @@ export function tickFairies(dt, camera, motionFrameCtx = {}) {
     }
   }
 
-  // 2. 近級最多保留最近 maxNearCount 隻（桌機 8 隻、行動裝置 3 隻）；超出者自動降入中級
+  // 2. 近級最多保留最近 maxNearCount 隻（桌機 8 隻、行動裝置 3 隻）；被控精靈擁有最高保留優先權
   const nearCap = _config.maxNearCount;
   if (_nearCandidates.length > nearCap) {
     _nearCandidates.sort((a, b) => {
+      if (_forcedNearFairyId !== null) {
+        if (a.id === _forcedNearFairyId) return -1;
+        if (b.id === _forcedNearFairyId) return 1;
+      }
       const da = a.distToCam - (a.tier === 'near' ? 0.12 : 0.0);
       const db = b.distToCam - (b.tier === 'near' ? 0.12 : 0.0);
       return da - db;

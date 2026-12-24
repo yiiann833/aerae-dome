@@ -1,0 +1,663 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "1F4",
+    "lobe": 1,
+    "floor": 4,
+    "deskRange": [
+      25,
+      32
+    ],
+    "status": "draft",
+    "note": "第 4 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 25,
+      "owner": {
+        "name": "陸正華",
+        "role": "議會主席"
+      },
+      "files": [
+        {
+          "id": "d25-001",
+          "name": "投票之後.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "投票之後",
+          "body": "第 127 次會議，天氣日方案以 7 比 5 通過。\n\n散會後，我一個人坐在會議室裡很久。我想起第一屆議長的話：「做決定的人，要做好被所有人恨的準備。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d25-002",
+          "name": "我最怕的.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "我最怕的",
+          "body": "我最怕的不是外面不安全，而是外面太好，好到大家不想回來。\n\n如果真的是那樣，我們也沒有資格阻止。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F6"
+            ],
+            "topics": [
+              "council",
+              "return_promise",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d25-003",
+          "name": "給議員們.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "給議員們",
+          "body": "明晚，請大家都穿上最舒服的鞋。\n我自己，已經把我的鞋擦了三遍。\n\n不是為了好看，是為了想讓它記得這一天。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "shoes",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d25-004",
+          "name": "留言.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 16:00",
+          "title": "留言",
+          "body": "如果我們比預期晚歸，請不要等我們開會。\n\n議事規則第一條：任何決議，都必須能被後人解釋。我把解釋，放在了每一張桌子上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F1"
+            ],
+            "topics": [
+              "return_promise",
+              "council",
+              "memory"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 26,
+      "owner": {
+        "name": "Isabel Cruz",
+        "role": "議會副主席"
+      },
+      "files": [
+        {
+          "id": "d26-001",
+          "name": "我反對的理由.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "我反對的理由",
+          "body": "我反對在天氣日使用北門，而是主張使用六個正門。\n\n理由：北門沒有人測試過。\n結果：被否決。議長說：「正因為沒有人測試過，所以才要讓人用它。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F7"
+            ],
+            "topics": [
+              "council",
+              "north_door",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d26-002",
+          "name": "後來我同意.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "後來我同意",
+          "body": "我後來同意了，因為魏先生的信。\n\n信裡只有一句：「請相信我，它不會讓你們失望。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d26-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "請假",
+          "body": "週五我當然會去，但請不要在公告上寫我的名字。\n\n我希望，我只是一個普通的，要去看雨的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d26-004",
+          "name": "議會.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "議會",
+          "body": "議會是一個不能睡覺的地方。\n\n每次散會，大家都累得說不出話，只有窗外的燈還亮著。我常常想，也許整座穹頂，從來沒有真的睡著過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "council"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 27,
+      "owner": {
+        "name": "Samuel Okoye",
+        "role": "營運處・總監"
+      },
+      "files": [
+        {
+          "id": "d27-001",
+          "name": "天氣日的真正目的.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "天氣日的真正目的",
+          "body": "如果有人問：天氣日的目的是什麼？\n\n標準答案：讓大家出去走走。\n真正答案：讓大家習慣出去。\n\n因為如果最後門要永遠打開，我們需要先學會，不要害怕。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d27-002",
+          "name": "預案.txt",
+          "type": "note",
+          "date": "第 9,865 天・週六",
+          "title": "預案",
+          "body": "預案 A：天氣日順利，全員 20:30 返回。\n預案 B：天氣日順利，但有人不想回來。\n預案 C：門外出現無法預期的狀況。\n\n預案 C 的處理方式，只有一個字：「等」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F11"
+            ],
+            "topics": [
+              "return_promise",
+              "council",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d27-003",
+          "name": "給行政.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "給行政",
+          "body": "請在每一張桌子上，留一盞燈，並準備好最簡單的文字說明。\n\n不用寫太多。人們需要的，只是知道：有人在等他們。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d27-004",
+          "name": "總監.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "總監",
+          "body": "總監是一個很長的名字，我習慣別人叫我 Sam。\n\n我提過改名叫「營運長」，被議長笑說太像軍隊。所以到最後，大家只是叫我 Sam，而我也習慣了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 28,
+      "owner": {
+        "name": "陳月華",
+        "role": "營運處・長者顧問"
+      },
+      "files": [
+        {
+          "id": "d28-001",
+          "name": "我是第一批.txt",
+          "type": "note",
+          "date": "第 9,100 天・週四",
+          "title": "我是第一批",
+          "body": "我是穹頂的第一批居民之一。封頂那天，我才 8 歲。\n\n我記得天空是淡藍色的，風有一種很輕的聲音。我把這些，都寫在了日記裡，放在北側走廊的窗邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "outside_light",
+              "wind",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d28-002",
+          "name": "一個老人的願望.txt",
+          "type": "diary",
+          "date": "第 9,500 天・週五",
+          "title": "一個老人的願望",
+          "body": "我今年 34 歲了，不算老，但我已經等了 26 年。\n\n我只有一個願望：在我死之前，再看一次真正的雨。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "rain",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d28-003",
+          "name": "最後一天.txt",
+          "type": "diary",
+          "date": "第 9,871 天・週五 15:55",
+          "title": "最後一天",
+          "body": "（這份文件由智慧助理自動轉存）\n\n今天我穿了白色的鞋。\n\n如果有人讀到這一段，請告訴我的孩子們：媽媽只是去看雨了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise",
+              "shoes"
+            ]
+          }
+        },
+        {
+          "id": "d28-004",
+          "name": "茶.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "茶",
+          "body": "一杯茶要泡很久，才有味道。我們也是。\n\n我泡的是一種很老的茶，葉子是 20 年前存下來的。喝起來有一點點灰塵的味道，但我覺得那就是時間。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 29,
+      "owner": {
+        "name": "Hiro Tanaka",
+        "role": "營運處・法規"
+      },
+      "files": [
+        {
+          "id": "d29-001",
+          "name": "封頂條約.txt",
+          "type": "note",
+          "date": "第 9,855 天・週三",
+          "title": "封頂條約",
+          "body": "封頂條約第 9 條：「若外部環境恢復，應於 100 年內啟動重新開放程序。」\n\n條約在 26 年前簽署。我們有 74 年。\n\n議會說：「但我們不想等 74 年。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d29-002",
+          "name": "附則.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "附則",
+          "body": "附則第 3 條：「重新開放的第一步，由全體居民共同見證。」\n\n這就是天氣日的法律基礎。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F3"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d29-003",
+          "name": "給議長.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "給議長",
+          "body": "請放心，法律已經準備好了。\n剩下的，只是勇氣。\n\n你知道，條文再完整，也需要有人去讀，有人去簽，有人去走。我只是把前面的路鋪好。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d29-004",
+          "name": "條文.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "條文",
+          "body": "條文是冷的，但寫條文的人是熱的。\n\n我曾經把一條我最喜歡的條文，抄在手心裡。它只有九個字：「應給予所有人回家的權利。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 30,
+      "owner": {
+        "name": "Brigitte Moreau",
+        "role": "營運處・公關總監"
+      },
+      "files": [
+        {
+          "id": "d30-001",
+          "name": "沒有公告.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "沒有公告",
+          "body": "我們沒有發出任何正式公告。\n\n因為如果我們說「出去」，會有人恐慌；如果我們說「回家」，會有人失望。\n\n所以最後，我們只說：「我們去看天。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d30-002",
+          "name": "海報.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "海報",
+          "body": "天氣日的海報只有一個圖案：一朵很小的雲。\n\n沒有文字。我說：「這樣最好，因為每個人，都會讀到自己想讀的。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "weather_day",
+              "rain",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d30-003",
+          "name": "最後的一封.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "最後的一封",
+          "body": "最後一封公告，我寫了三遍。\n\n第一遍太長，第二遍太短，第三遍，我只寫了：「再見，很快。」\n然後我把它刪掉了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d30-004",
+          "name": "麥克風.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "麥克風",
+          "body": "麥克風是一種很奇怪的東西：你越想說真話，它越安靜。\n\n我主持過 200 多次記者會，每一次都在背稿。只有一次，我放下了稿，說的是真話，結果，大家都沒有鼓掌。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 31,
+      "owner": {
+        "name": "Edwin Lau",
+        "role": "營運處・財務"
+      },
+      "files": [
+        {
+          "id": "d31-001",
+          "name": "預算.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "預算",
+          "body": "天氣日預算：總額 0。\n\n議會說：「這是我們這個世代，最貴也最便宜的一天。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d31-002",
+          "name": "帳戶.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "帳戶",
+          "body": "封頂基金還有一筆錢，備註欄寫著：「歸還用」。\n\n我問歸還給誰，沒有人說。只有一位會計說：「也許是給門外的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d31-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假。\n帳目留在桌上，我會在回來之後結算。\n\n這張紙我反覆折了又展開，因為不確定它是請假單，還是一封信。後來我決定，它兩者都是。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d31-004",
+          "name": "算盤.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "算盤",
+          "body": "算盤的最後一顆珠子，永遠是留給明天的。\n\n我曾經用算盤算過一道題：如果一個人等了 26 年，他的耐心值多少錢？算到最後，珠子停在了一個無法歸零的位置。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 32,
+      "owner": {
+        "name": "Mina Park",
+        "role": "營運處・祕書長"
+      },
+      "files": [
+        {
+          "id": "d32-001",
+          "name": "日程.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:20",
+          "title": "日程",
+          "body": "17:00 議會最後一次會議\n17:20 議長發言：「我們走吧。」\n17:30 全員集合\n18:00 出發\n\n日程到此為止，後面是空白。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d32-002",
+          "name": "我寫下的.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 17:25",
+          "title": "我寫下的",
+          "body": "日程後面是空白。我在空白處寫了一行字：\n\n「這是一個完整的故事。我們會回來補完它。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d32-003",
+          "name": "筆.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "筆",
+          "body": "最後一支筆，我留在了桌上，墨水剛好夠寫一句話。\n\n那支筆的墨水是藍色的。我把它放在一張白紙旁邊，白紙上什麼都沒寫。這就是我的留言：留白。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d32-004",
+          "name": "空白.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "空白",
+          "body": "空白不是沒有，而是在等人。\n\n我的工作是整理會議紀錄，但我最喜歡的，是每一份紀錄最後面的那一頁空白。它讓人覺得，故事還沒有結束。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

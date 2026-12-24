@@ -10,7 +10,9 @@
     "sim:test": "node scripts/sim-test.mjs",
     "sim:long": "node scripts/sim-long.mjs",
     "nav:build": "node scripts/nav-build.mjs",
-    "nav:test": "node scripts/nav-test.mjs"
+    "nav:test": "node scripts/nav-test.mjs",
+    "stories:check": "node scripts/stories-check.mjs",
+    "stories:test": "node scripts/stories-unit-test.mjs"
   },
   "dependencies": {
     "lil-gui": "0.21.0",

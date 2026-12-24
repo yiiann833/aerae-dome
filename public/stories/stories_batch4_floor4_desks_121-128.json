@@ -1,0 +1,640 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "4F4",
+    "lobe": 4,
+    "floor": 4,
+    "deskRange": [
+      121,
+      128
+    ],
+    "status": "draft",
+    "note": "第 4 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 121,
+      "owner": {
+        "name": "Dr. Amara Diallo",
+        "role": "醫療處・總院長"
+      },
+      "files": [
+        {
+          "id": "d121-001",
+          "name": "醫囑.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "醫囑",
+          "body": "我簽過上萬張醫囑，但這一張，我寫得最久：\n\n「建議：所有人，在天氣日當天，離開穹頂，到外面去呼吸 2 小時。」\n\n我在下面補了一行：「這是醫囑，不是命令。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d121-002",
+          "name": "我的擔心.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我的擔心",
+          "body": "我擔心的不是外面的空氣，而是我們的心。\n\n26 年的封閉，讓很多人學會了「不期待」。我怕我們走出去，卻找不到回來的理由。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F6"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d121-003",
+          "name": "給護理長.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "給護理長",
+          "body": "請準備好所有的毯子與熱茶。\n不是因為我們需要，是因為我們想在回來時，被人好好對待。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d121-004",
+          "name": "白袍.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "白袍",
+          "body": "白袍是一種承諾：我在這裡，你可以放心。\n\n我穿過它十七年，每一個污漬，都是一個故事。我捨不得洗掉最老的一個，因為它是我第一次救活一個人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 122,
+      "owner": {
+        "name": "Hyun-woo Seo",
+        "role": "醫療處・主任"
+      },
+      "files": [
+        {
+          "id": "d122-001",
+          "name": "最後一班.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:02",
+          "title": "最後一班",
+          "body": "17:55 全院最後一位病人離開。\n18:00 最後一位醫師離開。\n18:02 最後一位護理師，關上了病房的燈，又打開了。\n\n她說：「我想讓它們知道，我們會回來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d122-002",
+          "name": "病房.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "病房",
+          "body": "我把所有的病床都鋪好了，枕頭拍鬆，被子折得整整齊齊。\n\n這是我當醫生以來，第一次鋪病床。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d122-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，醫院沒有「值班」這個詞，只有「同行」。\n\n所以，週五的醫院，沒有一個人值班。我們把所有的門都鎖上，把鑰匙交給了門外的風。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d122-004",
+          "name": "聽診.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "聽診",
+          "body": "聽診器裡，有一個很遠的心跳。我常常分不清，那是別人的，還是我自己的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 123,
+      "owner": {
+        "name": "Lena Fischer",
+        "role": "醫療處・護理總監"
+      },
+      "files": [
+        {
+          "id": "d123-001",
+          "name": "急救包.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "急救包",
+          "body": "我檢查了每一個急救包。\n\n最底層的字條，有一張是我寫的：「請記得回來。」\n其他的，是大家自己寫的。我沒有看。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d123-002",
+          "name": "護理守則.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "護理守則",
+          "body": "護理守則第一條：不要讓病人一個人。\n\n所以，這一次，我們全部一起走。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F1"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d123-003",
+          "name": "口罩.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "口罩",
+          "body": "口罩是一種距離，也是一種保護。\n\n戴上口罩的時候，我常常覺得自己像是在說：「我保護你，但我也想靠近你。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d123-004",
+          "name": "手.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "手",
+          "body": "護理的手，是最溫柔的藥。\n\n護理的手，總是比心先到。握住一個人的手，就是一種「我在」的聲明。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 124,
+      "owner": {
+        "name": "Omar Farouk",
+        "role": "食物處・主廚"
+      },
+      "files": [
+        {
+          "id": "d124-001",
+          "name": "最後一道菜.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "最後一道菜",
+          "body": "最後一道菜，我做的是番茄湯。\n\n它很簡單，只有番茄、水和一點點鹽。因為我覺得，最好的歡迎，不需要很多東西。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d124-002",
+          "name": "我的願望.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "我的願望",
+          "body": "我的願望是：如果門外有人，我想為他們煮一頓飯。\n\n我不知道他們吃什麼，但我知道，每個人都喜歡熱的東西。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d124-003",
+          "name": "給 Aera.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "給 Aera",
+          "body": "如果你們餓了，廚房後面的櫃子裡有一小罐糖漿。\n不要一次喝完。\n\n（我知道你們沒有嘴，但我還是這樣寫了。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "aera_behavior",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d124-004",
+          "name": "鍋.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鍋",
+          "body": "鍋是廚房最沉默的朋友，它從不抱怨，只是默默地加熱。\n\n鍋底的焦痕，是我的日記。每一道痕跡，都記著一道失敗的菜，也記著一個願意再試一次的我。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 125,
+      "owner": {
+        "name": "Beatriz Santos",
+        "role": "食物處・營養顧問"
+      },
+      "files": [
+        {
+          "id": "d125-001",
+          "name": "餐桌.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "餐桌",
+          "body": "餐桌的功能，不是吃飯，而是讓人坐在一起。\n\n我把每一張餐桌，都多放了一張椅子。我說：「這是留給回來的人。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d125-002",
+          "name": "配方.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "配方",
+          "body": "為天氣日，我設計了一份「外面的味道」菜單：野花茶、蜂蜜蛋糕、烤麵包。\n\n全部都是我小時候記得的味道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "outside_light",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d125-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，餐廳關閉。\n桌上留了一張字條：「我們去吃風了。」\n\n我們在餐廳門口貼了一張小地圖，標示最近的出口，旁邊有一行字：「請帶一點風回來給我們。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "wind"
+            ]
+          }
+        },
+        {
+          "id": "d125-004",
+          "name": "蜂蜜.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "蜂蜜",
+          "body": "蜂蜜的甜，是時間釀出來的。\n\n蜜蜂為了一小匙蜂蜜，要飛行很遠很遠的路。這讓我覺得，甜，從來不是輕鬆得來的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 126,
+      "owner": {
+        "name": "Tyrone Jackson",
+        "role": "醫療處・志工"
+      },
+      "files": [
+        {
+          "id": "d126-001",
+          "name": "志工日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "志工日記",
+          "body": "我是醫院裡年紀最大的志工，今年 82 歲。\n\n如果有一天，我走不動了，請不要等我。\n我會在原地，看著你們走遠，然後揮手。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d126-002",
+          "name": "但我決定.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "但我決定",
+          "body": "但我決定，這一次，我也要走。\n\n我拿著拐杖，穿上我最好的鞋。\n因為我想，我的雙腳，也值得被外面的泥土記得。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "shoes"
+            ]
+          }
+        },
+        {
+          "id": "d126-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，請不要幫我留位置，我會自己走到。\n\n我把這句話寫在一張小紙條上，貼在椅背上：「我走得慢，但我走得到。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d126-004",
+          "name": "拐杖.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "拐杖",
+          "body": "拐杖是我的第三條腿，也是我的故事。\n\n它是我最忠實的夥伴，也是我最嚴格的老師。每一步，它都對我說：「小心。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 127,
+      "owner": {
+        "name": "Mei Tanaka",
+        "role": "醫療處・研究"
+      },
+      "files": [
+        {
+          "id": "d127-001",
+          "name": "長期研究.txt",
+          "type": "note",
+          "date": "第 9,855 天・週三",
+          "title": "長期研究",
+          "body": "穹頂內居民的平均壽命，26 年來下降了 1.8 歲。\n\n不是因為疾病，而是因為「缺乏期待」。\n\n結論：人，需要一個可以等待的東西。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d127-002",
+          "name": "所以.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "所以",
+          "body": "所以，天氣日，是一劑藥。\n\n它的名字叫「希望」。\n\n藥有苦，也有甜。這一劑，我希望是甜的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F3"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d127-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，研究暫停。\n我想當一次，被研究的人。\n\n我把自己的檢查表放進抽屜，換上一張空白紙，寫下兩個字：「感受」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d127-004",
+          "name": "數據.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "數據",
+          "body": "數據永遠是冷的，但收集數據的人，是熱的。\n\n我最愛的數據，是笑容的次數。它沒有單位，沒有公式，卻是整座醫院最重要的指標。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 128,
+      "owner": {
+        "name": "Pauline Girard",
+        "role": "醫療處・秘書"
+      },
+      "files": [
+        {
+          "id": "d128-001",
+          "name": "最後一封信.txt",
+          "type": "mail",
+          "date": "第 9,871 天・週五 17:45",
+          "title": "最後一封信",
+          "body": "致所有留守的同仁：\n\n謝謝你們。\n請照顧好燈、植物，與每一位 Aera。\n\n如果我們晚歸，請不要擔心，因為我們是去見一位老朋友。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F5"
+            ],
+            "topics": [
+              "return_promise",
+              "n07_signal",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d128-002",
+          "name": "鋼筆.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鋼筆",
+          "body": "鋼筆的墨水，是最慢的語言。\n\n每一個字，都需要時間，每一滴墨水，都需要等待。我喜歡這種被迫的慢，它讓我有時間想清楚。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d128-003",
+          "name": "信封.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "信封",
+          "body": "信封是一種小小的門，寫在裡面的字，等待被打開。\n\n我把信封封口的時候，總會停一下，想：這扇門，會被誰打開？",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d128-004",
+          "name": "茶.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "茶",
+          "body": "茶涼了，就像一場沒說完的對話。\n\n我總是等茶涼了才發現，自己忘了喝。人生也是，總是等錯過了，才知道什麼最珍貴。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": 6,
+    "lobe": 6,
+    "floor": 1,
+    "deskRange": [
+      161,
+      168
+    ],
+    "status": "draft",
+    "note": "第 9,871 天為週五。clue 欄位定義同批次 1；codeFragment 為授權碼段。desk.lock 表示需先輸入密碼才能閱讀。"
+  },
+  "desks": [
+    {
+      "deskId": 161,
+      "owner": {
+        "name": "魏懷遠",
+        "role": "首席建築師"
+      },
+      "files": [
+        {
+          "id": "d161-001",
+          "name": "給後來的人.txt",
+          "type": "mail",
+          "date": "第 6,180 天・週三",
+          "title": "給後來的人",
+          "body": "北側那扇門不在圖紙上，是我私下加的。如果有一天外面好了，我希望有人能從裡面打開它。我不確定那個人是不是人。我只確定：總有一天，需要小東西去按小開關。",
+          "clue": {
+            "unlocks": [
+              "F8"
+            ],
+            "supports": [
+              "F14",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d161-002",
+          "name": "開門規則.txt",
+          "type": "note",
+          "date": "第 6,200 天・週二",
+          "title": "開門規則",
+          "body": "從內側開門：（一）以維修埠連線；（二）輸入六段授權碼。授權碼分管：1 營運、2 能源、3 資料、4 醫療、5 教育、6 建築。",
+          "clue": {
+            "unlocks": [
+              "F13"
+            ],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "auth_code",
+              "usb_port",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d161-003",
+          "name": "第 6 段.txt",
+          "type": "note",
+          "date": "第 6,200 天・週二",
+          "title": "第 6 段",
+          "body": "第 6 段授權碼放在我自己的圖紙裡，寫在「圖紙的問題」那一頁：5。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code",
+              "architect"
+            ],
+            "codeFragment": {
+              "segment": 6,
+              "value": "5"
+            }
+          }
+        },
+        {
+          "id": "d161-004",
+          "name": "給知秋.txt",
+          "type": "mail",
+          "date": "第 9,700 天・週二",
+          "title": "給知秋",
+          "body": "如果有一天我退休了，請讓周師傅繼續擦那把手。\n\n周師傅的手比我的更懂得這扇門。我只是設計了它，他是在守護它。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "handover",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 162,
+      "owner": {
+        "name": "Noor Rahman",
+        "role": "結構工程師"
+      },
+      "files": [
+        {
+          "id": "d162-001",
+          "name": "北牆.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "北牆",
+          "body": "北側外牆的厚度比設計值薄 40 公分，因為有一扇門。我沒問為什麼。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d162-002",
+          "name": "荷重.log",
+          "type": "log",
+          "date": "第 9,600 天・週日",
+          "title": "荷重",
+          "body": "北牆的荷重曲線在 18:00 之後有規律的微小起伏，三下一組。我把它記為「風」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F12",
+              "F7"
+            ],
+            "topics": [
+              "knock",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d162-003",
+          "name": "週五.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五",
+          "body": "週五我要用手摸一次外牆。\n\n我想摸摸它的外面，不是從設計圖，而是從真正的風和雨。我想知道它是不是我想像的那麼冷。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d162-004",
+          "name": "鋼筋.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "鋼筋",
+          "body": "鋼筋是最誠實的材料，不會說謊。\n\n人會變，圖會變，只有鋼筋，會把你寫下的承諾一直撐著。這是我愛這行的原因。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 163,
+      "owner": {
+        "name": "洪承恩",
+        "role": "交通調度"
+      },
+      "files": [
+        {
+          "id": "d163-001",
+          "name": "天氣日調度.log",
+          "type": "log",
+          "date": "第 9,868 天・週二",
+          "title": "天氣日調度",
+          "body": "週五 17:30 全員在大廳集合，18:00 分六隊走北側。不使用電梯，因為電梯一次只能載十個人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d163-002",
+          "name": "路線圖.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "路線圖",
+          "body": "路線圖終點畫了一個小圓圈，沒有名稱。\n\n我問過製圖，他說這是一個「待定」的符號。我又問待定什麼，他說：等你們出去的時候。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F9"
+            ],
+            "topics": [
+              "route_north",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d163-003",
+          "name": "夜班電車.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "夜班電車",
+          "body": "夜班電車的終點站，是一面牆。\n\n每個晚上，最後一班電車都會空蕩蕩地開到那裡，然後原路折返。司機們說，那是一種儀式。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d163-004",
+          "name": "小綠.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "小綠",
+          "body": "小綠今天被放在北側月台，一直朝著牆。\n\n我把它轉了三次，每次都是我一轉身，它又轉回去。我開始覺得，是我在被它調整。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "plant",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 164,
+      "owner": {
+        "name": "Isabella Kim",
+        "role": "電梯維護"
+      },
+      "files": [
+        {
+          "id": "d164-001",
+          "name": "電梯記錄.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:02",
+          "title": "電梯記錄",
+          "body": "17:30 至 17:55 全部電梯滿載下行。18:02 電梯全部停在 1 樓。至今沒有人再按過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d164-002",
+          "name": "電梯音樂.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "電梯音樂",
+          "body": "電梯的音樂被我換成了雨聲。大家都不知道。\n\n每個人上電梯的時候，都稍微放慢了腳步。沒有人說，但我看到了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d164-003",
+          "name": "北側電梯.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "北側電梯",
+          "body": "北側沒有電梯，只有一扇門。\n\n我維護過全棟 38 部電梯，唯獨北側，只有一堵牆和一扇門。我常想，它是不是需要的不是電梯。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d164-004",
+          "name": "請假.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五我要走樓梯，因為想看看外面的天。\n\n我想用自己的腳，一階一階，離外面近一點。電梯太快，快得來不及想。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 165,
+      "owner": {
+        "name": "溫嘉祥",
+        "role": "製圖"
+      },
+      "files": [
+        {
+          "id": "d165-001",
+          "name": "圖紙的問題.txt",
+          "type": "note",
+          "date": "第 6,200 天・週二",
+          "title": "圖紙的問題",
+          "body": "北側外牆有一個小小的記號，不在任何圖層，只在第 6 段授權碼的那一頁出現。主管說：「那是圖紙的問題。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d165-002",
+          "name": "建築師的習慣.txt",
+          "type": "note",
+          "date": "第 6,180 天・週三",
+          "title": "建築師的習慣",
+          "body": "懷遠先生每次畫門，都在門下畫一個小小的 Type-A 插孔。我們都以為那是簽名。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F8"
+            ],
+            "topics": [
+              "usb_port",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d165-003",
+          "name": "墨水.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "墨水",
+          "body": "墨水用完了，才發現我們早就不用墨水。\n\n我們都在螢幕上畫，但我總覺得，真正的線條應該有一點遲疑。我把墨水瓶留在抽屜裡，等下一個願意慢慢畫的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d165-004",
+          "name": "圖紙上的雨.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "圖紙上的雨",
+          "body": "我在一張圖上畫了一場雨，沒有人看見。\n\n那場雨很小，只有幾條斜線，但我畫得很用力。然後我把圖交上去，沒有人問。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "rain",
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 166,
+      "owner": {
+        "name": "蕭育萱",
+        "role": "室內設計"
+      },
+      "files": [
+        {
+          "id": "d166-001",
+          "name": "北側走廊.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "北側走廊",
+          "body": "北側走廊的牆壁比其他地方暖，我不敢說像有人剛靠過。\n\n我把手貼在牆上，牆在輕輕地、輕輕地呼吸。也許是暖氣，也許不是。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F6"
+            ],
+            "topics": [
+              "north_door",
+              "warm_handle"
+            ]
+          }
+        },
+        {
+          "id": "d166-002",
+          "name": "週五的花.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五的花",
+          "body": "週五我要在北側走廊擺一盆花，給外面的人看。\n\n我選了一盆小小的白花，放在窗邊。如果外面有人看見，會知道我們也在等。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F5"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d166-003",
+          "name": "燈.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "燈",
+          "body": "每個房間都有一盞留給夜的燈。\n\n每個人離開時都會順手留一盞，沒有人規定。穹頂的夜晚，因此有很多很小的星。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d166-004",
+          "name": "色卡.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "色卡",
+          "body": "色卡裡沒有「雨」。\n\n我翻遍了所有色卡，沒有一個顏色叫雨。我想自己做一張：灰、藍、很淡的銀，加一點點期待。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 167,
+      "owner": {
+        "name": "Dmitri Volkov",
+        "role": "測量"
+      },
+      "files": [
+        {
+          "id": "d167-001",
+          "name": "外牆測量.log",
+          "type": "log",
+          "date": "第 9,400 天・週三",
+          "title": "外牆測量",
+          "body": "北側外牆外 12 公尺處，有一個固定測量點，不是我們設的，固定得很牢，經常有人維護。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F7"
+            ],
+            "topics": [
+              "n07_signal",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d167-002",
+          "name": "N-07 位置.log",
+          "type": "log",
+          "date": "第 9,850 天・週五",
+          "title": "N-07 位置",
+          "body": "N-07 的位置在北偏西 8 度，距離 3.2 公里。有路。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F4",
+              "F6"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d167-003",
+          "name": "地平線.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "地平線",
+          "body": "穹頂裡沒有地平線，只有牆。\n\n我測量過所有方向，沒有一條線能延伸到很遠。我只能在腦中，把牆往後推。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d167-004",
+          "name": "週五.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五",
+          "body": "週五我要帶著經緯儀，去測量真正的地平線。\n\n我想找一條真正的地平線，不是畫的，不是設計的，是從腳下一直延伸到天邊的那一條。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 168,
+      "owner": {
+        "name": "鄭小滿",
+        "role": "建築實習"
+      },
+      "files": [
+        {
+          "id": "d168-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,866 天・週日",
+          "title": "實習日記",
+          "body": "今天師傅帶我擦北側門把手。他說：「這不是工作，是約定。」我問跟誰約定，他看著牆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d168-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "問題",
+          "body": "如果門打不開怎麼辦？師傅說：「那就讓小東西去開。」我以為他在開玩笑。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F13"
+            ],
+            "topics": [
+              "usb_port",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d168-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，去看雨。\n\n我還在請假單上畫了一朵很小的雲。主管看了一眼，沒有說什麼，只是簽了字。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d168-004",
+          "name": "午餐.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "午餐",
+          "body": "午餐是便當。便當是大家的，便當盒是小綠的。\n\n小綠會把便當盒收好，一個一個疊在窗邊。我想，這是它表達感謝的方式。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

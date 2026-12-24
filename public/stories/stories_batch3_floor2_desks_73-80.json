@@ -1,0 +1,640 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "3F2",
+    "lobe": 3,
+    "floor": 2,
+    "deskRange": [
+      73,
+      80
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 73,
+      "owner": {
+        "name": "柳如煙",
+        "role": "古籍"
+      },
+      "files": [
+        {
+          "id": "d73-001",
+          "name": "一本沒有書名的書.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "一本沒有書名的書",
+          "body": "書脊空白，內頁只有一張手繪的地圖：穹頂是一個圓，北邊延伸出一條細線，盡頭畫了一個小方框，旁邊寫著：「門」。\n\n館長說，這本不歸我管。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d73-002",
+          "name": "批註.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "批註",
+          "body": "有人在《北方的門》書頁上批註：「門不是為了出去，是為了讓人進來。」\n\n字跡很小，用的是鉛筆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8"
+            ],
+            "topics": [
+              "architect",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d73-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,866 天・週日",
+          "title": "請假",
+          "body": "週五我會帶著這本書出去。我想知道，地圖畫得對不對。\n\n我把那本書包在一塊乾淨的布裡，外面再套一層塑膠袋，像是在保護一個很小的孩子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d73-004",
+          "name": "紙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "紙",
+          "body": "古籍最怕的不是蟲，而是濕。這是我第一次，期待下一場雨。\n\n我打開窗，把一張很舊的紙放在窗邊，看它會不會有反應。它沒有，但我看了很久。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "rain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 74,
+      "owner": {
+        "name": "Ibrahim Yusuf",
+        "role": "數位典藏"
+      },
+      "files": [
+        {
+          "id": "d74-001",
+          "name": "典藏備份.log",
+          "type": "log",
+          "date": "第 9,858 天・週六",
+          "title": "典藏備份",
+          "body": "備份 14,882 次，異地備份 0 次。\n\n沒有異地，因為沒有地方。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d74-002",
+          "name": "桌機記憶.log",
+          "type": "log",
+          "date": "第 9,866 天・週日",
+          "title": "桌機記憶",
+          "body": "每台桌機的「記憶區」保存著桌主留下的文字檔，我們叫它 memoryLog。\n\n萬一桌機損毀，記憶也一併消失。這是已知風險，簽核人：陳映彤。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "memory",
+              "design"
+            ]
+          }
+        },
+        {
+          "id": "d74-003",
+          "name": "給後來的人.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "給後來的人",
+          "body": "如果你正在讀這個檔案，說明桌機還活著。\n\n請照顧好它，並請記得，你讀到的每一份，都是一個人的一小段日子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d74-004",
+          "name": "硬碟.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "硬碟",
+          "body": "硬碟轉動的聲音讓我想起一個老人在翻書。\n\n每當它轉動，我都覺得有一個人在寫日記：「今天，沒有人來。明天，也許。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 75,
+      "owner": {
+        "name": "Camille Dubois",
+        "role": "資料庫"
+      },
+      "files": [
+        {
+          "id": "d75-001",
+          "name": "查詢紀錄.log",
+          "type": "log",
+          "date": "第 9,857 天・週五",
+          "title": "查詢紀錄",
+          "body": "近 30 天最常被查詢的關鍵字：雨、北方、門、外面、回家。\n\n這不是圖書館該有的熱門榜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "rain",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d75-002",
+          "name": "系統備註.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "系統備註",
+          "body": "資料庫裡沒有「天氣日」這個詞，所有相關文件都被標成「活動」。\n\n我把它們一個一個改回來。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d75-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假。\n\n預計 21:30 回到座位，繼續整理那 37 萬筆「活動」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d75-004",
+          "name": "索引.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "索引",
+          "body": "索引是為了讓別人找到，而不是為了讓自己被找到。我們都忘了。\n\n我曾經替一個孩子找一本書，找了三個小時。最後，他說：「謝謝，我只是想有人幫我找。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 76,
+      "owner": {
+        "name": "譚家豪",
+        "role": "影像修復"
+      },
+      "files": [
+        {
+          "id": "d76-001",
+          "name": "舊影片截圖.jpg",
+          "type": "photo",
+          "date": "第 9,844 天・週六",
+          "title": "舊影片截圖",
+          "body": "（照片說明）一段封頂前的影片：一群孩子站在草地上，天空是淡藍色，遠處有一座小小的氣象站。\n\n影片只有 4 秒，我看了 200 遍。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F4"
+            ],
+            "topics": [
+              "outside_light",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d76-002",
+          "name": "對比.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "對比",
+          "body": "把影片的光線，與 N-07 傳回來的影像比較：色溫相差不到 3%。\n\n也就是說，外面今天的天空，和 26 年前一樣。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d76-003",
+          "name": "心願.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "心願",
+          "body": "我想用自己的眼睛，看一次真正的藍。\n\n不是色票上的藍，不是螢幕的藍。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d76-004",
+          "name": "相機.txt",
+          "type": "note",
+          "date": "第 9,300 天・週一",
+          "title": "相機",
+          "body": "舊相機的快門聲，我一直覺得像一個人輕輕地說：「好。」\n\n我把快門聲錄下來，放在我的手機裡。每次睡不著，我就聽它：「好。」「好。」「好。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 77,
+      "owner": {
+        "name": "洪怡君",
+        "role": "語言"
+      },
+      "files": [
+        {
+          "id": "d77-001",
+          "name": "短碼語法.txt",
+          "type": "note",
+          "date": "第 9,855 天・週三",
+          "title": "短碼語法",
+          "body": "外面的人用的是舊語法，但有細微的不同：他們把「你們」寫成「你」。\n\n不是複數，是一個一個的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "daily_code",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d77-002",
+          "name": "問候.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "問候",
+          "body": "每日短碼的結尾，從 9,850 天起，多了一個字：「安」。\n\n我不確定它是問候，還是簽名。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "daily_code"
+            ]
+          }
+        },
+        {
+          "id": "d77-003",
+          "name": "明信片.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "明信片",
+          "body": "孩子們寫的明信片，我幫忙翻譯成短碼格式，準備天氣日當晚遞出去。\n\n內容都一樣：「我們來了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d77-004",
+          "name": "字典.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "字典",
+          "body": "每個字都有一個過去。「回家」這個詞，最近查詢量，是 26 年來的最高。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 78,
+      "owner": {
+        "name": "Oscar Lindgren",
+        "role": "地圖"
+      },
+      "files": [
+        {
+          "id": "d78-001",
+          "name": "北向路線.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "北向路線",
+          "body": "從穹頂北側到 N-07，步行約 38 分鐘，路徑已由測量隊標記。\n\n標記是新的，不是 26 年前的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d78-002",
+          "name": "座標.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "座標",
+          "body": "N-07 座標與穹頂北側維修門，幾乎在同一條直線上。\n\n像是有人，早就計算好了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d78-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五我想用腳量一次這 3.2 公里。\n\n我準備了一雙最舒適的鞋，鞋帶打了三次結。我想，這是我走過的最認真的一次出門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d78-004",
+          "name": "比例尺.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "比例尺",
+          "body": "比例尺 1:1，是我最想做的地圖。也是最沒用的。\n\n如果真的畫成 1:1，這張地圖就會覆蓋整個世界，沒有人看得見它。也許那才是它最好的樣子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 79,
+      "owner": {
+        "name": "Zainab Hussein",
+        "role": "圖書推廣"
+      },
+      "files": [
+        {
+          "id": "d79-001",
+          "name": "活動.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "活動",
+          "body": "天氣日前夕：「雨的故事」說書會。\n\n參加者 612 人，是歷年最高。主講人說：「今天我只講一個故事：他們回來了。」\n\n沒有人說他們是誰。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d79-002",
+          "name": "書單.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "書單",
+          "body": "為天氣日準備的書單：《如何種植一盆植物》《雨天的一百種玩法》《寫給外面的人》。\n\n第三本，沒有作者，也沒有出版社。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "plant",
+              "rain",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d79-003",
+          "name": "讀者.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "讀者",
+          "body": "最年長的讀者 84 歲，每天都來讀同一本書的同一頁。\n\n他說，那一頁有一棵樹。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d79-004",
+          "name": "書架.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "書架",
+          "body": "整座圖書館我最喜歡的書架，是最低的那一排，因為那是 Aera 的高度。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 80,
+      "owner": {
+        "name": "鄭天佑",
+        "role": "實習"
+      },
+      "files": [
+        {
+          "id": "d80-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,866 天・週日",
+          "title": "實習日記",
+          "body": "今天幫忙整理一箱沒有登錄的信。每一封信都寫著：「如果有一天，你能讀到這個」。\n\n沒有署名，沒有日期。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d80-002",
+          "name": "謠言.txt",
+          "type": "note",
+          "date": "第 9,867 天・週一",
+          "title": "謠言",
+          "body": "同學說，外面有毒、外面有怪物、外面什麼都沒有。\n\n我去問館長。館長說：「去看看，就知道了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "rumor",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d80-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，去看看。\n\n我把請假單折成一隻紙飛機，丟到了館長桌上。她笑了，把它撿起來簽了字，說：「飛得很準。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d80-004",
+          "name": "書香.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "書香",
+          "body": "新書的味道，舊書的味道，我都愛。但最愛的是還沒被翻開的味道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

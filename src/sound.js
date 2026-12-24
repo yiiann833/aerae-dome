@@ -211,10 +211,10 @@ export function onSoundStateChange(cb) {
   return () => _soundState.stateChangeCallbacks.delete(cb);
 }
 
-// ==================== 3D 相機聆聽者更新與空間衰減計算 ====================
-export function updateSoundListener(camera, nearDistanceM = 5.0) {
+// ==================== 3D 相機／被操控精靈聆聽者更新與空間衰減計算 ====================
+export function updateSoundListener(camera, nearDistanceM = 5.0, overrideListenerPos = null) {
   if (!camera) return;
-  const p = camera.position;
+  const p = overrideListenerPos || camera.position;
   _soundState.listenerPos.x = p.x;
   _soundState.listenerPos.y = p.y;
   _soundState.listenerPos.z = p.z;
@@ -1120,6 +1120,47 @@ export function resetSoundSimState() {
   _soundState.cooldownMap.clear();
 }
 
+export function silenceAllContinuousTracks() {
+  if (!_soundState.ctx) return;
+  const now = _soundState.ctx.currentTime;
+  for (const [, tr] of _soundState.wingTracks) {
+    if (tr.active) {
+      tr.gain.gain.setTargetAtTime(0, now, 0.04);
+      tr.active = false;
+      tr.inactiveSince = now;
+    }
+  }
+  for (const [, tr] of _soundState.chargeTracks) {
+    if (tr.active) {
+      tr.gain.gain.setTargetAtTime(0, now, 0.05);
+      tr.active = false;
+      tr.inactiveSince = now;
+    }
+  }
+  for (const [, tr] of _soundState.restTracks) {
+    if (tr.active) {
+      tr.gateGain.gain.setTargetAtTime(0, now, 0.05);
+      tr.active = false;
+      tr.inactiveSince = now;
+    }
+  }
+}
+
+// 操控模式單次狀態改變提示音（僅於狀態跨過門檻當下播放一次，音量嚴格低於既有基準）
+export function playPilotStateChangeCue(cueKey) {
+  if (!_soundState.unlocked || !_soundState.ctx || _soundState.muted) return;
+  if (!_checkEventCooldown(`pilotCue_${cueKey}`, 'pilot')) return;
+  const refPos = getListenerFrontTestPos(0.65);
+  if (cueKey === 'low_25') {
+    _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.G6, 0.0, 0.24, 0.065, 0.008, null, true);
+  } else if (cueKey === 'low_10') {
+    _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.G6, 0.0, 0.20, 0.070, 0.008, null, true);
+    _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.E6, 0.09, 0.26, 0.075, 0.008, null, true);
+  } else if (cueKey === 'zero_0') {
+    _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.C6, 0.0, 0.30, 0.070, 0.010, null, true);
+  }
+}
+
 // ==================== 單次事件音效（#3, #5, #6, #7, #8, #9, #10） ====================
 
 function _isSimFairyAudibleInNearTier(fairyId, pos) {
@@ -1215,6 +1256,7 @@ export function playDeskFault(pos, deskId = null) {
   if (!_soundState.unlocked || !_soundState.ctx) return;
   if (_isDeskDestroyed(deskId)) return;
   const isTest = deskId === null;
+  if (!isTest && _computeSpatialParams(pos, false).distGain <= 0.001) return;
   if (!_checkEventCooldown('deskFault', deskId !== null ? `desk_${deskId}` : 'test')) return;
 
   const cfg = SOUND_CONFIG.deskFault;
@@ -1321,6 +1363,7 @@ export function playBirth(pos, deskId = null) {
   if (!_soundState.unlocked || !_soundState.ctx) return;
   if (_isDeskDestroyed(deskId)) return;
   const isTest = deskId === '__test__';
+  if (!isTest && _computeSpatialParams(pos, false).distGain <= 0.001) return;
   const entityKey = deskId !== null && deskId !== undefined ? `desk_${deskId}` : 'spawn';
   if (!_checkEventCooldown('birth', entityKey)) return;
 
@@ -1593,6 +1636,26 @@ export function playAllSoundTestsSequentially(onStepCallback = null) {
   _soundState.demoTimers.push(endId);
 }
 
+// 11. 事實解鎖輕微提示音與最終之門開啟和弦（音量嚴格低於既有事件音基準）
+export function playFactUnlockHint() {
+  if (!_soundState.unlocked || !_soundState.ctx || _soundState.muted) return;
+  if (!_checkEventCooldown('factUnlock', 'ui')) return;
+  const refPos = getListenerFrontTestPos(0.65);
+  _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.E6, 0.0, 0.34, 0.12, 0.006, null, true);
+  _scheduleCrystalTone(refPos, SOUND_CONFIG.notes.A6, 0.075, 0.48, 0.14, 0.006, null, true);
+}
+
+export function playFinalDoorOpenSound() {
+  if (!_soundState.unlocked || !_soundState.ctx || _soundState.muted) return;
+  if (!_checkEventCooldown('finalDoorOpen', 'gate')) return;
+  const refPos = getListenerFrontTestPos(0.65);
+  const notes = ['C6', 'E6', 'G6', 'C7'];
+  const gains = [0.16, 0.14, 0.13, 0.11];
+  notes.forEach((n, idx) => {
+    _scheduleCrystalTone(refPos, SOUND_CONFIG.notes[n], idx * 0.09, 2.2, gains[idx], 0.025, null, true);
+  });
+}
+
 export const SoundEngine = {
   SOUND_CONFIG,
   initSoundSystemListeners,
@@ -1604,6 +1667,8 @@ export const SoundEngine = {
   setDeskDestroyedMuteState,
   syncDestroyedDesksAndMutedFairies,
   resetSoundSimState,
+  silenceAllContinuousTracks,
+  playPilotStateChangeCue,
   wingUpdate,
   chargeUpdate,
   restUpdate,
@@ -1614,6 +1679,8 @@ export const SoundEngine = {
   playDeskDestroyed,
   playBond,
   playBirth,
+  playFactUnlockHint,
+  playFinalDoorOpenSound,
   removeFairy,
   setMasterSoundVolume,
   getMasterSoundVolume,

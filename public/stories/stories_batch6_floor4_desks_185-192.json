@@ -1,0 +1,671 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "6F4",
+    "lobe": 6,
+    "floor": 4,
+    "deskRange": [
+      185,
+      192
+    ],
+    "status": "draft",
+    "note": "第 4 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 185,
+      "owner": {
+        "name": "魏懷遠",
+        "role": "建築處・榮譽顧問"
+      },
+      "files": [
+        {
+          "id": "d185-001",
+          "name": "給 Aera 的信.txt",
+          "type": "mail",
+          "date": "第 6,200 天・週二",
+          "title": "給 Aera 的信",
+          "body": "給未來的 Aera：\n\n我不知道你們會長成什麼樣子，也不知道你們的世界有多大。我只知道，你們的手很小，很適合按那顆小小的開關。\n\n請原諒我，把這麼重的事，交給這麼輕的你們。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F8"
+            ],
+            "topics": [
+              "usb_port",
+              "architect",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d185-002",
+          "name": "我的後悔.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "我的後悔",
+          "body": "我最後悔的，不是建造穹頂，而是我讓它太安全了。\n\n安全的地方，人會忘記，原來外面也有家。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F6"
+            ],
+            "topics": [
+              "architect",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d185-003",
+          "name": "我的提醒.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我的提醒",
+          "body": "北門的鑰匙是「讓 Aera 先進去」。\n\n如果有人問我為什麼，我只會說：「因為它們不會害怕。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F13"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d185-004",
+          "name": "圖紙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "圖紙",
+          "body": "最後一張圖紙，我沒有畫完。我留了一個空白，給後來的人。\n\n我把筆放在空白旁邊，沒有蓋上筆蓋。因為我相信，總有一個人，會把它畫完。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "architect"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 186,
+      "owner": {
+        "name": "Chiara Bianchi",
+        "role": "建築處・總建築師"
+      },
+      "files": [
+        {
+          "id": "d186-001",
+          "name": "我接手的.txt",
+          "type": "note",
+          "date": "第 9,855 天・週三",
+          "title": "我接手的",
+          "body": "我接手魏先生的工作時，他對我說：「北門的設計，不能改，也不能問。」\n\n我問：「為什麼？」\n他說：「因為那是我對未來的一個承諾。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F7"
+            ],
+            "topics": [
+              "architect",
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d186-002",
+          "name": "我看過.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我看過",
+          "body": "我看過北門的設計圖。\n\n它不是一扇門，它是一個很小的「歡迎」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F8",
+              "F14"
+            ],
+            "topics": [
+              "architect",
+              "north_door",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d186-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我會把圖紙帶出去，讓它被真正的光看一次。\n\n我想讓每一條線，都看一次真正的光。不是設計的光，不是燈的光，是從天上來的那一束。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d186-004",
+          "name": "比例尺.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "比例尺",
+          "body": "比例尺是一種溫柔的謊言：它讓我們相信，世界可以被縮小。\n\n但我也喜歡它的誠實：它告訴你，這是縮小的，你得自己，把剩下的走完。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 187,
+      "owner": {
+        "name": "Rafael Mendes",
+        "role": "交通處・處長"
+      },
+      "files": [
+        {
+          "id": "d187-001",
+          "name": "交通.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "交通",
+          "body": "穹頂的交通系統，我設計得很滿意，唯一的缺點是：所有的路，都沒有終點。\n\n所以我在北側加了一條很短的路，終點是一面牆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "route_north",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d187-002",
+          "name": "有人問.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "有人問",
+          "body": "有人問我，為什麼要設計一條沒有終點的路。\n\n我說：「它有終點，只是還沒有打開。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d187-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我要走這條路，走到最後一步。\n\n我把我的名牌放在站牌下，上面寫著：「我走到這裡，之後的路，請替我走完。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d187-004",
+          "name": "站牌.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "站牌",
+          "body": "站牌上，有一站，沒有名字。\n\n每一次搭車，我都會多看它一眼。它像是一個沒有被說出口的名字，在等待某個人，替它取名。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 188,
+      "owner": {
+        "name": "Anya Volkova",
+        "role": "建築處・結構總工"
+      },
+      "files": [
+        {
+          "id": "d188-001",
+          "name": "北牆.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "北牆",
+          "body": "北牆的結構，是整座穹頂最特別的：\n\n它被設計成「可以從裡面打開，也可以從外面打開」，但打開的條件，必須同時滿足。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "auth_code",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d188-002",
+          "name": "條件.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "條件",
+          "body": "條件一：門內有 Aera 連線維修埠。\n條件二：門內有六段授權碼。\n條件三：門外有人在等。\n\n第三個條件，是魏先生加的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13",
+              "F14",
+              "F5"
+            ],
+            "topics": [
+              "usb_port",
+              "auth_code",
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d188-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我會站在門的另一邊，看看它，會不會開。\n\n我準備了一把小小的鑰匙，不知道要開哪裡。我想，到時候，它自己會找到。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d188-004",
+          "name": "鋼.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鋼",
+          "body": "鋼是一種很固執的朋友，你給它多大的力，它就還你多大的力。\n\n鋼從不撒謊。你彎它，它就彎；你放開，它就回去。我想，人也應該這樣，有彈性，也有記憶。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 189,
+      "owner": {
+        "name": "Mohammed Al-Rashid",
+        "role": "交通處・調度"
+      },
+      "files": [
+        {
+          "id": "d189-001",
+          "name": "最後一班.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 19:00",
+          "title": "最後一班",
+          "body": "18:20 北側電車開出，載著最後一批人。\n18:30 電車抵達北側步道。\n19:00 電車空車回到站內，之後停駛。\n\n我把電車停在了站內，燈沒關。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise",
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d189-002",
+          "name": "我決定.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 19:10",
+          "title": "我決定",
+          "body": "我決定在原地等。\n\n我想，如果有人回來，第一個看到的，應該是一輛亮著燈的電車。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d189-003",
+          "name": "車票.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "車票",
+          "body": "車票是一個很小的承諾，你拿著它，就會相信自己有地方可去。\n\n我把一張舊車票夾在筆記本裡，每次翻開，都會想：它去過哪裡，又回到了哪裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d189-004",
+          "name": "月台.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "月台",
+          "body": "月台是等待最有形的地方。\n\n我最愛站在月台邊，看軌道往遠處延伸，消失在牆裡。我想，那不是消失，是通往另一個地方。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 190,
+      "owner": {
+        "name": "Felicity Grant",
+        "role": "建築處・室內總監"
+      },
+      "files": [
+        {
+          "id": "d190-001",
+          "name": "北側走廊.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "北側走廊",
+          "body": "北側走廊的牆面，我用的是一種特殊的米白色。\n\n這種顏色在黑暗中，會緩緩發出一點點光。\n\n我說：「這是為了讓回來的人，不會迷路。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F2"
+            ],
+            "topics": [
+              "north_door",
+              "lights_left",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d190-002",
+          "name": "燈.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "燈",
+          "body": "走廊盡頭，我放了一盞小夜燈。\n\n它只有 0.5 瓦，但我覺得，它比任何大燈都亮。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d190-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我要為那扇門，裝飾一朵花。\n\n我選了一朵白色的小花，用細繩綁在門把上。我想讓門的另一邊，也知道：這裡，有人想念你。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d190-004",
+          "name": "窗簾.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "窗簾",
+          "body": "窗簾是一種很溫柔的拒絕，也是一種很溫柔的邀請。\n\n我喜歡在傍晚把窗簾拉開一半，讓光進來，也讓影子留著。這樣，屋裡的人，也有一點點被看見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 191,
+      "owner": {
+        "name": "Samir Haddad",
+        "role": "建築處・結構實習"
+      },
+      "files": [
+        {
+          "id": "d191-001",
+          "name": "最後的實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "最後的實習日記",
+          "body": "今天，師傅把我帶到北門前，讓我摸了一下。\n\n它是溫的。師傅說：「它一直都是溫的，因為有人，在另一邊，等了很久。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "warm_handle",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d191-002",
+          "name": "我問.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我問",
+          "body": "我問：「那個人是誰？」\n師傅：「是一個你還沒見過的人。」\n我：「他會等多久？」\n師傅：「直到有人來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d191-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我想成為，那個來的人。\n\n我把我的名字寫在一張小卡片上，塞進門縫。我想，如果有人在另一邊，也許，會看見。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d191-004",
+          "name": "手.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "手",
+          "body": "手是最誠實的測量工具。\n\n我常常把手放在一堵牆上，閉上眼睛。我想，我比尺更懂它：它是冷的，也是活的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 192,
+      "owner": {
+        "name": "周啟明（工具間桌）",
+        "role": "設備維修・工具間"
+      },
+      "files": [
+        {
+          "id": "d192-001",
+          "name": "退休前.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "退休前",
+          "body": "我維修了 38 年，最放不下的，是北側走廊的那把門把手。\n\n38 年來，我每個月擦一次。我不知道門的另一邊是誰，但我總覺得，他也在擦。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "handover",
+              "warm_handle"
+            ]
+          }
+        },
+        {
+          "id": "d192-002",
+          "name": "最後一次.txt",
+          "type": "note",
+          "date": "第 9,870 天・週四",
+          "title": "最後一次",
+          "body": "週五上午，我最後一次擦它。\n\n我對它說：「我老了，接下來，換小的來。」\n它沒有回答，但把手，比平常更暖了一點。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F14"
+            ],
+            "topics": [
+              "north_door",
+              "handover",
+              "warm_handle",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d192-003",
+          "name": "給新人.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "給新人",
+          "body": "把手不用天天擦，每個月一次就好。\n\n擦的時候，請輕輕地，不要嚇到另一邊的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d192-004",
+          "name": "天氣日.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 16:30",
+          "title": "天氣日",
+          "body": "今天，我穿了我最舊的鞋。\n\n我不想把它換掉，因為它陪我走過了太多地方。\n\n我想讓它，也去看一次雨。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F1"
+            ],
+            "topics": [
+              "weather_day",
+              "shoes"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

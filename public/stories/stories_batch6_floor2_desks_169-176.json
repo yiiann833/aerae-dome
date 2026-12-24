@@ -1,0 +1,644 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "6F2",
+    "lobe": 6,
+    "floor": 2,
+    "deskRange": [
+      169,
+      176
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 169,
+      "owner": {
+        "name": "Sofia Petrov",
+        "role": "景觀"
+      },
+      "files": [
+        {
+          "id": "d169-001",
+          "name": "北側花園.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "北側花園",
+          "body": "北側花園的植物，每一株都向北傾斜，像有人在輕輕拉著它們。\n\n我問園藝組，他們說：「那是風。」我說：「這裡沒有風。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "wind",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d169-002",
+          "name": "植栽.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "植栽",
+          "body": "天氣日前一天，我在步道兩側種了一排小花，名字叫「歡迎」。\n\n是不是太早了，我也不知道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F5"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d169-003",
+          "name": "土.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "土",
+          "body": "穹頂的土是人造的，沒有味道。我常常把鼻子貼近，期待它突然有一天，有味道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d169-004",
+          "name": "水管.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "水管",
+          "body": "澆花的水管，每一個接頭都有一個小小的卡通貼紙。這是我偷偷貼的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 170,
+      "owner": {
+        "name": "杜鎮宇",
+        "role": "幕牆"
+      },
+      "files": [
+        {
+          "id": "d170-001",
+          "name": "玻璃檢測.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "玻璃檢測",
+          "body": "穹頂北側玻璃的老化指標，比其他三面低 40%。\n\n像是有人在另一邊，每天輕輕擦拭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6"
+            ],
+            "topics": [
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d170-002",
+          "name": "光.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "光",
+          "body": "北側玻璃上，每天傍晚 18:00 會出現一道很細的光。我們把它叫做「線」。\n\n許以恆說，那不是反光。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "outside_light",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d170-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，去看那道線的另一邊。\n\n我準備了一副墨鏡，也準備了一副望遠鏡。因為我不知道，那一邊，是太亮，還是太遠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d170-004",
+          "name": "清潔.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "清潔",
+          "body": "玻璃清潔工說，北側玻璃永遠最乾淨。他說：「是我擦的。」但他承認，他沒擦過那一面。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 171,
+      "owner": {
+        "name": "Aisha Bello",
+        "role": "地下管線"
+      },
+      "files": [
+        {
+          "id": "d171-001",
+          "name": "管線圖.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "管線圖",
+          "body": "北側有一條管線，穿過穹頂地基，通往外面。圖紙上標示：「備用」。\n\n備用什麼，沒有人知道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d171-002",
+          "name": "巡檢.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "巡檢",
+          "body": "巡檢北側管線時，管內有微弱的空氣流動，帶著一種泥土的味道。\n\n我立刻封好了管口，但那味道我忘不掉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "wind",
+              "north_door",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d171-003",
+          "name": "黑暗.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "黑暗",
+          "body": "地下沒有光，只有手電筒。我喜歡。因為黑暗裡，每一個聲音都更誠實。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d171-004",
+          "name": "回聲.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "回聲",
+          "body": "地下管道的回聲，會把你說過的話原樣還給你，晚三秒。\n\n我曾經對著管道喊：「你好嗎？」三秒後，它回答：「你好嗎？」我笑了，又覺得有點難過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 172,
+      "owner": {
+        "name": "Camila Rojas",
+        "role": "門禁"
+      },
+      "files": [
+        {
+          "id": "d172-001",
+          "name": "通行記錄.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:05",
+          "title": "通行記錄",
+          "body": "17:30 至 18:02，六道出口全部以集體模式通過。\n\n唯一的例外：北側維修門，18:05 開啟，18:20 關閉。通過人數：3,014。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F7",
+              "F9"
+            ],
+            "topics": [
+              "north_door",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d172-002",
+          "name": "設備狀態.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:00",
+          "title": "設備狀態",
+          "body": "20:00 K-9 啟動。全部門禁進入「密封模式」。\n\n密封模式的說明只有一行：「需六段授權碼與維修埠連線方可解除。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11",
+              "F13"
+            ],
+            "topics": [
+              "k9",
+              "auth_code",
+              "usb_port"
+            ]
+          }
+        },
+        {
+          "id": "d172-003",
+          "name": "刷卡聲.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "刷卡聲",
+          "body": "我最喜歡的聲音，是刷卡之後那一聲清脆的「嗶」。\n\n它的意思是：歡迎。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d172-004",
+          "name": "鑰匙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鑰匙",
+          "body": "我們有 12,000 把鑰匙，只有一把，是用來進入「走廊」的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 173,
+      "owner": {
+        "name": "魏安琪",
+        "role": "交通規劃"
+      },
+      "files": [
+        {
+          "id": "d173-001",
+          "name": "動線.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "動線",
+          "body": "天氣日的動線設計：避開電梯，使用步行，分六隊，每隊間隔 3 分鐘。\n\n最後一隊，預計 18:20 通過北門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "route_north",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d173-002",
+          "name": "備案.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "備案",
+          "body": "備案一：若中途下雨，所有人繼續前進。\n備案二：若有人不適，請就近回門內。\n備案三：若門打不開，請原地等待。\n\n備案三是議會要求加的，我覺得多餘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11"
+            ],
+            "topics": [
+              "north_door",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d173-003",
+          "name": "地圖.txt",
+          "type": "mail",
+          "date": "第 9,500 天・週五",
+          "title": "地圖",
+          "body": "地圖的邊界，是我畫過最長的一條線。因為它不是一個邊，而是一個願望。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d173-004",
+          "name": "自行車.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "自行車",
+          "body": "穹頂的自行車道上，沒有一輛車超過 15 公里。我們都不想太快抵達。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 174,
+      "owner": {
+        "name": "Yusuf Demirci",
+        "role": "升降設備"
+      },
+      "files": [
+        {
+          "id": "d174-001",
+          "name": "全電梯記錄.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:02",
+          "title": "全電梯記錄",
+          "body": "17:30–17:55 全部電梯下行。18:02 最後一部電梯回到 1 樓。\n\n之後電梯一直停在 1 樓，等人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d174-002",
+          "name": "電梯守則.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "電梯守則",
+          "body": "電梯守則：請勿獨自搭乘夜間最後一班。\n\n我最近每天晚上搭最後一班，只是為了確認它還在。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d174-003",
+          "name": "Aera.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "Aera",
+          "body": "一隻 Aera 常常搭電梯上上下下，不下車，只是看。\n\n我讓它搭，反正不收費。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d174-004",
+          "name": "鋼纜.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "鋼纜",
+          "body": "鋼纜是電梯最誠實的部分，它會在你最不期待的時候，告訴你它累了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 175,
+      "owner": {
+        "name": "呂雨婷",
+        "role": "建築裝飾"
+      },
+      "files": [
+        {
+          "id": "d175-001",
+          "name": "北側浮雕.txt",
+          "type": "note",
+          "date": "第 6,200 天・週二",
+          "title": "北側浮雕",
+          "body": "北側外牆的浮雕，是魏先生親自設計的：一隻很小的手，握著一個很大的插頭。\n\n我們都以為是裝飾。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F8"
+            ],
+            "topics": [
+              "usb_port",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d175-002",
+          "name": "換燈.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "換燈",
+          "body": "北側走廊的燈，每三個月會自動亮一次，亮 15 分鐘，然後熄滅。\n\n沒有人知道誰設定的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d175-003",
+          "name": "磁磚.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "磁磚",
+          "body": "磁磚的縫是最容易髒的地方。我愛它們，因為它們讓每一塊都有自己的邊界。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d175-004",
+          "name": "色彩.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "色彩",
+          "body": "整座穹頂只有一個顏色是我親自選的：北側走廊的米白。因為它最像光。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "outside_light"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 176,
+      "owner": {
+        "name": "Nikolai Orlov",
+        "role": "建築實習"
+      },
+      "files": [
+        {
+          "id": "d176-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天跟著師傅去擦北門把手。我伸手一摸，它是溫的。\n\n我說：「它是溫的。」師傅說：「它一直是溫的。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F6"
+            ],
+            "topics": [
+              "north_door",
+              "warm_handle"
+            ]
+          }
+        },
+        {
+          "id": "d176-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問題",
+          "body": "我問師傅：「如果有一天有人想從外面進來，我們要怎麼辦？」\n\n師傅說：「我們會把門打開。」我說：「可是門被 K-9 鎖了。」他說：「那就想辦法。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11",
+              "F13"
+            ],
+            "topics": [
+              "k9",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d176-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，去看雨，也想看門外面是什麼。\n\n我把安全帽留在桌上，帽子裡放了一張紙條：「我去看門外面了，如果有人問，說我很快回來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d176-004",
+          "name": "安全帽.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "安全帽",
+          "body": "安全帽我戴了一整年，才發現它從來沒有保護過我。它只是讓我覺得有人在乎。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

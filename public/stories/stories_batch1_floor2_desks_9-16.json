@@ -1,0 +1,656 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "1F2",
+    "lobe": 1,
+    "floor": 2,
+    "deskRange": [
+      9,
+      16
+    ],
+    "status": "draft",
+    "note": "第 2 層。clue 欄位定義同批次 1；本批次不含授權碼與上鎖桌機。"
+  },
+  "desks": [
+    {
+      "deskId": 9,
+      "owner": {
+        "name": "蘇曼",
+        "role": "議會秘書"
+      },
+      "files": [
+        {
+          "id": "d9-001",
+          "name": "議會紀錄（節錄）.txt",
+          "type": "note",
+          "date": "第 9,812 天・週二",
+          "title": "議會紀錄（節錄）",
+          "body": "第 112 次會議：是否公開 N-07 訊號。贊成 5、反對 4、棄權 3。決議：暫不公開，另行研議。\n\n會後有人說：「如果公開了，明天就會有三千人堵在北門。」沒有人反駁。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F4",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d9-002",
+          "name": "議會紀錄（節錄）.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "議會紀錄（節錄）",
+          "body": "第 127 次會議：通過「天氣日」方案。理由：與其讓大家各自胡思亂想，不如一次看完。\n\n附帶決議：此次活動不得提前公告目的地。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F3"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d9-003",
+          "name": "會議室預約.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "會議室預約",
+          "body": "明晚議會會議室預約取消。原因：全員外出。\n\n（我又改成：保留。萬一有人回來開會。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d9-004",
+          "name": "議事規則.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "議事規則",
+          "body": "議事規則第一條：任何決議都必須能被向後人解釋。\n\n我常想，後人是誰。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "council"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 10,
+      "owner": {
+        "name": "Daniel Okafor",
+        "role": "法務"
+      },
+      "files": [
+        {
+          "id": "d10-001",
+          "name": "風險評估.txt",
+          "type": "note",
+          "date": "第 9,845 天・週日",
+          "title": "風險評估",
+          "body": "若外部訊號為真，則「封閉」的法律依據不復存在。若訊號為假，則舉辦天氣日會造成短期恐慌。\n\n建議：同時準備兩份公告。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d10-002",
+          "name": "免責聲明（草稿）.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "免責聲明（草稿）",
+          "body": "「本次活動屬自願參加，參加者須自行承擔外出風險。」\n\n議會要求刪去「風險」兩個字。我刪了，但在最後一行加了一句：「若覺得不安，請待在門內。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d10-003",
+          "name": "回覆議會.txt",
+          "type": "mail",
+          "date": "第 9,866 天・週日",
+          "title": "回覆議會",
+          "body": "問：如果有人在外面不回來呢？\n答：那是他的自由。\n問：如果門關上了呢？\n答：門有一個手動開啟條件，請見 K-9 附則。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11",
+              "F13"
+            ],
+            "topics": [
+              "k9",
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d10-004",
+          "name": "契約.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "契約",
+          "body": "封頂契約一共 412 頁，我讀過 6 次。最後一頁只有一行：「期限：待定。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 11,
+      "owner": {
+        "name": "李昕怡",
+        "role": "公關"
+      },
+      "files": [
+        {
+          "id": "d11-001",
+          "name": "公告草案（未發出）.txt",
+          "type": "mail",
+          "date": "第 9,855 天・週三",
+          "title": "公告草案（未發出）",
+          "body": "草案一：「親愛的同仁，外面可能已經恢復。」\n草案二：「親愛的同仁，我們將舉辦一次戶外活動。」\n\n議會選了二。我沒有哭。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d11-002",
+          "name": "流言.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "流言",
+          "body": "最近有三種流言：一、外面有病毒；二、外面有人在等我們；三、這一切都是演練。\n\n我發現，最多人相信的是第三種。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "rumor",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d11-003",
+          "name": "標語.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "標語",
+          "body": "最後選出的標語：「看看天，再回家」。\n\n它被刪成了「看看天」。後面兩個字，我偷偷寫在了自己的便條上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d11-004",
+          "name": "簡報.txt",
+          "type": "note",
+          "date": "第 9,300 天・週一",
+          "title": "簡報",
+          "body": "每年的週年簡報，我都在最後一頁放一張外面的老照片，每年都被拿掉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 12,
+      "owner": {
+        "name": "Chidi Nwosu",
+        "role": "人資"
+      },
+      "files": [
+        {
+          "id": "d12-001",
+          "name": "在籍人數.log",
+          "type": "log",
+          "date": "第 9,870 天・週四",
+          "title": "在籍人數",
+          "body": "在籍：3,014 人。其中外出申請：3,014 人。缺席：0。\n\n這是我當人資 11 年來，第一次看到出席率 100%。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d12-002",
+          "name": "休假規則.txt",
+          "type": "note",
+          "date": "第 9,867 天・週一",
+          "title": "休假規則",
+          "body": "天氣日當天的「延遲到班」寬限，由 30 分鐘延長到 3 小時。\n\n理由欄只寫了：以防萬一。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d12-003",
+          "name": "員工手冊修訂.txt",
+          "type": "mail",
+          "date": "第 9,500 天・週五",
+          "title": "員工手冊修訂",
+          "body": "新增一條：「若遇不可預期的長時間外出，個人桌面物品須保持原狀，由總務代為保管。」\n\n沒有人知道這條是誰提的，它是第 8 版突然出現的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F9"
+            ],
+            "topics": [
+              "lights_left",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d12-004",
+          "name": "生日.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "生日",
+          "body": "今天有三位同事過生日。蛋糕分成十二塊，其中一塊永遠留給小綠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 13,
+      "owner": {
+        "name": "鍾美惠",
+        "role": "總務"
+      },
+      "files": [
+        {
+          "id": "d13-001",
+          "name": "採購單.log",
+          "type": "log",
+          "date": "第 9,862 天・週三",
+          "title": "採購單",
+          "body": "輕便鞋 3,014 雙，尺寸依在籍名冊。\n備註：鞋底需防滑、不得反光。\n\n我問為什麼不能反光。回覆：外面太亮。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "shoes",
+              "weather_day",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d13-002",
+          "name": "便當訂單.log",
+          "type": "log",
+          "date": "第 9,866 天・週日",
+          "title": "便當訂單",
+          "body": "週五晚餐 3,014 份，21:00 送達，送餐地點：大廳。\n\n備註：另加熱湯一鍋，保溫 6 小時。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d13-003",
+          "name": "桌面保管.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "桌面保管",
+          "body": "依手冊第 8 版，各桌面物品保持原狀，燈不關。\n\n我問：電費怎麼辦。回覆：算在議會頭上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d13-004",
+          "name": "咖啡機.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "咖啡機",
+          "body": "咖啡機修好了，是小吳修的。他說像在安慰一個哭過的人。\n\n他把耳朵貼在機器外殼上聽了很久，說它的馬達像一顆還在跳的心。我後來每天早上都會去摸一下它。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 14,
+      "owner": {
+        "name": "邵志遠",
+        "role": "保全"
+      },
+      "files": [
+        {
+          "id": "d14-001",
+          "name": "北側門禁紀錄.log",
+          "type": "log",
+          "date": "第 9,100 天・週四",
+          "title": "北側門禁紀錄",
+          "body": "北側維修門，近 765 個月無任何開啟紀錄，唯一的例外：每月 1 日 周啟明 進入走廊 15 分鐘（擦把手）。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d14-002",
+          "name": "最後一班巡邏.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 18:05",
+          "title": "最後一班巡邏",
+          "body": "18:00 全員出發，我跟在最後。北門的燈是綠色的，從來沒有這麼亮過。\n\n我伸手摸了一下把手，它是溫的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F9"
+            ],
+            "topics": [
+              "north_door",
+              "warm_handle",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d14-003",
+          "name": "鑰匙.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 18:10",
+          "title": "鑰匙",
+          "body": "我把北門的鑰匙放在桌上，用小綠的花盆壓著。\n\n如果有人需要它，請知道它不是用來開門的，是用來「進走廊」的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F13"
+            ],
+            "topics": [
+              "north_door",
+              "handover"
+            ]
+          }
+        },
+        {
+          "id": "d14-004",
+          "name": "夜班.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "夜班",
+          "body": "夜班最怕的不是黑，而是太安靜。安靜到你會開始聽牆的聲音。\n\n所以我習慣在值班室放一台收音機，只開小小的聲音，讓空氣有個東西可以靠。有時候，我覺得牆也在聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "north_door"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 15,
+      "owner": {
+        "name": "Rosa Delgado",
+        "role": "清潔"
+      },
+      "files": [
+        {
+          "id": "d15-001",
+          "name": "掃地記錄.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "掃地記錄",
+          "body": "北側走廊的地板永遠是乾淨的，不管我掃不掃。\n\n有一次我趁半夜去看，地上有一雙很小的腳印，不像是人的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F14"
+            ],
+            "topics": [
+              "north_door",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d15-002",
+          "name": "垃圾.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "垃圾",
+          "body": "天氣日前一天，垃圾量是平常的一半，因為大家都在整理自己的桌面。\n\n整理得很仔細，像要出遠門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d15-003",
+          "name": "小綠的葉子.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "小綠的葉子",
+          "body": "小綠掉了一片葉子，我撿起來看了很久。它是完整的，邊緣沒有一點破損。\n\n我把它夾進了日記裡。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d15-004",
+          "name": "拖把.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "拖把",
+          "body": "拖把是我最忠實的朋友，它從不問我為什麼要掃一個沒有灰塵的地。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 16,
+      "owner": {
+        "name": "Leo 7",
+        "role": "營運助理"
+      },
+      "files": [
+        {
+          "id": "d16-001",
+          "name": "Aera 日報（自動）.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 18:04",
+          "title": "Aera 日報（自動）",
+          "body": "本日 Aera 在崗 12 隻。\n17:58 全數回到桌機。\n18:03 全數同時抬頭，面向北方。\n18:04 無異常。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F7"
+            ],
+            "topics": [
+              "aera_behavior",
+              "north_door",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d16-002",
+          "name": "手寫備註.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "手寫備註",
+          "body": "Aera 們最近一直守在窗邊，不吃飯，不工作。我問它們怎麼了，它們不說話，只是把手伸向北邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7"
+            ],
+            "topics": [
+              "aera_behavior",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d16-003",
+          "name": "給 Aera 的備忘.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "給 Aera 的備忘",
+          "body": "如果我們沒有在 21:00 前回來，請先充電，不要等我們。\n\n（這封信我寫了三次，每次都想改成別的話。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d16-004",
+          "name": "最愛的 Aera.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "最愛的 Aera",
+          "body": "我最愛的那隻右翅有一小塊缺角，每次充電都先插我的筆電，然後才回自己的桌子。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

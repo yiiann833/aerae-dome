@@ -1887,20 +1887,81 @@ export function createSimNavigationPlanner(
       }
     }
 
-    // Case 3：任意網格座標備援（例如剛完成繞小圈或並肩微偏移後，或傍晚緊急返家時 bypass 冷節流確保不延誤）
+    // Case 3：任意網格座標備援（含操控精靈結束或按 H 自動返家時，從天井中央、戶外高空或任意 3D 位置安全銜接網格）
     const ignoreNames = effDeskId > 0 ? new Set([`collider_desk_${effDeskId}`]) : null;
+    const fromFree3D = Boolean(fairy._fromPlayerFreePos);
     let floorIdx = 0;
-    let bestDy = Infinity;
-    for (let f = 0; f < floors.length; f++) {
-      const dy = Math.abs(fairy.pos.y - (floors[f] + FLOOR_CRUISE_OFFSET_M));
-      if (dy < bestDy) {
-        bestDy = dy;
-        floorIdx = f;
+    let layerKey = 'floor_0';
+    let snapQueryXZ = { x: fairy.pos.x, z: fairy.pos.z };
+    let snapSearchRad = 10;
+    const prefixPts = [];
+
+    if (fromFree3D) {
+      snapSearchRad = 28;
+      prefixPts.push({ x: fairy.pos.x, y: fairy.pos.y, z: fairy.pos.z });
+      if (fairy._isOutdoor) {
+        // 檢查是否位於 2F 戶外中庭圓盤上 (r_ct <= 14.1m 且高度 >= 3.2m)
+        let onCourtyard2F = false;
+        if (fairy.pos.y >= 3.2) {
+          for (let ci = 0; ci < 6; ci++) {
+            const phi = ((30 + ci * 60) * Math.PI) / 180;
+            const cx = 79.0 * Math.sin(phi);
+            const cz = -79.0 * Math.cos(phi);
+            if (Math.hypot(fairy.pos.x - cx, fairy.pos.z - cz) <= 14.1) {
+              onCourtyard2F = true;
+              break;
+            }
+          }
+        }
+        floorIdx = onCourtyard2F ? 1 : 0;
+        layerKey = onCourtyard2F ? 'floor_1' : 'outdoor_ground';
+      } else {
+        let bestDy = Infinity;
+        for (let f = 0; f < floors.length; f++) {
+          const dy = Math.abs(fairy.pos.y - (floors[f] + FLOOR_CRUISE_OFFSET_M));
+          if (dy < bestDy) {
+            bestDy = dy;
+            floorIdx = f;
+          }
+        }
+        layerKey = `floor_${floorIdx}`;
+
+        // 若目前懸停於某座圓形屋的天井 shaft_k 內部 (r <= 9.15m)，先經由最近淨空 shaft 方位飛越陽台欄杆進入環形走廊
+        for (let lk = 1; lk <= 6; lk++) {
+          const lc = getLobeCenterXZ(lk);
+          const dLobe = Math.hypot(fairy.pos.x - lc.x, fairy.pos.z - lc.z);
+          if (dLobe <= 9.15) {
+            const rankedP = rankedEightShaftPortalsForPair(lk, fairy.pos, goalAnc.pos);
+            if (rankedP.length > 0) {
+              const p = rankedP[0];
+              const hopY = floors[floorIdx] + SHAFT_RAIL_HOP_OFFSET_M;
+              const cruiseY = floors[floorIdx] + FLOOR_CRUISE_OFFSET_M;
+              prefixPts.push(
+                { x: p.shaftXZ[0], y: fairy.pos.y, z: p.shaftXZ[1] },
+                { x: p.shaftXZ[0], y: hopY, z: p.shaftXZ[1] },
+                { x: p.balconyXZ[0], y: hopY, z: p.balconyXZ[1] },
+                { x: p.balconyXZ[0], y: cruiseY, z: p.balconyXZ[1] }
+              );
+              snapQueryXZ = { x: p.balconyXZ[0], z: p.balconyXZ[1] };
+            }
+            break;
+          }
+        }
       }
+    } else {
+      let bestDy = Infinity;
+      for (let f = 0; f < floors.length; f++) {
+        const dy = Math.abs(fairy.pos.y - (floors[f] + FLOOR_CRUISE_OFFSET_M));
+        if (dy < bestDy) {
+          bestDy = dy;
+          floorIdx = f;
+        }
+      }
+      layerKey = floorIdx === 0 && fairy._isOutdoor ? 'outdoor_ground' : `floor_${floorIdx}`;
     }
-    const layerKey = floorIdx === 0 && fairy._isOutdoor ? 'outdoor_ground' : `floor_${floorIdx}`;
+
     const grid = navRuntime.coarseGrids[layerKey];
-    const rc = snapToNearestUnblockedRC(grid, fairy.pos.x, fairy.pos.z, 10, grid?.reachableMask);
+    const rc = snapToNearestUnblockedRC(grid, snapQueryXZ.x, snapQueryXZ.z, snapSearchRad, grid?.reachableMask);
     if (!rc) return null;
 
     const goalBase = goalAnc.groupBaseKey || goalKey;
@@ -1962,10 +2023,17 @@ export function createSimNavigationPlanner(
     }
 
     if (!baseRoute) return null;
-    const full = [
-      { x: fairy.pos.x, y: floors[floorIdx] + FLOOR_CRUISE_OFFSET_M, z: fairy.pos.z },
-      ...baseRoute.points3D,
-    ];
+    const cruiseStartY = floors[floorIdx] + FLOOR_CRUISE_OFFSET_M;
+    const full = fromFree3D
+      ? [
+          ...prefixPts,
+          { x: snapQueryXZ.x, y: cruiseStartY, z: snapQueryXZ.z },
+          ...baseRoute.points3D,
+        ]
+      : [
+          { x: fairy.pos.x, y: cruiseStartY, z: fairy.pos.z },
+          ...baseRoute.points3D,
+        ];
     if (goalKey !== goalBase) {
       full.push({ ...goalAnc.pos });
     }
@@ -2245,9 +2313,35 @@ export function createSimNavigationPlanner(
     prewarmCoreRoutesSync();
   }
 
+  function setDynamicNorthGateAnchor(enabled, worldPos = { x: -2.2, y: 0.88, z: -122.35 }) {
+    const key = 'north_gate:port';
+    if (!enabled) {
+      anchors.delete(key);
+      return false;
+    }
+    // 僅註冊於執行期導航錨點表（不寫入 AI 隨機候選池，確保對模擬 RNG 序列零影響）
+    anchors.set(key, {
+      key,
+      kind: 'north_gate',
+      category: 'north_gate',
+      lobe: 6,
+      sector: 6,
+      floor: 1,
+      floorIndex: 0,
+      layerKey: 'outdoor_ground',
+      groupId: 'north_gate_grp',
+      groupBaseKey: key,
+      slotIndex: 0,
+      pos: { x: Number(worldPos.x), y: Number(worldPos.y), z: Number(worldPos.z) },
+      cruisePos: { x: Number(worldPos.x), y: FLOOR_CRUISE_OFFSET_M, z: Number(worldPos.z) },
+    });
+    return true;
+  }
+
   return {
     navRuntime,
     anchors,
+    setDynamicNorthGateAnchor,
     prewarmCoreRoutesSync,
     prewarmCoreRoutesAsync,
     isPrewarmComplete: () => isPrewarmComplete,

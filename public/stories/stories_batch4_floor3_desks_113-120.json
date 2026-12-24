@@ -1,0 +1,636 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "4F3",
+    "lobe": 4,
+    "floor": 3,
+    "deskRange": [
+      113,
+      120
+    ],
+    "status": "draft",
+    "note": "第 3 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 113,
+      "owner": {
+        "name": "Ravi Krishnan",
+        "role": "醫療・影像"
+      },
+      "files": [
+        {
+          "id": "d113-001",
+          "name": "胸腔片.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "胸腔片",
+          "body": "近 5 年，所有居民的胸腔片都顯示：肺容量略小於同齡預測值。\n\n報告上寫：「長期處於人工空氣中的正常現象」。我想補一句：「也許只是想念。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d113-002",
+          "name": "出行評估.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "出行評估",
+          "body": "評估結果：外出者的肺功能均足以在戶外活動 3 小時。\n\n議會要求報告上寫：「僅限 2 小時」。我不知道為什麼少一小時。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F10"
+            ],
+            "topics": [
+              "weather_day",
+              "vents"
+            ]
+          }
+        },
+        {
+          "id": "d113-003",
+          "name": "X 光.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "X 光",
+          "body": "X 光機最喜歡拍的，是一隻 Aera 的翅膀。薄薄的，像一片光。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d113-004",
+          "name": "暗房.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "暗房",
+          "body": "暗房裡的紅燈，是整座醫院最安靜的光。\n\n在暗房裡，我常常覺得，自己是在等待某個影像慢慢浮現。像是回憶，一點一點，變得清晰。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 114,
+      "owner": {
+        "name": "魏婉婷",
+        "role": "醫療・病歷"
+      },
+      "files": [
+        {
+          "id": "d114-001",
+          "name": "病歷封存.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:45",
+          "title": "病歷封存",
+          "body": "17:45 全院病歷封存完畢。\n\n最後一份病歷的備註欄寫著：「病人已痊癒，今日外出。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d114-002",
+          "name": "說明.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "說明",
+          "body": "我問病人：「你要去哪裡？」\n病人說：「去看天。」\n我說：「那你的病歷呢？」\n病人說：「放在這裡，等我回來再寫。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d114-003",
+          "name": "病歷夾.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "病歷夾",
+          "body": "病歷夾的顏色是藍色，因為議會說藍色讓人安心。\n\n我把藍色的病歷夾疊成一排，像一座小小的牆。後來我把它拆了，因為不想擋住窗。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d114-004",
+          "name": "簽名.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "簽名",
+          "body": "病歷上最難寫的，是最後那句：「出院」。\n\n每次寫下這個詞，我都會看一眼病人的眼睛。他們的表情，永遠是一種混合：高興，也有點不捨。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 115,
+      "owner": {
+        "name": "Chen Wei",
+        "role": "醫療・復健"
+      },
+      "files": [
+        {
+          "id": "d115-001",
+          "name": "走路.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "走路",
+          "body": "復健室的病人，最想做的一件事是：走很遠的路。\n\n一位老爺爺說：「我想走到沒有牆的地方。」我說：「那就先走到門口。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d115-002",
+          "name": "輪椅.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "輪椅",
+          "body": "天氣日當天，所有輪椅都被推到北側，由護理人員陪同。\n\n沒有人落下。這是我們這輩子，最整齊的一次出發。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F1"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d115-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，復健室關閉。\n門上貼著：「我們去走路了。」\n\n我把最舒服的拖鞋放在門口，並寫了一張字條：「歡迎回來，腳先休息。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d115-004",
+          "name": "拐杖.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "拐杖",
+          "body": "拐杖是整座穹頂最不愛說話的朋友。\n\n它陪我們走過很多路，卻從不說「我累了」。我常常向它敬一個禮。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 116,
+      "owner": {
+        "name": "Dolores Vega",
+        "role": "醫療・精神"
+      },
+      "files": [
+        {
+          "id": "d116-001",
+          "name": "病人說的夢.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "病人說的夢",
+          "body": "三位不同的病人，在不同的日子，描述了同一個夢：一扇很高的門，門外有人敲，三下一組。\n\n我沒有寫進病歷，因為我不確定那是夢。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "knock",
+              "north_door",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d116-002",
+          "name": "集體.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "集體",
+          "body": "集體的夢，是不是也算一種訊號？\n\n我把這個問題寫在牆上，沒有人回答。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d116-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假。\n我想親耳聽一次，那三下是什麼聲音。\n\n我預備了一副耳塞，也預備了一個空白的筆記本。因為我知道，我可能什麼都不想錯過，也可能什麼都不想記得。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "knock"
+            ]
+          }
+        },
+        {
+          "id": "d116-004",
+          "name": "安眠藥.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "安眠藥",
+          "body": "安眠藥最近的銷量下降了，因為大家都不想睡過頭。\n\n藥房的人說，最近有人會把藥原封不動地帶回來，說：「我今天沒有睡不著。」我看著那些小藥瓶，覺得世界好像變得輕了一點。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 117,
+      "owner": {
+        "name": "Yara Haddad",
+        "role": "食物・研發"
+      },
+      "files": [
+        {
+          "id": "d117-001",
+          "name": "種子庫.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "種子庫",
+          "body": "穹頂種子庫的最後一批種子，保存了 26 年。\n\n我試著種了一顆，它發芽了。不是因為光，而是因為有人每天對它說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "plant",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d117-002",
+          "name": "N-07 的包裹.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "N-07 的包裹",
+          "body": "N-07 寄來的包裹裡，有一顆種子，標籤寫著：「請種在窗邊，朝北。」\n\n我種了。它活了。小綠說，它是它的弟弟。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F7"
+            ],
+            "topics": [
+              "n07_signal",
+              "plant",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d117-003",
+          "name": "花.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "花",
+          "body": "花開的聲音，我聽不到，但我感覺得到。\n\n我把耳朵貼在花盆上，聽不到什麼，但我知道，它在用我聽不到的方式，說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d117-004",
+          "name": "土.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "土",
+          "body": "土壤的味道，是時間發酵的味道。\n\n我曾經把一把土放在鼻子前，聞了很久。它沒有任何氣味，但我告訴自己：這就是希望的味道。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 118,
+      "owner": {
+        "name": "Carlos Mendoza",
+        "role": "食物・倉儲"
+      },
+      "files": [
+        {
+          "id": "d118-001",
+          "name": "倉庫.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:00",
+          "title": "倉庫",
+          "body": "20:00 冷凍庫自動啟動「長期保存模式」。\n\n模式的說明只有一行：「若 72 小時內無人操作，轉為長期保存。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d118-002",
+          "name": "準備.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "準備",
+          "body": "天氣日當晚，我預備了 3,014 份熱湯，放在大廳。\n\n預計 21:00 送達，22:00 還沒有人來的話，就重新加熱。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d118-003",
+          "name": "麵包.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "麵包",
+          "body": "麵包師說：「麵包是最誠實的食物，你給它多少時間，它就給你多少味道。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d118-004",
+          "name": "冰.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "冰",
+          "body": "冰塊融化的聲音，我愛聽。\n\n每一塊冰，都在用自己的方式告別。我只是旁邊的人，負責聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 119,
+      "owner": {
+        "name": "Soo-jin Han",
+        "role": "食物・品管"
+      },
+      "files": [
+        {
+          "id": "d119-001",
+          "name": "食品檢驗.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "食品檢驗",
+          "body": "N-07 寄來的蜂蜜，檢驗結果：花粉來源為戶外野花，共 14 種。\n\n這代表外面有花，而且有蜜蜂。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d119-002",
+          "name": "嘗.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "嘗",
+          "body": "我把蜂蜜放在小碟子裡，每個人嘗一小口。\n\n一位老人嘗完，眼眶紅了。他說：「是小時候的味道。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F5"
+            ],
+            "topics": [
+              "outside_warmth",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d119-003",
+          "name": "檢驗報告.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "檢驗報告",
+          "body": "檢驗報告最後一行永遠是「合格」。我希望，有一天，它能寫「美味」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d119-004",
+          "name": "試吃.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "試吃",
+          "body": "試吃是一件很公平的事：每個人都可以選擇相信自己的舌頭。\n\n我們吃了太多被檢驗過的食物，卻很少吃一口，真正被人愛過的。所以，我最期待的試吃，是別人手裡遞過來的那一口。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 120,
+      "owner": {
+        "name": "Nils Eriksen",
+        "role": "食物・實習"
+      },
+      "files": [
+        {
+          "id": "d120-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "實習日記",
+          "body": "今天幫忙包裝 3,014 份便當。每份便當裡，我多放了一顆糖。\n\n我想，如果外面真的下雨，有人會需要甜的東西。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d120-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問題",
+          "body": "師傅，這些便當，為什麼要放北邊？\n\n師傅說：「因為最後的人，會從北邊回來。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F9"
+            ],
+            "topics": [
+              "return_promise",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d120-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我想看雨，也想吃一口雨裡的便當。\n\n我偷偷多帶了一個便當，如果遇到沒帶的人，可以分給他。這是我們這一行，最溫柔的默契。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d120-004",
+          "name": "圍裙.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "圍裙",
+          "body": "圍裙的口袋，總是藏著一顆糖。\n\n每次我伸手進口袋，找到那顆糖，就覺得今天不會太糟。所以我也在別人的口袋裡，偷偷放一顆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "1F3",
+    "lobe": 1,
+    "floor": 3,
+    "deskRange": [
+      17,
+      24
+    ],
+    "status": "draft",
+    "note": "第 3 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 17,
+      "owner": {
+        "name": "施美玲",
+        "role": "營運處・接待"
+      },
+      "files": [
+        {
+          "id": "d17-001",
+          "name": "訪客簿.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "訪客簿",
+          "body": "訪客簿上最後一個簽名是 26 年前的日期，筆跡很小：「我來看看。」\n\n沒有留名字。我把簿子翻到最後一頁，上面空了很多格。我每天都把筆放在旁邊。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d17-002",
+          "name": "歡迎光臨.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "歡迎光臨",
+          "body": "櫃檯的牌子寫著：「歡迎光臨」。\n我偷偷在背面加了一句：「歡迎回來」。\n\n我說不上為什麼要這樣做。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d17-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假。\n我把訪客簿留在桌面最顯眼的地方，萬一有人晚回。\n\n我還用小字寫在簿子的第一頁：「歡迎簽名，筆在旁邊。」我怕他們回來時不好意思開口。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d17-004",
+          "name": "花.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "花",
+          "body": "接待處的花每週換一次。花是人造的，水也是。但我每次都會澆。\n\n櫃檯的花瓶是一個舊的玻璃杯，杯底有一個小小的缺角。我一直沒換，因為它讓花看起來像是被人認真放過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 18,
+      "owner": {
+        "name": "Thomas Berger",
+        "role": "營運處・保險"
+      },
+      "files": [
+        {
+          "id": "d18-001",
+          "name": "風險條款.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "風險條款",
+          "body": "穹頂保險有一條奇怪的條款：「若居民於非例行情況下集體離開居住區，保險效力延續 100 年。」\n\n我問為什麼是 100 年，上司說：「因為議會希望它能比我們都久。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F9"
+            ],
+            "topics": [
+              "council",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d18-002",
+          "name": "理賠.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "理賠",
+          "body": "天氣日的團體意外險，保額調高了三倍。\n\n申請單上的「事由」一欄，我寫的是：「集體外出」。審核員沒問。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d18-003",
+          "name": "保單.txt",
+          "type": "mail",
+          "date": "第 9,500 天・週五",
+          "title": "保單",
+          "body": "我自己的保單受益人寫的是 Aera。保險公司說：「不能是機器。」我說：「那就是小綠。」他們說：「也不能是植物。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d18-004",
+          "name": "數字.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "數字",
+          "body": "數字不會說謊，但數字會選擇沉默。\n\n我做了二十二年的核保，看過無數個數字。最難算的，是一個人願意回來的機率。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 19,
+      "owner": {
+        "name": "呂思穎",
+        "role": "營運處・檔案"
+      },
+      "files": [
+        {
+          "id": "d19-001",
+          "name": "歸檔.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 17:20",
+          "title": "歸檔",
+          "body": "17:20 歸檔完成。所有文件已簽名、封存、放入保險櫃。\n\n最後一份文件的標題是：「待辦：回來後再處理」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d19-002",
+          "name": "議會原件.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "議會原件",
+          "body": "議會第 127 次會議的原件上，有一行被用橡皮擦擦過、但仍然看得出來的字：「不能告訴孩子們，萬一是空歡喜。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d19-003",
+          "name": "檔案櫃.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "檔案櫃",
+          "body": "檔案櫃的鑰匙共 7 把，我有 1 把，另外 6 把在各屋手上。\n\n我沒問過那是什麼的鑰匙，因為怕答案是「一個很重要的東西」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13"
+            ],
+            "topics": [
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d19-004",
+          "name": "橡皮擦.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "橡皮擦",
+          "body": "橡皮擦屑從來沒有被我丟掉。我把它收在一個小盒子裡，叫它「被擦掉的話」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 20,
+      "owner": {
+        "name": "Marcus Webb",
+        "role": "營運處・接線"
+      },
+      "files": [
+        {
+          "id": "d20-001",
+          "name": "電話記錄.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "電話記錄",
+          "body": "封頂後的 26 年，總機接到的外線來電為 0。\n\n第 9,843 天 03:12，總機的指示燈亮了 0.4 秒，之後恢復正常。沒有聲音。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F4",
+              "F5"
+            ],
+            "topics": [
+              "n07_signal",
+              "daily_code"
+            ]
+          }
+        },
+        {
+          "id": "d20-002",
+          "name": "我聽到的.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "我聽到的",
+          "body": "那 0.4 秒裡，我確定聽見了一聲很輕的：「喂？」\n\n我說我聽錯了。我同事沒有說話。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d20-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假。\n我把話筒放在桌上，沒有掛上。萬一有人打來。\n\n桌上那隻 Aera 站在話筒旁，一動也不動。我想它大概也在等一個聲音。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d20-004",
+          "name": "電話線.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "電話線",
+          "body": "我最愛的聲音是電話線被接通的「喀」。那是等待結束的聲音。\n\n「喀」之後，通常是一個人說：「喂，你好嗎？」我在這個位置坐了十一年，這句話，我只聽過同事對彼此說。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 21,
+      "owner": {
+        "name": "白佩珊",
+        "role": "營運處・活動"
+      },
+      "files": [
+        {
+          "id": "d21-001",
+          "name": "天氣日流程.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "天氣日流程",
+          "body": "16:30 發放外套與輕便鞋\n17:30 大廳集合\n18:00 分六隊出發\n18:20 抵達北側步道\n19:00 自由活動\n20:15 返回\n\n流程表最後一欄「備註」，議會要求留白。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F3"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d21-002",
+          "name": "彩帶.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "彩帶",
+          "body": "我準備了 3,014 條小彩帶，每條上面各寫一個名字。\n\n想法是：如果門外有人，我們可以把彩帶綁在門上，讓他們知道我們來了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F5"
+            ],
+            "topics": [
+              "weather_day",
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d21-003",
+          "name": "清單.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "清單",
+          "body": "還缺的東西：雨傘（不得攜帶）、帽子（備用）、笑容（充足）。\n\n清單最後一行是我偷偷加的：「一點點勇氣」。我把它劃掉，又寫了回去，劃掉，又寫回去，最後留著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "umbrella"
+            ]
+          }
+        },
+        {
+          "id": "d21-004",
+          "name": "氣球.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "氣球",
+          "body": "氣球不能帶進穹頂外，因為議會說：「怕它們飛走。」我說：「那就讓它們飛。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 22,
+      "owner": {
+        "name": "Kenji Watanabe",
+        "role": "營運處・環境"
+      },
+      "files": [
+        {
+          "id": "d22-001",
+          "name": "溫濕度.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "溫濕度",
+          "body": "穹頂 26.0 度，濕度 52%，連續 9,860 天，波動小於 ±0.3。\n\n只有北側走廊的數據，每週有一次無法解釋的跳動：+0.4 度，持續 15 分鐘。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F6"
+            ],
+            "topics": [
+              "north_door",
+              "outside_warmth",
+              "warm_handle"
+            ]
+          }
+        },
+        {
+          "id": "d22-002",
+          "name": "推測.txt",
+          "type": "note",
+          "date": "第 9,866 天・週日",
+          "title": "推測",
+          "body": "我的推測：北門的另一側有熱源，而且是有人在維持的。\n\n我沒有寫進正式報告，因為我不想看起來像在做夢。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F5"
+            ],
+            "topics": [
+              "north_door",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d22-003",
+          "name": "溫度計.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "溫度計",
+          "body": "溫度計最誠實，因為它從不假裝感受。\n\n它被放在窗邊，被陽光（其實是燈光）照得有點暖。我每天都對它說：「今天也辛苦了。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d22-004",
+          "name": "風.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "風",
+          "body": "穹頂內沒有風，所以我們學會了用想像吹它。\n\n我在窗邊貼了一張小小的風車貼紙，它當然不會轉。但每次我經過，都會輕輕吹一口氣，看它是不是想動。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "wind"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 23,
+      "owner": {
+        "name": "葉芷涵",
+        "role": "營運處・助理"
+      },
+      "files": [
+        {
+          "id": "d23-001",
+          "name": "最後的下午.txt",
+          "type": "diary",
+          "date": "第 9,871 天・週五 17:00",
+          "title": "最後的下午",
+          "body": "15:30 我把所有桌上的燈都檢查了一遍。\n16:00 我把小綠移到窗邊，讓它能看到北邊。\n17:00 我寫下這段日記。\n\n如果有人讀到這段，請把小綠轉回去，它會不開心。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "lights_left",
+              "plant",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d23-002",
+          "name": "問知秋.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問知秋",
+          "body": "我：為什麼天氣日要留燈？\n知秋：議會說，是為了讓它們知道我們會回來。\n我：它們是誰？\n知秋：Aera。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F14"
+            ],
+            "topics": [
+              "lights_left",
+              "aera_behavior",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d23-003",
+          "name": "自己.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "自己",
+          "body": "我把自己的名牌放在桌上，面朝上。\n如果有人找我，請從這裡開始。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d23-004",
+          "name": "便利貼.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "便利貼",
+          "body": "整張桌子上最多的是便利貼。每一張都在說：「別忘了。」\n\n其中一張寫著：「記得澆水」，另一張寫著：「記得笑」，還有一張，字太小，我看了很久才認出來：「記得回來」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "memory"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 24,
+      "owner": {
+        "name": "Dev Patel",
+        "role": "營運處・見習"
+      },
+      "files": [
+        {
+          "id": "d24-001",
+          "name": "見習日記.txt",
+          "type": "diary",
+          "date": "第 9,867 天・週一",
+          "title": "見習日記",
+          "body": "今天第一次看見議會的人走進北側走廊。他們沒有說話，只是一個一個摸了摸牆。\n\n我問那是什麼意思。老人說：「在跟它道別。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F9"
+            ],
+            "topics": [
+              "north_door",
+              "council",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d24-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "問題",
+          "body": "如果門外真的有人，他們會長什麼樣子？\n\n我在日記上畫了一個，很高、很瘦，手裡拿著一盞燈。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5"
+            ],
+            "topics": [
+              "drawing",
+              "n07_signal"
+            ]
+          }
+        },
+        {
+          "id": "d24-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "請假",
+          "body": "週五請假，我想看一眼外面。\n\n我把鞋子擦得很亮，又覺得太亮不好，就踩了一下地毯，讓它看起來像是走過一些路。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d24-004",
+          "name": "咖啡.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "咖啡",
+          "body": "咖啡機又被我弄壞了。周師傅說：「沒關係，它也想休息。」\n\n它發出一聲很長的嘆息，像是一個累了一整天的人。我道歉，它沒有原諒我，但也沒有計較。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

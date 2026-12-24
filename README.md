@@ -1,6 +1,7 @@
-# 3D 生態模擬與世界檢視器
+# After the Dome
+空靈 Aerae 的世界
 
-以 Vite + Three.js 建構的即時 3D 建築生態檢視與規則模擬專案，搭配純 JavaScript 可重現種子規則引擎、分層 A* 導航網格與 Web Audio API 即時合成音效系統。
+以 Vite + Three.js 建構的即時 3D 建築生態檢視與規則模擬專案，搭配純 JavaScript 可重現種子規則引擎、分層 A* 導航網格與 Web Audio API 即時合成音效系統。這個世界住著名為 Aerae 的機械精靈（單數 Aera，中文「空靈」），約 10 公分高，半透明銀袍，以薄膜太陽能翅膀與 USB 充電維生。
 
 ---
 
@@ -107,11 +108,18 @@ blender -b -P blender/verify_glb.py -- --stage D
 
 ## 授權聲明
 
-Copyright (c) 2026 yiiann833. All rights reserved.
+Copyright (c) 2026 yiiann. All rights reserved.
 
-原始碼與素材為作者所有，未經許可不得重製或散布（詳見 `LICENSE`）。
+本專案原始碼與內容僅供檢視，未經作者書面許可，不得複製、修改、散布或用於商業用途（詳見 `LICENSE`）。
 
 第三方程式庫與解碼器聲明：
 - `three`（`0.187.0`）：MIT License
 - `public/draco/`（Google Draco WebAssembly / JS 解碼器）：Apache License 2.0
 
+---
+
+## 作者
+
+yiiann
+
+保留所有權利，見 `LICENSE`。

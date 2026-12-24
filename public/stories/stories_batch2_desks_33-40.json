@@ -1,0 +1,651 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": 2,
+    "lobe": 2,
+    "floor": 1,
+    "deskRange": [
+      33,
+      40
+    ],
+    "status": "draft",
+    "note": "第 9,871 天為週五。clue 欄位定義同批次 1；codeFragment 為授權碼段。desk.lock 表示需先輸入密碼才能閱讀。"
+  },
+  "desks": [
+    {
+      "deskId": 33,
+      "owner": {
+        "name": "陳立群",
+        "role": "能源處處長"
+      },
+      "files": [
+        {
+          "id": "d33-001",
+          "name": "K-9 程序說明.txt",
+          "type": "note",
+          "date": "第 9,400 天・週三",
+          "title": "K-9 程序說明",
+          "body": "穹頂密封程序 K-9：換氣口關閉的同一秒，鎖定全部出入口，包含未列管的出口。解除只能手動，需六段授權碼，分由六個部門保管。設計目的：防止外部污染。",
+          "clue": {
+            "unlocks": [
+              "F10"
+            ],
+            "supports": [
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "vents",
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d33-002",
+          "name": "最後的巡檢.txt",
+          "type": "diary",
+          "date": "第 9,871 天・週五 17:10",
+          "title": "最後的巡檢",
+          "body": "電廠全部設成自動，鑰匙放在桌上。反正預報只下兩個小時的雨，我們會回來的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d33-003",
+          "name": "備用電池櫃.txt",
+          "type": "mail",
+          "date": "第 9,650 天・週一",
+          "title": "備用電池櫃",
+          "body": "櫃子的密碼不要貼在櫃子上。我貼在這裡：0731。櫃裡信封上寫著第 2 段授權碼：1。看完請撕掉。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ],
+            "codeFragment": {
+              "segment": 2,
+              "value": "1"
+            }
+          },
+          "links": [
+            {
+              "deskId": 71,
+              "fileId": "d71-001"
+            }
+          ]
+        },
+        {
+          "id": "d33-004",
+          "name": "電費.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "電費",
+          "body": "整座穹頂一年的電費，等於一座小城。有人說這是浪費，我說這是呼吸。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 34,
+      "owner": {
+        "name": "林怡君",
+        "role": "水處理工程師"
+      },
+      "files": [
+        {
+          "id": "d34-001",
+          "name": "水質日報.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "水質日報",
+          "body": "北側排水口水質異常好，導電率偏低，像沒經過循環系統的水。已記錄，無人追問。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "north_door",
+              "outside_water"
+            ]
+          }
+        },
+        {
+          "id": "d34-002",
+          "name": "三號水槽.txt",
+          "type": "note",
+          "date": "第 9,300 天・週一",
+          "title": "三號水槽",
+          "body": "封頂前最後一場雨的水收在三號水槽，已經 26 年。喝起來只是水，但大家都不肯喝。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "rain",
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d34-003",
+          "name": "去看雨.txt",
+          "type": "diary",
+          "date": "第 9,868 天・週二 22:10",
+          "title": "去看雨",
+          "body": "週五我想把手伸進真正的雨裡。小孩子都知道怎麼做，我們忘了。\n\n我小時候在雨裡跑過，我記得鞋子灌滿水的聲音。現在的孩子只在課本裡見過，他們問我：「是涼的嗎？」我說，是涼的，而且會一直下。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "rain"
+            ]
+          }
+        },
+        {
+          "id": "d34-004",
+          "name": "北側管線.log",
+          "type": "log",
+          "date": "第 9,855 天・週三",
+          "title": "北側管線",
+          "body": "北側有一條不在管線圖上的細管，通往外牆。通電，也通水，每個月自己亮一次綠燈。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 35,
+      "owner": {
+        "name": "Gabriel Okonkwo",
+        "role": "電工"
+      },
+      "files": [
+        {
+          "id": "d35-001",
+          "name": "配電備註.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "配電備註",
+          "body": "北側維修門自帶獨立電路，永遠有電。圖紙上沒有，我每個月量，確實有電。是誰留的？",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F8"
+            ],
+            "topics": [
+              "north_door",
+              "architect"
+            ]
+          }
+        },
+        {
+          "id": "d35-002",
+          "name": "巡線.log",
+          "type": "log",
+          "date": "第 9,862 天・週三",
+          "title": "巡線",
+          "body": "所有維修埠的指示燈都是綠色，只有北邊那一個閃橘，像在等人。\n\n我拿萬用表量過它的針腳，電壓比其他的穩，像有人每天在另一頭幫它備著。我跟自己說，這是設計。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14",
+              "F7"
+            ],
+            "topics": [
+              "usb_port",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d35-003",
+          "name": "配電室的 Aera.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "配電室的 Aera",
+          "body": "一隻 Aera 把自己插進備用維修埠，燈由橘轉綠。我把它拔下來，它又插回去，三次。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "usb_port",
+              "aera_behavior"
+            ]
+          }
+        },
+        {
+          "id": "d35-004",
+          "name": "午餐.txt",
+          "type": "note",
+          "date": "第 9,810 天・週日",
+          "title": "午餐",
+          "body": "今天的便當是小綠送的。（小綠不會送便當，是知秋。）\n\n知秋說，便當是她訂的，小綠只是順便被放在旁邊。可是小綠旁邊的那份，永遠是最後被吃掉的。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 36,
+      "owner": {
+        "name": "蔡明哲",
+        "role": "系統測試"
+      },
+      "files": [
+        {
+          "id": "d36-001",
+          "name": "K-9 測試報告.log",
+          "type": "log",
+          "date": "第 6,210 天・週五",
+          "title": "K-9 測試報告",
+          "body": "測試：密封後，以一般門禁卡試開所有出口。結果：全數失敗，包含北側維修門。結論：符合設計。",
+          "clue": {
+            "unlocks": [
+              "F11"
+            ],
+            "supports": [
+              "F10"
+            ],
+            "topics": [
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d36-002",
+          "name": "K-9 備註.txt",
+          "type": "note",
+          "date": "第 6,215 天・週三",
+          "title": "K-9 備註",
+          "body": "有人提議留一個「可從外側開啟」的出口，被否決，理由：外側不安全。沒有人問過：如果外面變安全了呢。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F11",
+              "F6"
+            ],
+            "topics": [
+              "k9",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d36-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,870 天・週四",
+          "title": "請假",
+          "body": "週五請假，去看雨。\n\n理由欄只寫了這一句，主管批准的時候，連問都沒問。這是我第一次請假被這麼爽快地批准。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d36-004",
+          "name": "測試機房.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "測試機房",
+          "body": "機房的風扇聲像海。我沒看過海。\n\n他們說海就是很多很多的水，一直延伸到看不見的地方。我想，大概就像機房的盡頭，只是沒有牆。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 37,
+      "owner": {
+        "name": "Mariam Haddad",
+        "role": "實習生"
+      },
+      "files": [
+        {
+          "id": "d37-001",
+          "name": "實習日記.txt",
+          "type": "diary",
+          "date": "第 9,866 天・週日",
+          "title": "實習日記",
+          "body": "K-9 的原始碼是 26 年前寫的，最後一行註解是：「等外面好了再改。」誰寫的？不知道，署名被刪了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F10"
+            ],
+            "topics": [
+              "k9",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d37-002",
+          "name": "問主管.txt",
+          "type": "mail",
+          "date": "第 9,867 天・週一",
+          "title": "問主管",
+          "body": "我：K-9 不能改嗎？主管：不能，需要六段授權碼。我：六段在哪？主管：分在六個部門。我：那乾脆不要開。主管：對，這就是設計。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10"
+            ],
+            "topics": [
+              "auth_code",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d37-003",
+          "name": "週五的鞋.txt",
+          "type": "note",
+          "date": "第 9,869 天・週三",
+          "title": "週五的鞋",
+          "body": "買了一雙白色的鞋，因為想在泥巴上走。\n\n鞋底是淺色的，專門挑的。我想知道，泥巴會不會把它弄髒，還是會讓它變得更像一雙真正的鞋。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "weather_day",
+              "shoes"
+            ]
+          }
+        },
+        {
+          "id": "d37-004",
+          "name": "咖啡.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "咖啡",
+          "body": "咖啡機又壞了。周師傅說，那不叫壞，那叫休息。\n\n我提議把它修好，周師傅搖頭：「它休息一下，我們也休息一下。」從那天起我學會了，有些東西不用修。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 38,
+      "owner": {
+        "name": "金泰勳",
+        "role": "變電站值班"
+      },
+      "files": [
+        {
+          "id": "d38-001",
+          "name": "值班日誌.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 20:01",
+          "title": "值班日誌",
+          "body": "17:50 全員從大廳出發，步伐很整齊。18:00 換氣口開啟。19:30 負載正常。20:00 K-9 啟動。20:01 北側外門負載歸零。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F10",
+              "F11"
+            ],
+            "topics": [
+              "k9",
+              "vents",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d38-002",
+          "name": "沒有交班.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 19:00",
+          "title": "沒有交班",
+          "body": "交班人說他會在 20:30 回來。我留了熱茶。\n\n我把茶放在保溫瓶裡，貼了便條：「如果你比我先回來，先喝。」到現在，它應該已經涼了很久。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d38-003",
+          "name": "備用發電機.txt",
+          "type": "note",
+          "date": "第 9,600 天・週日",
+          "title": "備用發電機",
+          "body": "備用發電機每個月啟動一次，已經啟動 330 次，一次都沒有用過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d38-004",
+          "name": "北邊的聲音.txt",
+          "type": "note",
+          "date": "第 9,805 天・週二",
+          "title": "北邊的聲音",
+          "body": "半夜聽見北邊有規律的敲擊，三下一組。想是水管。\n\n我隔天問水電組，他們說北側沒有管線。我說那就是風。他們說穹頂裡沒有風。我們都不說話了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F12"
+            ],
+            "topics": [
+              "north_door",
+              "knock"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 39,
+      "owner": {
+        "name": "Elena Rossi",
+        "role": "太陽能場"
+      },
+      "files": [
+        {
+          "id": "d39-001",
+          "name": "發電量.log",
+          "type": "log",
+          "date": "第 9,860 天・週一",
+          "title": "發電量",
+          "body": "穹頂內的日射量永遠 100%。不累，也不像是真的。\n\n薄膜在這種光下表現總是平平。許以恆說，光是無聊的，因為它沒有什麼可以對比。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6"
+            ],
+            "topics": [
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d39-002",
+          "name": "薄膜.txt",
+          "type": "note",
+          "date": "第 9,850 天・週五",
+          "title": "薄膜",
+          "body": "許以恆的薄膜樣品 77，在北側玻璃邊測到了一道很細的光，不是燈。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F6",
+              "F7"
+            ],
+            "topics": [
+              "outside_light",
+              "north_door"
+            ]
+          }
+        },
+        {
+          "id": "d39-003",
+          "name": "外套.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "外套",
+          "body": "通知：換氣口開啟時請帶薄外套。我把外套放在桌上了，因為我還不信。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "weather_day",
+              "vents"
+            ]
+          }
+        },
+        {
+          "id": "d39-004",
+          "name": "小綠.txt",
+          "type": "note",
+          "date": "第 9,780 天・週五",
+          "title": "小綠",
+          "body": "小綠的葉子朝北。我朝南。\n\n整層樓只有它不挑日子。我也想學，但是我的脖子轉不了那麼遠。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "plant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 40,
+      "owner": {
+        "name": "馬淑芬",
+        "role": "能源處行政"
+      },
+      "files": [
+        {
+          "id": "d40-001",
+          "name": "週五行程.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "週五行程",
+          "body": "15:00 下班，17:30 大廳。我把家裡的燈關了，又開了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d40-002",
+          "name": "議會附註.txt",
+          "type": "mail",
+          "date": "第 9,868 天・週二",
+          "title": "議會附註",
+          "body": "議會要求公告上不得寫目的地。我問為什麼，回覆：怕大家太期待。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day",
+              "route_north"
+            ]
+          }
+        },
+        {
+          "id": "d40-003",
+          "name": "授權碼保管制度.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "授權碼保管制度",
+          "body": "六個部門各自保管一段，彼此不得知道內容。我的任務是提醒大家：不要寫在桌上。大家都寫在桌上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d40-004",
+          "name": "零食.txt",
+          "type": "note",
+          "date": "第 9,820 天・週三",
+          "title": "零食",
+          "body": "有人把糖放進了咖啡機水箱，周師傅說不是他。\n\n周師傅發誓不是他，而他整個早上都在笑。真相永遠在糖罐裡，而我們誰都不去看。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

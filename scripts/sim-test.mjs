@@ -19,6 +19,8 @@ import {
 } from '../src/sim/index.js';
 import { createSimNavigationPlanner } from '../src/nav/simNav.js';
 import { preprocessColliders, segmentClearOfColliders3D, NAV_CONSTANTS } from '../src/nav/navCore.js';
+import { createLocalWorldAuthority } from '../src/worldAuthority.js';
+import { migrateSaveRecord, SAVE_SCHEMA_VERSION } from '../src/storage.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const markersPath = path.resolve(__dirname, '../public/world_markers.json');
@@ -114,6 +116,52 @@ function testDeterminismAndRun300Days() {
     JSON.stringify(simMidA.serialize()),
     JSON.stringify(simMidB.serialize()),
     'serialize() / deserialize() 還原後接續模擬必須與未中斷模擬完全一致'
+  );
+
+  // 驗證 LocalWorldAuthority + buildSavePayload / applySavePayload（含日間飛行途中存讀檔、已發現故事檔案與版本欄位）
+  const authStraight = createLocalWorldAuthority({
+    seed: TEST_SEED,
+    preset: 'medium',
+    desks: desksCatalog,
+    navData: navJson,
+    colliders: rawColliders,
+    ringProps: ringPropsCatalog,
+    courtProps: courtPropsCatalog,
+  });
+  const midDayTicks = Math.round(12.28 * TICKS_PER_GAME_DAY); // 白天飛行與活動期間存檔
+  const tailTicks = Math.round(17.72 * TICKS_PER_GAME_DAY);
+  authStraight.stepFixedTicks(midDayTicks);
+  authStraight.markStoryFileDiscovered('d17-001');
+  authStraight.markStoryFileDiscovered('d1-002');
+  const exportedJson = JSON.stringify(
+    authStraight.buildSavePayload({
+      markedDeskId: 18,
+      settings: { quality: 'medium', masterVolume: 0.35 },
+    })
+  );
+  authStraight.stepFixedTicks(tailTicks);
+
+  const authReloaded = createLocalWorldAuthority({
+    seed: 12345,
+    preset: 'small',
+    desks: desksCatalog,
+    navData: navJson,
+    colliders: rawColliders,
+    ringProps: ringPropsCatalog,
+    courtProps: courtPropsCatalog,
+  });
+  const parsedSave = migrateSaveRecord(JSON.parse(exportedJson));
+  assert.equal(parsedSave.schemaVersion, SAVE_SCHEMA_VERSION, '存檔必須包含版本欄位 schemaVersion');
+  const restoredSave = authReloaded.applySavePayload(parsedSave);
+  assert.equal(restoredSave.markedDeskId, 18, '存檔應保留標記桌機');
+  assert.equal(authReloaded.isStoryFileDiscovered('d17-001'), true, '讀檔後應還原已發現檔案 d17-001');
+  assert.equal(authReloaded.getDiscoveryProgress().discoveredCount, 2, '讀檔後應還原已發現總數');
+  authReloaded.stepFixedTicks(tailTicks);
+
+  assert.equal(
+    JSON.stringify(authStraight.serialize()),
+    JSON.stringify(authReloaded.serialize()),
+    '透過 LocalWorldAuthority 存檔與讀檔後，同種子模擬結果必須與未存讀檔時 100% 一致'
   );
 
   return {

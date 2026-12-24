@@ -1,0 +1,642 @@
+{
+  "version": 2,
+  "meta": {
+    "batch": "3F4",
+    "lobe": 3,
+    "floor": 4,
+    "deskRange": [
+      89,
+      96
+    ],
+    "status": "draft",
+    "note": "第 4 層。不含授權碼、不含 F12 支持。"
+  },
+  "desks": [
+    {
+      "deskId": 89,
+      "owner": {
+        "name": "Anselm Weber",
+        "role": "圖書館・館長室"
+      },
+      "files": [
+        {
+          "id": "d89-001",
+          "name": "館長的話.txt",
+          "type": "note",
+          "date": "第 9,870 天・週四",
+          "title": "館長的話",
+          "body": "如果有一天，圖書館的燈只剩下一盞，請讓它亮在北邊。\n\n因為所有的書，最終都在尋找一扇門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F7",
+              "F2"
+            ],
+            "topics": [
+              "north_door",
+              "lights_left",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d89-002",
+          "name": "我最後做的事.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 17:40",
+          "title": "我最後做的事",
+          "body": "我把所有的書，都擺回了原位。\n\n只有一本，我放在了桌上：《北方的門》。\n封面朝上，書籤夾在最後一頁。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F7"
+            ],
+            "topics": [
+              "north_door",
+              "architect",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d89-003",
+          "name": "書.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "書",
+          "body": "一本書最大的願望，是被人翻開。\n\n所以我每天都會翻開一本，讀一頁，再放回去。我想，這樣它們就不會覺得被忘記了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d89-004",
+          "name": "圖書館.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "圖書館",
+          "body": "圖書館是一個很安靜的城市，每一本書都是一個居民。\n\n這座城市沒有車，沒有人潮，只有時間，緩緩地從書頁之間流過。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 90,
+      "owner": {
+        "name": "Linnea Karlsson",
+        "role": "資料處・處長"
+      },
+      "files": [
+        {
+          "id": "d90-001",
+          "name": "訊號全文.txt",
+          "type": "note",
+          "date": "第 9,855 天・週三",
+          "title": "訊號全文",
+          "body": "N-07 在 26 年零 311 天後的第一天傳來的完整訊息：\n\n「我們一直都在。請不要擔心，外面已經很好。我們準備了水和食物。等你們準備好，我們會把門打開。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F6",
+              "F4"
+            ],
+            "topics": [
+              "n07_signal",
+              "daily_code",
+              "outside_light"
+            ]
+          }
+        },
+        {
+          "id": "d90-002",
+          "name": "我的決定.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "我的決定",
+          "body": "我決定不把全文公開，只把它交給議會。\n\n因為我覺得，這樣的話，應該由我們親自走過去聽。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F5",
+              "F9"
+            ],
+            "topics": [
+              "n07_signal",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d90-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我們一起走過去。\n\n我把那件最舊的外套穿上，因為我想，在重要的日子，應該穿一件有故事的衣服。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d90-004",
+          "name": "訊息.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "訊息",
+          "body": "訊息的重量，不在字，在於誰寫的。\n\n一句話，從不同的人嘴裡說出來，重量完全不同。我想，這就是為什麼，我們需要彼此。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 91,
+      "owner": {
+        "name": "Kasper Jensen",
+        "role": "資料處・首席工程師"
+      },
+      "files": [
+        {
+          "id": "d91-001",
+          "name": "桌機的設計.txt",
+          "type": "note",
+          "date": "第 9,840 天・週二",
+          "title": "桌機的設計",
+          "body": "每台桌機的 memoryLog，是我設計的。\n\n它的原則很簡單：人會忘，電腦不會。\n\n我後來加了一條：「如果有一天，所有的人都不在了，請讓桌機，成為他們的記憶。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "memory",
+              "design"
+            ]
+          }
+        },
+        {
+          "id": "d91-002",
+          "name": "Aera 與桌機.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "Aera 與桌機",
+          "body": "Aera 的記憶存在桌機裡，而不是自己身上，是為了讓牠們可以老去，卻不被遺忘。\n\n這是一種溫柔的設計。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "memory",
+              "aera_behavior",
+              "design"
+            ]
+          }
+        },
+        {
+          "id": "d91-003",
+          "name": "備忘.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "備忘",
+          "body": "備忘：天氣日後，請檢查所有桌機的記憶是否完整。\n\n（我希望，我還有機會親自檢查。）",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "memory",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d91-004",
+          "name": "硬碟.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "硬碟",
+          "body": "硬碟是一種很有耐心的東西。\n\n我把舊硬碟都留著，放在一個櫃子裡。偶爾打開它，聽它轉動，像是在跟老朋友打招呼。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 92,
+      "owner": {
+        "name": "Miriam Cohen",
+        "role": "圖書館・老館員"
+      },
+      "files": [
+        {
+          "id": "d92-001",
+          "name": "我最喜歡的一天.txt",
+          "type": "diary",
+          "date": "第 9,500 天・週五",
+          "title": "我最喜歡的一天",
+          "body": "我最喜歡的一天，是封頂後的第 1,000 天。\n\n那天，圖書館收到了第一本由孩子寫的書。書名是：《我的朋友 Aera》。\n\n裡面只有一頁，寫著：「牠們很小，但牠們什麼都記得。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F14"
+            ],
+            "topics": [
+              "aera_behavior",
+              "memory",
+              "drawing"
+            ]
+          }
+        },
+        {
+          "id": "d92-002",
+          "name": "我的書單.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我的書單",
+          "body": "週五我要帶出去的書：《如何種植一盆植物》《雨天的一百種玩法》。\n\n還有一本，是空白的，我想在外面，寫下第一句。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F6"
+            ],
+            "topics": [
+              "weather_day",
+              "rain",
+              "plant"
+            ]
+          }
+        },
+        {
+          "id": "d92-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，圖書館休館。\n我把門鎖上，鑰匙留在還書箱裡。\n\n鑰匙丟進去的時候，發出一聲很輕的「叮」。我想，那是這座圖書館說的最後一句話：「慢走。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "weather_day",
+              "return_promise"
+            ]
+          }
+        },
+        {
+          "id": "d92-004",
+          "name": "眼鏡.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "眼鏡",
+          "body": "眼鏡是我們讀世界的方式，也是我們最容易弄丟的東西。\n\n我弄丟過很多副，每一副都是在最需要看清楚的那天。這次，我把最新的一副，放在口袋最深處，像是在保護一個很重要的眼睛。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 93,
+      "owner": {
+        "name": "Ravi Menon",
+        "role": "資料處・安全"
+      },
+      "files": [
+        {
+          "id": "d93-001",
+          "name": "授權碼的由來.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "授權碼的由來",
+          "body": "六段授權碼，是由六個人各自生成的。\n\n沒有人知道其他人的那一段。這是我設計的：唯有六個人，同時願意開門，門才會開。\n\n我不知道，這是不是一種浪漫。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13"
+            ],
+            "topics": [
+              "auth_code",
+              "k9",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d93-002",
+          "name": "問題.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "問題",
+          "body": "如果有一個人不願意呢？\n\n我寫了一個備案：「若某段碼持有人無法到場，則其部門的最後一份檔案，將自動公開該段碼。」\n\n這就是為什麼，每一個部門，都有一份檔案，藏著碼。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F13"
+            ],
+            "topics": [
+              "auth_code",
+              "k9"
+            ]
+          }
+        },
+        {
+          "id": "d93-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五請假，我想親眼看看，那六個人，會不會一起在北門前。\n\n六個人，六把鑰匙，六段碼。要把六個人同時放在同一個地方，需要的不只是設計，更需要一點運氣。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9",
+              "F13"
+            ],
+            "topics": [
+              "weather_day",
+              "auth_code"
+            ]
+          }
+        },
+        {
+          "id": "d93-004",
+          "name": "碼.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "碼",
+          "body": "碼是一種很安靜的承諾。\n\n我設計了很多密碼，但這六段碼是最讓我不安的：它們太重，重到我寧願它們永遠不被用上。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 94,
+      "owner": {
+        "name": "Julia Santos",
+        "role": "資料處・歷史組"
+      },
+      "files": [
+        {
+          "id": "d94-001",
+          "name": "我們的歷史.txt",
+          "type": "note",
+          "date": "第 9,860 天・週一",
+          "title": "我們的歷史",
+          "body": "穹頂的歷史，一共 9,860 天。\n\n其中，只有 1 天，被標成「紅色」。\n\n那是封頂那天。第 9,871 天之後，我想，會有第二個紅色。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F3"
+            ],
+            "topics": [
+              "weather_day",
+              "council"
+            ]
+          }
+        },
+        {
+          "id": "d94-002",
+          "name": "我決定.txt",
+          "type": "note",
+          "date": "第 9,868 天・週二",
+          "title": "我決定",
+          "body": "我決定在歷史年表的最後一行，不寫「結束」。\n\n我寫的是：「待續」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d94-003",
+          "name": "請假.txt",
+          "type": "mail",
+          "date": "第 9,869 天・週三",
+          "title": "請假",
+          "body": "週五，我要看，歷史怎麼被寫。\n\n我帶了一本空白筆記，還有一支最順手的筆。我想，如果歷史是被寫出來的，那就應該從現在開始寫。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F9"
+            ],
+            "topics": [
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d94-004",
+          "name": "年表.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "年表",
+          "body": "年表是最誠實的詩。\n\n我整理過上千條年表，最難的總是最後一條：它不是「結束」，也不是「開始」，它永遠是「未完待續」。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 95,
+      "owner": {
+        "name": "Noam Levi",
+        "role": "圖書館・夜班"
+      },
+      "files": [
+        {
+          "id": "d95-001",
+          "name": "夜班日誌.log",
+          "type": "log",
+          "date": "第 9,871 天・週五 22:00",
+          "title": "夜班日誌",
+          "body": "21:00 圖書館照常開放。\n21:30 無人到訪。\n22:00 無人到訪。\n\n我把還書箱的燈打開，坐在櫃台後，等了一整夜。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2",
+              "F1"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day"
+            ]
+          }
+        },
+        {
+          "id": "d95-002",
+          "name": "第二天.txt",
+          "type": "note",
+          "date": "第 9,871 天・週五 08:00",
+          "title": "第二天",
+          "body": "第二天，我繼續等。\n第三天，我繼續等。\n\n到第七天，我開始寫信，給每一個應該回來的人。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d95-003",
+          "name": "燈.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "燈",
+          "body": "圖書館的燈是整座穹頂最安靜的光。\n\n整座城市都睡了，只有這盞燈還醒著。我常常想，它是在為誰留，還是在為自己留。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor",
+              "lights_left"
+            ]
+          }
+        },
+        {
+          "id": "d95-004",
+          "name": "夜.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "夜",
+          "body": "夜班最需要的，是一個願意說話的人。\n\n我常常對著空蕩蕩的閱覽室說話。說完之後，會有一種很奇怪的安心：好像有人聽見了。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "deskId": 96,
+      "owner": {
+        "name": "Beatrix Lang",
+        "role": "資料處・秘書"
+      },
+      "files": [
+        {
+          "id": "d96-001",
+          "name": "給後來的人.txt",
+          "type": "mail",
+          "date": "第 9,871 天・週五 17:30",
+          "title": "給後來的人",
+          "body": "如果你是第一個讀到這封信的人，請不要難過。\n\n我們不是消失了，我們是出去看雨了。\n\n請把燈留著。請把門留著。請把你自己，留著。",
+          "clue": {
+            "unlocks": [],
+            "supports": [
+              "F1",
+              "F2"
+            ],
+            "topics": [
+              "return_promise",
+              "weather_day",
+              "memory"
+            ]
+          }
+        },
+        {
+          "id": "d96-002",
+          "name": "信.txt",
+          "type": "note",
+          "date": "第 9,500 天・週五",
+          "title": "信",
+          "body": "信的最後一行永遠是最難寫的。\n\n我寫了很多信，最後一行都是「祝好」。但這一次，我想寫的是：「待會見。」",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d96-003",
+          "name": "印章.txt",
+          "type": "note",
+          "date": "第 9,700 天・週二",
+          "title": "印章",
+          "body": "印章是我的朋友，它每次落下，都是一次承諾。\n\n印章落下時，那一聲很輕的「叩」，我最喜歡。像是有人，在世界的某處，輕輕敲了一下門。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        },
+        {
+          "id": "d96-004",
+          "name": "咖啡.txt",
+          "type": "note",
+          "date": "第 9,800 天・週四",
+          "title": "咖啡",
+          "body": "咖啡冷了，就像等待。\n\n我把那杯咖啡留在桌上，沒有喝。我想讓它保持溫度，直到有人回來。但它沒有，它一直在冷。",
+          "clue": {
+            "unlocks": [],
+            "supports": [],
+            "topics": [
+              "flavor"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
